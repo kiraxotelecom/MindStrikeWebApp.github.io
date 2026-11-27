@@ -6,7 +6,10 @@ Developed by **Kirabo Isa Bilal**.
 2. Settings → Pages → Deploy from branch → `main` / root.
 3. After one load it works offline and can be installed (Add to Home Screen).
 
-**Bump `V` in `sw.js` whenever you change files** so players get the update (2.0.3 now). `APP_VER` is in the `splJs` script in `index.html` (also 2.0.3).
+**Bump `V` in `sw.js` whenever you change files** so players get the update (2.0.4 now). `APP_VER` is in the `splJs` script in `index.html` (also 2.0.4).
+
+## 2.0.4
+Boss Duel turn line no longer repeats the range shown on the arena chip; it rotates short battle cues that change with the phase.
 
 ## 2.0.3 — Arenas, boss moves and a tidier Frontier
 - **Boss Duel arenas** (`img/arenas/`): painted battlefields from CraftPix battle-background packs (forest, elven land, winter holiday, nature, vampire locations, war ruins, underwater). Each world has a pool of 4–5 scenes; every fight shows three, one per phase, crossfading at ENRAGED and LAST STAND, the darkest saved for the last phase, never opening on the previous fight's scene. A blurred copy of the current scene sits behind the whole duel.

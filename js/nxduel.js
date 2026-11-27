@@ -144,7 +144,7 @@ function startTurn(){if(D.done)return;
  /* world move fires in phase 2+, on every 3rd exchange */
  let pre='';if(D.ph>=2&&D.ex>0&&D.ex%3===0){const m=worldMove();if(m)pre=m}
  if(D.burn[D.cur]>0){D.burn[D.cur]--;D.hp[D.cur]-=4;pre+=` 🔥 You burn for 4.`;if(D.hp[D.cur]<=0){hud();return knocked(D.cur)}}
- hud();face(D.hp[D.cur]<D.mhp[D.cur]*.3?'low':'focus');info(`${pre?pre+'<br>':''}${D.pvp?`<b>${pname(D.cur)}</b>, your strike. `:''}Guess the secret (<b>${D.lo}–${D.hi}</b>). <b>Closer guess attacks!</b>`);
+ hud();face(D.hp[D.cur]<D.mhp[D.cur]*.3?'low':'focus');info(`${pre?pre+'<br>':''}${D.pvp?`<b>${pname(D.cur)}</b>, your strike. `:''}${cue()}`);
  clearInterval(tmr);const tOn=(()=>{try{return !!S.timer}catch(e){return true}})(),TL=D.G.d==='Hard'?9:12;
  if(!tOn){$('#ndClock').textContent='∞';return}let t=TL;$('#ndClock').textContent=t;$('#ndClock').classList.remove('low');
  tmr=setInterval(()=>{if(!D||D.lock||D.done)return;try{if(D.G.paused)return}catch(e){}t--;$('#ndClock').textContent=t;if(t<=3){$('#ndClock').classList.add('low');snd(880,.04,'square',.03)}if(t<=0){clearInterval(tmr);resolve(null)}},1000)}
@@ -217,6 +217,11 @@ const surName=k=>k==='charge'?'CHARGE':k==='leap'?'LEAP SLAM':MIN_N[MIN[D.w]||'z
 function rollSur(exact){if(D.forceSur&&!exact){const k=D.forceSur;D.forceSur=null;return k}if(D.pvp||exact||!D_SP||!window.NXSP)return null;const ch=[0,.17,.26,.36][D.ph]*(D.G.d==='Easy'?.5:1);if(Math.random()>ch)return null;
  const opts=Object.keys(SUR).filter(k=>SUR[k].ph<=D.ph&&k!==D.lastSur&&(k!=='summon'||NXSP.has('minion_'+(MIN[D.w]||'zombie'))));return opts.length?opts[Math.floor(Math.random()*opts.length)]:null}
 function gap(){const a=$('#ndA').getBoundingClientRect(),b=$('#ndB').getBoundingClientRect();return Math.max(40,(b.left+b.width*.35)-(a.left+a.width*.6))}
+/* turn prompt: the range already sits on the arena chip, so this line rotates short battle cues by phase instead of repeating it */
+const CUES=[0,['<b>Closer guess attacks.</b> Exact = critical!','Read the hint. <b>Strike true.</b>','Find his number before he finds yours.','Get closer than him and <b>he bleeds</b>.','Use the hot / cold hint to narrow it down.'],
+ ['He is <b>ENRAGED</b>. Stay sharp.','Every miss feeds his fury.','He hits harder now. <b>Hit first.</b>','Watch his signature move.','Keep the pressure on!'],
+ ['<b>LAST STAND</b>. Your criticals hit 30% harder.','One clean hit could end this.','He is desperate. <b>Finish it.</b>','Hold your nerve.','Now or never!']];
+function cue(){D.cueN=(D.cueN||0)+1;if(D.cueN===1)return '<b>Closer guess attacks · Exact guess = critical!</b>';const L=CUES[D.ph]||CUES[1];return L[(D.cueN+Math.floor(Math.random()*2))%L.length]}
 function surprise(k,dmg,crit,done){const B=$('#ndB'),A=$('#ndA'),px=gap();try{bmood('rage')}catch(e){}ann(surName(k),1100);snd(70,.5,'sawtooth',.07);vb([60,30,60]);
  const land=(heavy)=>{hit(A,1,dmg,crit||heavy);face('hurt',1100);if(heavy){$('#ndStage').animate([{transform:'translate(0,0)'},{transform:'translate(0,8px)'},{transform:'translate(-6px,-4px)'},{transform:'translate(0,0)'}],{duration:420});const r=doc.createElement('nd-dust');A.appendChild(r);setTimeout(()=>r.remove(),700)}};
  if(k==='charge'){D_SP.play('run',{loop:true});
