@@ -532,6 +532,10 @@ const bgPropX=(k)=>{if(typeof k==='string'&&k.startsWith('w_'))return bgPropW(k)
   fr=`<g class="fl2" style="transform-origin:50% 100%"><g transform="translate(36 26) scale(.7)"><path d="M64 78L74 22L96 52L120 8L144 52L166 22L176 78Z" fill="#ffd45a" stroke="#9a6a08" stroke-width="3" stroke-linejoin="round"/><rect x="64" y="74" width="112" height="14" rx="4" fill="#e8a91c" stroke="#9a6a08" stroke-width="3"/><circle cx="120" cy="18" r="6" fill="#2fe0a0" stroke="#fff" stroke-width="1.5"/><circle cx="74" cy="22" r="5" fill="#5ad1ff" stroke="#fff" stroke-width="1.5"/><circle cx="166" cy="22" r="5" fill="#5ad1ff" stroke="#fff" stroke-width="1.5"/><circle cx="120" cy="81" r="4" fill="#2fe0a0"/></g></g><path d="M30 252L120 238L210 252L120 262Z" fill="#1f9d6b" stroke="#fff3c4" stroke-width="2"/><text x="120" y="254" text-anchor="middle" font-size="11" font-weight="900" fill="#fff3c4" font-family="Georgia,serif" letter-spacing="3">CONQUERED</text>`}
  return[`<svg viewBox="0 0 240 262">${d}${b}</svg>`,`<svg viewBox="0 0 240 262">${fr}</svg>`]};
 let bgEl=null,bgA=null,bgShare=null;
+/* 2.0.3: boss / general / region-conquest brag cards show the battle Aris (CraftPix warrior in the equipped armour) instead of the cartoon Aris */
+const bgWarKey=ms=>{try{if(!['w_boss','w_gen','rg','wd'].includes(ms)||!window.NXSP)return null;const k='aris_'+((window.NXARM&&NXARM.eq().id)||'tunic');return NXSP.has(k)?k:null}catch(e){return null}};
+function bgWarFrame(k){return new Promise(ok=>{const M=NXSP.META[k],a=M.a.jump?'jump':'attack',fr=Math.floor((M.a[a]||1)*.45),im=new Image();
+ im.onload=()=>{const c=document.createElement('canvas');c.width=M.fw;c.height=M.fh;c.getContext('2d').drawImage(im,fr*M.fw,0,M.fw,M.fh,0,0,M.fw,M.fh);ok(c)};im.onerror=()=>ok(null);im.src='img/bosses/'+k+'_'+a+'.webp'})}
 function bragShow(ms,opt){try{const M=BGM[ms];if(!M)return;opt=opt||{};bgShare=opt.share||null;
  if(!bgEl){bgEl=D.createElement('div');bgEl.id='arBrag';bgEl.setAttribute('role','dialog');bgEl.setAttribute('aria-label','Endless Tower milestone');
   bgEl.innerHTML='<div class="bgCard"><div class="bgRays"></div><div class="bgConf"></div><div class="bgTop">🗼 ENDLESS TOWER · MINDSTRIKE</div><div class="bgFloor"><small>FLOOR</small><b></b></div><div class="bgTitle"></div><div class="bgStage"><div class="bgBack"></div><div class="bgFront"></div></div><div class="bgLine"></div><div class="bgMeta"></div><div class="bgBtns"><button type="button" class="go" data-k="save">🖼️ SAVE CARD</button><button type="button" data-k="go">CONTINUE</button></div></div>';
@@ -546,6 +550,8 @@ function bragShow(ms,opt){try{const M=BGM[ms];if(!M)return;opt=opt||{};bgShare=o
  q('.bgMeta').textContent=opt.meta!=null?opt.meta:(typeof ms==='number'&&ms%100===0?'⚔️ Slayer of '+twBossName(ms)+' · ':'')+(st>1?'🔥 '+st+'-day climbing streak · ':'')+'Can you climb higher?';
  bgBlob=null;bgTok++;clearTimeout(bgPreT);bgPreT=setTimeout(()=>{bgBake().catch(()=>{})},3200);
  const cf=q('.bgConf');cf.innerHTML='';for(let k=0;k<16;k++){const i=D.createElement('i');i.textContent=M.cf[k%M.cf.length];i.style.cssText='left:'+(Math.random()*96).toFixed(0)+'%;font-size:'+(14+Math.random()*16).toFixed(0)+'px;animation-duration:'+(4+Math.random()*5).toFixed(1)+'s;animation-delay:-'+(Math.random()*8).toFixed(1)+'s';cf.appendChild(i)}
+ {const wk=bgWarKey(ms),st=q('.bgStage');let wb=st.querySelector('.bgWarA');bgEl.classList.toggle('bgWar',!!wk);
+  if(wk){if(!wb){wb=D.createElement('div');wb.className='bgWarA';st.insertBefore(wb,q('.bgFront'))}const P=NXSP.mount(wb,wk);if(P)P.play('jump',{loop:true})}else if(wb)wb.innerHTML=''}
  dr(bgA);clearTimeout(bgA.mt);setMood(bgA,M.m==='wow'?'wow':'cheer');bgA.mt=setTimeout(()=>setMood(bgA,'happy'),2600);
  bgEl.classList.add('on');try{sfx('fanfare')}catch(e){}try{vib([60,40,60,40,120])}catch(e){}}catch(e){}}
 const tcs=(x)=>String(x||'').toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase()).replace(/ (Of|The|To|And|A)\b/g,m=>m.toLowerCase());
@@ -648,9 +654,9 @@ async function bgBake(){if(bgBlob)return bgBlob;const tok=bgTok,ms=bgEl.dataset.
   x.font='900 38px '+SANS;x.save();x.textAlign='left';let px=s0+ew;[...t].forEach(c=>{x.fillText(c,px,py+51);px+=x.measureText(c).width+5});x.restore()}
  // stage: back props, Aris, front props
  const X0=(W-240*sc)/2,u=1.25*sc,avb='-20 -20 160 190',aw=160*u,ah=190*u;
- const [iB,iA,iF]=await Promise.all([bgLoad(bgSized(pr[0],'0 0 240 262',240*sc,262*sc)),bgArisSvg(avb,aw,ah)?bgLoad(bgArisSvg(avb,aw,ah)).catch(()=>null):null,bgLoad(bgSized(pr[1],'0 0 240 262',240*sc,262*sc))]);
+ const wk=bgWarKey(bgEl&&bgEl.dataset.ms);const [iB,iA,iF]=await Promise.all([bgLoad(bgSized(pr[0],'0 0 240 262',240*sc,262*sc)),wk?bgWarFrame(wk):bgArisSvg(avb,aw,ah)?bgLoad(bgArisSvg(avb,aw,ah)).catch(()=>null):null,bgLoad(bgSized(pr[1],'0 0 240 262',240*sc,262*sc))]);
  x.drawImage(iB,X0,ST,240*sc,262*sc);
- if(iA){x.save();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=16;x.shadowOffsetY=8;x.drawImage(iA,X0+45*sc-20*u,ST+52*sc-20*u,aw,ah);x.restore()}
+ if(iA){x.save();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=16;x.shadowOffsetY=8;if(wk){const M=NXSP.META[wk],h=ah*1.12,w=h*M.fw/M.fh,cx=X0+45*sc-20*u+aw/2,by=ST+52*sc-20*u+ah+h*.07;x.drawImage(iA,cx-w/2,by-h,w,h)}else x.drawImage(iA,X0+45*sc-20*u,ST+52*sc-20*u,aw,ah);x.restore()}
  x.drawImage(iF,X0,ST,240*sc,262*sc);
  // Aris's line
  let lf=38,ls;for(;lf>=26;lf-=2){ls=rWrap(line,800,lf,'700');if(ls.length<=2||(lf<=30&&ls.length<=3))break}

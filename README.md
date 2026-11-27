@@ -6,7 +6,10 @@ Developed by **Kirabo Isa Bilal**.
 2. Settings → Pages → Deploy from branch → `main` / root.
 3. After one load it works offline and can be installed (Add to Home Screen).
 
-**Bump `V` in `sw.js` whenever you change files** so players get the update (2.0.4 now). `APP_VER` is in the `splJs` script in `index.html` (also 2.0.4).
+**Bump `V` in `sw.js` whenever you change files** so players get the update (2.0.5 now). `APP_VER` is in the `splJs` script in `index.html` (also 2.0.5).
+
+## 2.0.5
+Boss, general and region-conquest brag cards show the battle Aris (warrior sprite in the equipped armour, victory jump) on screen and in the saved picture. Other brag cards keep the cartoon Aris.
 
 ## 2.0.4
 Boss Duel turn line no longer repeats the range shown on the arena chip; it rotates short battle cues that change with the phase.

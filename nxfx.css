@@ -205,3 +205,9 @@ html.nx3d .bm-cta::after,html.nx3d #again::after,html.nx3d #nextB::after{content
 #s-wmap #wmBox svg>rect[fill="url(#wmG)"]{opacity:.5}
 /* no "unexplored" label on the fog */
 #s-wmap #wmBox .wmQ{display:none}
+
+/* boss brag cards: battle Aris (2.0.3) */
+#arBrag.bgWar .bgStage .arWrap{display:none!important}
+#arBrag .bgWarA{display:none}
+#arBrag.bgWar .bgWarA{display:flex;justify-content:center;align-items:flex-end;position:absolute;left:10px;right:10px;top:14px;bottom:14px;z-index:2;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+#arBrag .bgWarA nd-sprite{display:block;height:100%;width:auto;max-width:none;background-repeat:no-repeat}
