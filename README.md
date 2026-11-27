@@ -6,7 +6,12 @@ Developed by **Kirabo Isa Bilal**.
 2. Settings → Pages → Deploy from branch → `main` / root.
 3. After one load it works offline and can be installed (Add to Home Screen).
 
-**Bump `V` in `sw.js` whenever you change files** so players get the update (2.0.5 now). `APP_VER` is in the `splJs` script in `index.html` (also 2.0.5).
+**Bump `V` in `sw.js` whenever you change files** so players get the update (2.0.6 now). `APP_VER` is in the `splJs` script in `index.html` (also 2.0.6).
+
+## 2.0.6 — Finishers
+- **FINAL BLOW rebuilt** on the fighters' real animations (attack/jump/hurt/die), with letterbox, hit-stop, slash streaks, afterimages, no camera zoom. Archer Aris (Tunic/Ember) fires arrow volleys; sword Aris throws sword waves.
+- **Buyable finishers** (`js/nxfin.js`, `nxfin.css`, 💥 FINISHERS tile in the Armory, `PRO.fin`): Blade Storm (free), Sky Breaker 6,000, Phantom Rush 9,000, Elemental Wrath 14,000 (rank Signifer), Surprise Me. Moves live in `FIN_MOVES` in `js/nxduel.js`.
+- **Fixes:** duel stalemate when both guess the secret (now BLADES LOCK + new secret); one-frame sprite flicker (frame index clamped); Aris KO uses her death frames and is blasted left; intro card centres wide sprites (Elementa wizard); FINAL BLOW button replaces the keypad instead of covering the arena; match prompt no longer repeats range/omen; pause button moved to the top corner; world weather layer behind the controls.
 
 ## 2.0.5
 Boss, general and region-conquest brag cards show the battle Aris (warrior sprite in the equipped armour, victory jump) on screen and in the saved picture. Other brag cards keep the cartoon Aris.

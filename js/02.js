@@ -632,9 +632,12 @@ function startTurn(first){const D=G.D;G.busy=false;G.rf=newRF();G.att=0;G.guesse
  if(G.omOn&&G.mode==='AI'&&G.cur===0&&!G.boss&&G.cf&&OM[G.cf.om])G.rf.info.push(OM[G.cf.om][0]+' <b>OMEN</b>: the secret is '+OM[G.cf.om][2]+'.');
  bg();$('#s-game').style.setProperty('--heat','#e6a633');timerReset();
  if(G.mode==='PVP'&&!first){G.waiting=true;$('#passname').textContent=nm(G.cur);$('#passsp').textContent=G.special&&G.special!=='BOSS'?(G.special==='KIRAXO_RAGE'?'OVERDRIVE':SPECIAL[G.special][0]):'';$('#pass').classList.add('on')}
- render(G.mode==='AI'&&G.cur===1?'':`${nm(G.cur)}, strike! ${NARROW(G.kLo,G.kHi)?'🎯 Almost there!':`Guess ${G.kLo}–${G.kHi}.`}${G.mut==='primes'&&!G.boss?' It is PRIME.':''}${G.omOn&&!G.boss&&G.cf&&OM[G.cf.om]?' 🔎 Omen: it is '+OM[G.cf.om][2]+'.':''}`);
+ render(G.mode==='AI'&&G.cur===1?'':`${nm(G.cur)}, strike! ${NARROW(G.kLo,G.kHi)?'🎯 Almost there!':turnCue()}${G.mut==='primes'&&!G.boss?' It is PRIME.':''}`);
  if(G.mode==='AI'&&G.cur===1)later(aiPlay,700)}
 $('#ready').onclick=()=>{G.waiting=false;$('#pass').classList.remove('on');timerReset();render()};
+/* 2.0.6: the range and the omen already show on screen, so the turn prompt rotates a short cue instead of repeating them */
+const TCUE=['Your move.','Read the hint, then strike.','Narrow it down.','Trust your clues.','Make it count.','Closer and closer…'];let tcN=0;
+const turnCue=()=>TCUE[(tcN++)%TCUE.length];
 function nextTurn(){G.cur=1-G.cur;if(G.cur===0)G.round++;
  if(!G.boss&&G.m==='Endless'&&G.round>G.M.rounds)return finish(G.score[0]===G.score[1]?-1:G.score[0]>G.score[1]?0:1);
  startTurn(false)}

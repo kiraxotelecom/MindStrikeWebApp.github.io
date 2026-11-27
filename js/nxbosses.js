@@ -15,9 +15,9 @@ function mount(el,w){const M=META[w];if(!M||!el)return null;el.innerHTML='';cons
  Object.keys(M.a).forEach(a=>{const i=new Image();i.src=`img/bosses/${w}_${a}.webp`});
  const base=M.a.idle?'idle':Object.keys(M.a)[0];let cur=base,fr=0,t0=0,opt={loop:true},raf=0;
  const set=()=>{const n=M.a[cur];s.style.backgroundImage=`url(img/bosses/${w}_${cur}.webp)`;s.style.backgroundSize=`${n*100}% 100%`;s.style.backgroundPosition=`${n>1?fr/(n-1)*100:0}% 0`};
- const tick=t=>{raf=requestAnimationFrame(tick);if(!s.isConnected){cancelAnimationFrame(raf);return}const n=M.a[cur],f=Math.floor((t-t0)/1000*(FPS[cur]||10));
+ let paused=0,lastT=0;const tick=t=>{raf=requestAnimationFrame(tick);if(!s.isConnected){cancelAnimationFrame(raf);return}if(paused){t0+=t-(lastT||t);lastT=t;return}lastT=t;const n=M.a[cur],f=Math.max(0,Math.floor((t-t0)/1000*(FPS[cur]||10)*(opt.rate||1)));
   if(f>=n){if(opt.loop)fr=f%n;else{fr=n-1;set();if(!opt.done){opt.done=1;if(opt.hold)return;const th=opt.then;cur=base;opt={loop:true};t0=t;if(th)th()}return}}else fr=f;set()};
- const P={play(a,o){if(!M.a[a])a=base;cur=a;opt=Object.assign({loop:a===base},o||{});t0=performance.now();fr=0;set()},get cur(){return cur},el:s,meta:M};
+ const P={pause(b){paused=b?1:0},play(a,o){if(!M.a[a])a=base;cur=a;opt=Object.assign({loop:a===base},o||{});t0=performance.now();fr=0;set()},get cur(){return cur},el:s,meta:M};
  set();raf=requestAnimationFrame(tick);return P}
 window.NXSP={has:w=>!!META[w],mount,META};
 })();
