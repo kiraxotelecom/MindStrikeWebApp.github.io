@@ -1,0 +1,18 @@
+/* v133: Armory premium look for the default Roman theme (it matches the home tiles: textured, coloured, gold-keyed). Other worlds keep their own Armory pass. */
+html:not(.light):not([class*="wd-"]) #app #shopList .shTile{background:var(--rt),var(--rm),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 12 6'%3E%3Cpath d='M0 5.5h2V.8h8v3.6H5.2V2.6H7.4M10 5.5h2' fill='none' stroke='%23c99a3b' stroke-opacity='.6' stroke-width='1'/%3E%3C/svg%3E") 50% calc(100% - 4px)/24px 6px repeat-x,linear-gradient(165deg,var(--b1,#8a2420),var(--b2,#380a0b));border:2px solid var(--gold);border-radius:12px;outline:1px solid #e6b94a88;outline-offset:-5px;padding:14px 8px 20px;box-shadow:0 3px 0 #000a,inset 0 1px 0 #ffffff33,inset 0 -22px 30px #0005,0 8px 18px #0008}
+html:not(.light):not([class*="wd-"]) #app #shopList .shTile:before{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(150deg,#ffe9a833 0%,transparent 42%,#0004 100%)}
+html:not(.light):not([class*="wd-"]) #app #shopList .shTile b{color:#ffe7a8;text-shadow:0 1px 2px #000}html:not(.light):not([class*="wd-"]) #app #shopList .shTile small{color:#f3dcae;opacity:.9}
+html:not(.light):not([class*="wd-"]) #app #shopList .shTile[data-cat="gm"]{--b1:#216a8c;--b2:#0b2a3e}
+html:not(.light):not([class*="wd-"]) #app #shopList .shTile[data-cat="wd"]{--b1:#2f7440;--b2:#0e301a}
+html:not(.light):not([class*="wd-"]) #app #shopList .shTile[data-cat="mk"]{--b1:#b2661a;--b2:#4a2208}
+html:not(.light):not([class*="wd-"]) #app #shopList .shTile[data-cat="fg"]{--b1:#8a2420;--b2:#380a0b}
+html:not(.light):not([class*="wd-"]) #app #shopList .shTile[data-cat="rl"]{--b1:#6a2f8a;--b2:#260f3c}
+html:not(.light):not([class*="wd-"]) #app #shopList .shTile[data-cat="bn"]{--b1:#9a2f55;--b2:#3a0f22}
+html:not(.light):not([class*="wd-"]) #app #shopList .shTile[data-cat="c"]{--b1:#7a5520;--b2:#2e1d09}
+html:not(.light):not([class*="wd-"]) #app #shopList .shTile[data-cat="ps"]{--b1:#2a4f9a;--b2:#101c48}
+html:not(.light):not([class*="wd-"]) #app #shopList .shTile[data-cat="ks"]{--b1:#3a4a5a;--b2:#141c24}
+html:not(.light):not([class*="wd-"]) #app #shopList .shTile[data-cat="th"]{--b1:#1f6a66;--b2:#0a2a2a}
+html:not(.light):not([class*="wd-"]) #app #shopList .shTile[data-cat="pm"]{--b1:#8a6a1a;--b2:#3a2a08}
+html:not(.light):not([class*="wd-"]) #app #gold{border:1px solid #e6b94a99;border-radius:10px;background:var(--rt),var(--rm),linear-gradient(160deg,#7a2036,#2e0f26 70%);box-shadow:0 3px 0 #000a,inset 0 1px 0 #ffffff33,0 0 14px #e6b94a33;outline:1px solid #e6b94a55;outline-offset:-4px;clip-path:none}
+html:not(.light):not([class*="wd-"]) #app #fcAlt{background:var(--rt),var(--rm),linear-gradient(165deg,#8a2420,#380a0b);border:2px solid var(--gold);border-radius:12px;outline:1px solid #e6b94a88;outline-offset:-5px;box-shadow:0 3px 0 #000a,inset 0 1px 0 #ffffff33,inset 0 -18px 26px #0005}
+html:not(.light):not([class*="wd-"]) #app #amCard{background:var(--rt),var(--rm),linear-gradient(165deg,#1f3a6e,#0c1630);border:2px solid var(--gold);border-radius:12px;outline:1px solid #e6b94a88;outline-offset:-5px;box-shadow:0 3px 0 #000a,inset 0 1px 0 #ffffff33,inset 0 -18px 26px #0005}

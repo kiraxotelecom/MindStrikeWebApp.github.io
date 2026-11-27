@@ -1,0 +1,67 @@
+/* v160: THE BOSS REACTS. In boss phase against the computer, Kiraxo (or the world's boss) gets a portrait medallion above his score card. It flinches and drops an armour shard when YOU break a shield, grows cracks as the damage adds up, smirks when HE breaks one, turns red and shakes on the last layer, and falls over the result screen when you beat him. Tiny taunts (2-3 words) float to the left of it, never over the timer. The face is his Kiraxo skin image, or his mood emoji when the skin has no picture. */
+#kxB{position:absolute;left:50%;bottom:100%;width:54px;height:54px;margin:0 0 -2px -27px;z-index:3;pointer-events:none;display:none;--sk:#ff3b2a}
+#s-game.kxb #kxB{display:block;animation:kxIn .5s cubic-bezier(.3,1.5,.5,1) both}
+#s-game.kxb #hud{margin-top:48px}
+#s-game.kxb #skE1{display:none!important}
+#kxB .kxF{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 28%,#3a1018,#12060a);border:2.5px solid var(--sk);box-shadow:0 0 12px var(--sk),0 0 26px color-mix(in srgb,var(--sk) 55%,transparent);display:flex;align-items:center;justify-content:center;font-size:32px;line-height:1;filter:saturate(calc(1 - var(--kd,0)*.5)) brightness(calc(1 - var(--kd,0)*.2));animation:kxBreath 2.6s ease-in-out infinite}
+#kxB .kxF img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+#kxB .kxC{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+#kxB .kxC svg{position:absolute;inset:0;width:100%;height:100%;display:none}
+#kxB.d1 .kxC .c1,#kxB.d2 .kxC .c1,#kxB.d2 .kxC .c2,#kxB.d3 .kxC .c1,#kxB.d3 .kxC .c2,#kxB.d3 .kxC .c3,#kxB.d4 .kxC svg{display:block}
+#kxB .kxT{position:absolute;right:calc(100% + 8px);bottom:12px;max-width:min(44vw,170px);box-sizing:border-box;padding:3px 9px;border-radius:12px;background:#1a0508ee;color:#ffe9e0;border:1.5px solid var(--sk);font:800 .74rem/1.25 system-ui,sans-serif;white-space:nowrap;overflow:visible;opacity:0;transform:translateX(6px) scale(.9);transform-origin:100% 100%;transition:opacity .15s,transform .15s}
+#kxB .kxT.on{opacity:1;transform:none}
+#kxB .kxT::after{content:"";position:absolute;left:100%;bottom:6px;border:5px solid transparent;border-left-color:var(--sk)}
+#kxB.hit .kxF{animation:kxFlinch .55s ease-out 1}
+#kxB.tap .kxF{animation:kxTap .28s ease-out 1}
+#kxB.smug .kxF{animation:kxSmug .9s ease-in-out 1}
+#kxB.rage{--sk:#ff2a1a}
+#kxB.rage .kxF{animation:kxRage .22s linear infinite alternate}
+@keyframes kxIn{from{transform:scale(.2) translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@keyframes kxBreath{50%{transform:scale(1.05)}}
+@keyframes kxFlinch{0%{transform:none;filter:brightness(1)}12%{transform:translate(7px,4px) rotate(14deg) scale(.88);filter:brightness(2.6) saturate(0)}30%{transform:translate(-6px,0) rotate(-10deg) scale(.95);filter:brightness(1.5)}55%{transform:translate(3px,1px) rotate(5deg)}100%{transform:none}}
+@keyframes kxTap{30%{transform:translate(3px,2px) rotate(5deg) scale(.95)}100%{transform:none}}
+@keyframes kxSmug{0%{transform:none}35%{transform:scale(1.22) rotate(-8deg) translateY(-3px)}65%{transform:scale(1.18) rotate(5deg) translateY(-2px)}100%{transform:none}}
+@keyframes kxRage{from{transform:translate(-1.5px,0) rotate(-2deg) scale(1.04)}to{transform:translate(1.5px,-1px) rotate(2deg) scale(1.1)}}
+.kxFall{position:fixed;left:50%;top:40%;width:min(46vw,190px);aspect-ratio:1;margin:calc(min(46vw,190px)/-2) 0 0 calc(min(46vw,190px)/-2);z-index:74;pointer-events:none;--sk:#ff3b2a}
+.kxFall .kxF{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 28%,#3a1018,#12060a);border:5px solid var(--sk);box-shadow:0 0 30px var(--sk),0 0 70px color-mix(in srgb,var(--sk) 55%,transparent);display:flex;align-items:center;justify-content:center;font-size:min(22vw,92px);line-height:1}
+.kxFall .kxF img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.kxFall .kxC{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.kxFall .kxC svg{position:absolute;inset:0;width:100%;height:100%}
+.kxFall .kxT{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%);padding:6px 14px;border-radius:14px;background:#1a0508f2;color:#ffe9e0;border:2px solid var(--sk);font:900 1rem/1.2 system-ui,sans-serif;white-space:nowrap}
+.kxShard{position:fixed;z-index:74;width:12px;height:16px;pointer-events:none;background:linear-gradient(var(--sk),#2a0508);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.bz{display:block;width:100%;height:100%;overflow:visible}
+.bz [data-s]{display:none}
+.bz[data-m=idle] [data-s~=idle],.bz[data-m=smug] [data-s~=smug],.bz[data-m=hurt] [data-s~=hurt],.bz[data-m=rage] [data-s~=rage],.bz[data-m=dead] [data-s~=dead]{display:inline}
+.bz .gl{animation:bzGl 1.8s ease-in-out infinite}
+.bz[data-m=rage] .gl{animation-duration:.4s}
+@keyframes bzGl{50%{opacity:.55}}
+.kxr .f .bz{width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){.bz .gl{animation:none!important}}
+.bz .bod{transform-box:fill-box;transform-origin:50% 100%;animation:bzBob 3s ease-in-out infinite}
+.bz .zL{transform-origin:32px 78px;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.bz .zR{transform-origin:88px 78px;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.bz[data-m=idle] .zL{animation:bzSwL 3.4s ease-in-out infinite}
+.bz[data-m=idle] .zR{animation:bzSwR 3.4s ease-in-out infinite}
+.bz[data-m=smug] .zL{transform:rotate(34deg)}.bz[data-m=smug] .zR{transform:rotate(-16deg)}
+.bz[data-m=hurt] .zL{transform:rotate(78deg)}.bz[data-m=hurt] .zR{transform:rotate(-78deg)}
+.bz[data-m=hurt] .bod{animation:none;transform:rotate(7deg) translateX(3px)}
+.bz[data-m=rage] .zL{animation:bzRgL .22s ease-in-out infinite alternate}
+.bz[data-m=rage] .zR{animation:bzRgR .22s ease-in-out infinite alternate}
+.bz[data-m=rage] .bod{animation:bzBob .35s ease-in-out infinite}
+.bz[data-m=dead] .zL{transform:rotate(58deg)}.bz[data-m=dead] .zR{transform:rotate(-58deg)}
+.bz[data-m=dead] .bod{animation:none;transform:rotate(-12deg) translateY(6px)}
+@keyframes bzBob{50%{transform:translateY(-4px)}}
+@keyframes bzSwL{50%{transform:rotate(6deg)}}@keyframes bzSwR{50%{transform:rotate(-6deg)}}
+@keyframes bzRgL{from{transform:rotate(108deg)}to{transform:rotate(134deg)}}@keyframes bzRgR{from{transform:rotate(-108deg)}to{transform:rotate(-134deg)}}
+@keyframes bzDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(-3px,-5px)}}
+#s-game.kxb #hud{margin-top:0}
+#kxB{left:auto;right:6px;bottom:auto;top:calc(88px + env(safe-area-inset-top));width:clamp(46px,7.6vh,62px);height:auto;aspect-ratio:120/168;margin:0}
+#kxB .kxF{border:0;background:none;box-shadow:none;border-radius:0;overflow:visible;display:block;animation:bzDrift 4.4s ease-in-out infinite;filter:saturate(calc(1 - var(--kd,0)*.5)) brightness(calc(1 - var(--kd,0)*.2)) drop-shadow(0 4px 6px #0009)}
+#kxB .kxC{display:none}
+#kxB .kxT{bottom:64%}
+.kxFall{width:min(58vw,230px);aspect-ratio:120/168;margin:calc(min(58vw,230px)*-.7) 0 0 calc(min(58vw,230px)/-2)}
+.kxFall .kxF{border:0;background:none;box-shadow:none;border-radius:0;overflow:visible;display:block;filter:drop-shadow(0 6px 10px #000a)}
+.kxFall .kxC{display:none}
+.kxr .f:has(.bz){width:46px;height:64px;flex:none}
+@media (prefers-reduced-motion:reduce){.bz .bod,.bz .zL,.bz .zR{animation:none!important}}
+@media (prefers-reduced-motion:reduce){#s-game.kxb #kxB,#kxB .kxF,#kxB.hit .kxF,#kxB.tap .kxF,#kxB.smug .kxF,#kxB.rage .kxF{animation:none!important}#kxB .kxT{transition:none}}

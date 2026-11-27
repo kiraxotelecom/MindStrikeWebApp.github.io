@@ -1,0 +1,37 @@
+/* v159: ARIS'S MISSION is now a small glowing bulb that floats beside Aris (the 🎁 gift floats on her other side). The wide home tile is gone; #amCard only shows when Aris is switched off. Tap the bulb to read the task in a little note from Aris. */
+html:not(.noaris) #amCard{display:none!important}
+.arWrap .amBulb{all:unset;box-sizing:border-box;position:absolute;left:calc(var(--arW,104px)*-.32);top:6%;width:clamp(32px,calc(var(--arW,104px)*.38),46px);aspect-ratio:1;cursor:pointer;z-index:6;-webkit-tap-highlight-color:transparent;animation:amFloat 3.4s ease-in-out infinite}
+.arWrap .amBulb:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:50%}
+.arWrap .amBulb svg{display:block;width:100%;height:100%;filter:none;overflow:visible}
+.amBulb .amBd{fill:rgb(20 12 28 / .9);stroke:none}
+.amBulb .amTk{fill:none;stroke:rgb(255 255 255 / .16);stroke-width:2.6}
+.amBulb .amRg{fill:none;stroke:var(--gold,#e6b94a);stroke-width:3;stroke-linecap:round;stroke-dasharray:119.38;stroke-dashoffset:119.38;transition:stroke-dashoffset .7s ease,stroke .3s}
+.amBulb .amGs{fill:var(--gold,#e6b94a);transition:fill .3s}
+.amBulb .amCp{fill:#8a6a1c}
+.amBulb .amFi{fill:none;stroke:#7a4b00;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.amBulb .amCk{fill:none;stroke:#0d3a1f;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;display:none}
+.amBulb .amG{filter:drop-shadow(0 0 4px var(--gold,#e6b94a));animation:amGlow 2.6s ease-in-out infinite}
+.amBulb.nw::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--gold,#e6b94a);opacity:0;animation:amPing 2s ease-out infinite;pointer-events:none}
+.amBulb.dn .amRg{stroke:#6fd18a}
+.amBulb.dn .amGs{fill:#6fd18a}
+.amBulb.dn .amG{filter:none;animation:none}
+.amBulb.dn .amFi{display:none}
+.amBulb.dn .amCk{display:block}
+.amBulb.win{animation:amWin .9s cubic-bezier(.3,1.6,.5,1) 1}
+@keyframes amFloat{50%{transform:translateY(-3px)}}
+@keyframes amGlow{50%{filter:drop-shadow(0 0 9px var(--gold,#e6b94a))}}
+@keyframes amPing{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+@keyframes amWin{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-8deg)}100%{transform:scale(1)}}
+.amPop{position:fixed;z-index:60;width:min(260px,80vw);box-sizing:border-box;padding:10px 12px 11px;border-radius:14px;background:#fff7e0;color:#2a1a0c;border:2px solid #d9a441;box-shadow:0 6px 18px rgb(0 0 0 / .5);font:600 .8rem/1.3 Georgia,'Times New Roman',serif;text-align:left;opacity:0;visibility:hidden;transform:translateY(6px) scale(.96);transition:opacity .18s,transform .18s,visibility 0s .18s}
+.amPop.on{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .18s}
+.amPop .amPh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:800 .72rem/1.2 system-ui,sans-serif;color:#8a5a0a}
+.amPop .amPh span{color:#c2410c;white-space:nowrap}
+.amPop p{margin:5px 0 8px;font-size:.84rem;line-height:1.3}
+.amPop .amPb{height:6px;border-radius:3px;background:#2a1a0c22;overflow:hidden}
+.amPop .amPb u{display:block;height:100%;background:#d9a441;text-decoration:none;transition:width .5s}
+.amPop.dn .amPb u{background:#3aa55d}
+.amPop .amPf{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font:700 .72rem/1.2 system-ui,sans-serif}
+.amPop .amPf em{font-style:normal;color:#8a5a0a}
+.amPop .amPt{position:absolute;left:calc(var(--tx,50%) - 6px);bottom:-7px;width:12px;height:12px;background:#fff7e0;border:2px solid #d9a441;border-top:0;border-left:0;transform:rotate(45deg)}
+.amPop.dwn .amPt{bottom:auto;top:-7px;border:2px solid #d9a441;border-bottom:0;border-right:0}
+@media (prefers-reduced-motion:reduce){.arWrap .amBulb,.amBulb .amG,.amBulb.nw::after,.amBulb.win{animation:none!important}.amPop,.amPop .amPb u,.amBulb .amRg{transition:none}}

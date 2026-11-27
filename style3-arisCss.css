@@ -1,0 +1,203 @@
+
+/* ===== v149: ARIS, the Mindstrike companion ===== */
+.arWrap{position:relative;display:block;width:var(--arW,104px);flex:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer;z-index:4}
+.arWrap svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+html.noaris .arWrap{display:none!important}
+.arWrap .bod{animation:arBob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes arBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+.arWrap .eye{transform-box:fill-box;transform-origin:50% 50%;animation:arBlink 4.6s infinite}
+.arWrap .eye.r{animation-delay:.02s}
+@keyframes arBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.arWrap .pup{transition:transform .25s ease}
+.arWrap .armL,.arWrap .armR{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.arWrap .armL{transform-origin:40px 108px}
+.arWrap .armR{transform-origin:80px 108px}
+.arWrap[data-m=cheer] .armL{animation:arCL .45s ease-in-out infinite}
+.arWrap[data-m=cheer] .armR{animation:arCR .45s ease-in-out infinite}
+@keyframes arCL{0%,100%{transform:rotate(104deg)}50%{transform:rotate(126deg)}}
+@keyframes arCR{0%,100%{transform:rotate(-104deg)}50%{transform:rotate(-126deg)}}
+.arWrap[data-m=cheer] .bod{animation:arJump .55s ease-in-out infinite}
+@keyframes arJump{0%,100%{transform:translateY(0)}45%{transform:translateY(-14px)}}
+.arWrap[data-m=happy] .armL{transform:rotate(28deg)}
+.arWrap[data-m=happy] .armR{transform:rotate(-28deg)}
+.arWrap[data-m=wow] .armL{transform:rotate(60deg)}
+.arWrap[data-m=wow] .armR{transform:rotate(-60deg)}
+.arWrap[data-m=wow] .bod{animation:arJump 1s ease-in-out 1}
+.arWrap[data-m=wave] .armR{animation:arWave .5s ease-in-out infinite}
+@keyframes arWave{0%,100%{transform:rotate(-100deg)}50%{transform:rotate(-128deg)}}
+.arWrap[data-m=sad] .armL{transform:rotate(-8deg)}
+.arWrap[data-m=sad] .armR{transform:rotate(8deg)}
+.arWrap[data-m=sad] .bod{animation:arSad 3.6s ease-in-out infinite}
+@keyframes arSad{0%,100%{transform:translateY(2px) rotate(-2deg)}50%{transform:translateY(4px) rotate(-1deg)}}
+.arWrap[data-m=think] .armR{transform:rotate(-100deg)}
+.arWrap[data-m=think] .bod{animation:arThink 2.6s ease-in-out infinite}
+@keyframes arThink{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.arWrap[data-m=hot] .armL{animation:arFanL .28s ease-in-out infinite}
+.arWrap[data-m=hot] .armR{animation:arFanR .28s ease-in-out infinite}
+@keyframes arFanL{0%,100%{transform:rotate(95deg)}50%{transform:rotate(125deg)}}
+@keyframes arFanR{0%,100%{transform:rotate(-95deg)}50%{transform:rotate(-125deg)}}
+.arWrap[data-m=cold] .bod{animation:arShiver .12s linear infinite}
+@keyframes arShiver{0%,100%{transform:translateX(-1.6px)}50%{transform:translateX(1.6px)}}
+.arWrap[data-m=cold] .armL{transform:rotate(-30deg)}
+.arWrap[data-m=cold] .armR{transform:rotate(30deg)}
+.arWrap[data-m=sleep] .bod{animation:arSleep 3.4s ease-in-out infinite}
+@keyframes arSleep{0%,100%{transform:translateY(3px) rotate(-3deg) scaleY(.985)}50%{transform:translateY(4px) rotate(-3deg) scaleY(1)}}
+.arWrap[data-m=sleep] .eye{animation:none}
+.arWrap .zz text,.arWrap .spk path,.arWrap .sw,.arWrap .snow{transform-box:fill-box;transform-origin:center}
+.arWrap .zz text{animation:arZ 2s ease-in infinite}
+.arWrap .zz text:nth-child(2){animation-delay:.7s}
+@keyframes arZ{0%{opacity:0;transform:translate(0,6px) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(8px,-14px) scale(1.1)}}
+.arWrap .spk path{animation:arSpk .6s ease-in-out infinite alternate}
+.arWrap .spk path:nth-child(2){animation-delay:.2s}.arWrap .spk path:nth-child(3){animation-delay:.4s}
+@keyframes arSpk{from{opacity:.3;transform:scale(.5)}to{opacity:1;transform:scale(1.15)}}
+.arWrap .sw{animation:arDrip 1.1s ease-in infinite}
+@keyframes arDrip{0%{opacity:0;transform:translateY(-6px)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+.arWrap .snow{animation:arSnow 2.4s linear infinite}
+@keyframes arSnow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.arWrap .tear{animation:arDrip 1.6s ease-in infinite}
+.arWrap .qm{animation:arQ 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes arQ{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+/* speech bubble */
+.arB{position:absolute;left:50%;bottom:calc(100% - 4px);transform:translate(-50%,6px) scale(.9);transform-origin:50% 100%;min-width:92px;max-width:min(230px,62vw);width:max-content;background:#fff7e0;color:#2a1a0c;border:2px solid #d9a441;border-radius:14px;padding:6px 10px;font:600 .74rem/1.25 Georgia,'Times New Roman',serif;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9;letter-spacing:0;text-transform:none}
+.arB.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.arB::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:#d9a441}
+.arB::before{content:"";position:absolute;left:50%;top:100%;margin:-3px 0 0 -5px;border:5px solid transparent;border-top-color:#fff7e0;z-index:1}
+@media (prefers-reduced-motion:reduce){.arWrap *{animation:none!important;transition:none!important}}
+/* placement */
+#s-home .arWrap.arHome{--arW:clamp(78px,15.5vh,120px);margin:-2px auto -4px}
+.arWrap.arGame{--arW:58px;position:fixed;left:4px;bottom:calc(6px + env(safe-area-inset-bottom));pointer-events:none;z-index:6;transition:opacity .25s,transform .25s}
+.arWrap.arGame .arB{left:calc(100% + 2px);bottom:34%;transform:translate(-6px,0) scale(.9);transform-origin:0 100%;max-width:min(185px,60vw);min-width:0;text-align:left;font-size:.7rem;padding:5px 9px}
+.arWrap.arGame .arB.on{transform:translate(0,0) scale(1)}
+.arWrap.arGame .arB::before,.arWrap.arGame .arB::after{left:-12px;top:auto;bottom:10px;margin:0;border-top-color:transparent;border-right-color:#d9a441}
+.arWrap.arGame .arB::before{left:-8px;bottom:12px;margin:0;border-width:5px;border-top-color:transparent;border-right-color:#fff7e0}
+@media (max-height:779px){.arWrap.arGame{opacity:0;transform:translateY(24px)}.arWrap.arGame.show{opacity:1;transform:none}}
+
+.arWrap.arTour{--arW:56px;float:right;margin:-6px -2px 2px 8px;cursor:default;pointer-events:none}
+.arWrap.arTour .arB{display:none}
+.arWrap.arEnd{--arW:clamp(84px,14vh,116px);margin:0 auto -2px}
+.arWrap.arEnd .arB{max-width:min(250px,78vw);bottom:auto;top:calc(100% - 8px);transform:translate(-50%,-6px) scale(.9);transform-origin:50% 0}
+.arWrap.arEnd .arB.on{transform:translate(-50%,0) scale(1)}
+.arWrap.arEnd .arB::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#d9a441}
+.arWrap.arEnd .arB::before{top:auto;bottom:100%;margin:0 0 -3px -5px;border-top-color:transparent;border-bottom-color:#fff7e0}
+
+/* ===== v151: Tug of War referee + World Map guide ===== */
+.arWrap.arGame.arPop{opacity:0;transform:translateY(24px)}
+.arWrap.arGame.arPop.show{opacity:1;transform:none}
+.arWrap[data-m=panic] .armL{animation:arFanL .2s ease-in-out infinite}
+.arWrap[data-m=panic] .armR{animation:arFanR .2s ease-in-out infinite}
+.arWrap[data-m=panic] .bod{animation:arPanic .16s linear infinite}
+@keyframes arPanic{0%,100%{transform:translate(-1.8px,0)}50%{transform:translate(1.8px,-3px)}}
+.arWrap.arEnd.arEndIn{--arW:100%;margin:0 auto 4px;cursor:default}
+.arWrap.arEndIn svg{width:84px;margin:0 auto}
+.arWrap.arEndIn .arB{position:relative;left:auto;top:auto;bottom:auto;transform:none;margin:6px auto 0;max-width:100%;display:none;opacity:1}
+.arWrap.arEndIn .arB.on{display:block;transform:none}
+.arWrap.arEndIn .arB::before,.arWrap.arEndIn .arB::after{display:none}
+.arTip{display:flex;align-items:center;gap:8px;text-align:left;margin:6px 0 4px;background:#fff7e0;color:#2a1a0c;border:2px solid #d9a441;border-radius:14px;padding:6px 10px 6px 4px;font:600 .76rem/1.35 Georgia,'Times New Roman',serif}
+.arTip[hidden]{display:none}
+.arTip #cbAs{flex:none}
+.arTip .arWrap{--arW:50px;cursor:default;pointer-events:none}
+.arTip .arWrap .arB{display:none}
+.arTip b{color:#8a4b00}
+.arTip #cbAt>div+div{margin-top:3px}
+html.noaris .arTip{display:none!important}
+@keyframes arNudge{0%,100%{box-shadow:0 0 0 0 #ffd45a00}50%{box-shadow:0 0 0 6px #ffd45acc,0 0 18px #ffd45a}}
+.arNudge{animation:arNudge .8s ease-in-out 5}
+@keyframes arPick{0%,100%{stroke-width:3}50%{stroke-width:8}}
+.wmN.arPick circle.b{stroke:#ffd45a!important;animation:arPick .9s ease-in-out 8!important}
+@media (prefers-reduced-motion:reduce){.arNudge{animation:none!important;outline:3px solid #ffd45a}.wmN.arPick circle.b{animation:none!important;stroke-width:6}}
+/* ===== v152: per-world outfits ===== */
+.arWrap .fl{transform-box:fill-box;transform-origin:50% 0;animation:arFl 2.8s ease-in-out infinite alternate}
+@keyframes arFl{from{transform:rotate(-5deg)}to{transform:rotate(7deg)}}
+.arWrap[data-m=cheer] .fl,.arWrap[data-m=hot] .fl,.arWrap[data-m=wave] .fl,.arWrap[data-m=wow] .fl{animation-duration:.35s}
+.arWrap[data-m=panic] .fl,.arWrap[data-m=cold] .fl{animation-duration:.1s}
+.arWrap[data-m=sad] .fl,.arWrap[data-m=sleep] .fl{animation:none;transform:rotate(12deg)}
+.arWrap .gl{animation:arGl 2.4s ease-in-out infinite alternate}
+@keyframes arGl{from{opacity:.5}to{opacity:1}}
+.arWrap[data-m=cheer] .gl,.arWrap[data-m=wow] .gl,.arWrap[data-m=hot] .gl{animation-duration:.35s}
+.arWrap[data-m=panic] .gl{animation-duration:.1s}
+.arWrap[data-m=sleep] .gl{animation:none;opacity:.3}
+.arWrap .pf{transform-box:fill-box;transform-origin:center;animation:arPf 2.2s ease-in infinite}
+.arWrap .pf:nth-child(2){animation-delay:.7s}.arWrap .pf:nth-child(3){animation-delay:1.4s}
+@keyframes arPf{0%{opacity:0;transform:translateY(8px)}30%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}
+/* ===== v153: costume-change spin, idle tricks ===== */
+.arWrap.arSpin svg{transform-origin:50% 60%;animation:arSpin .9s cubic-bezier(.3,1.2,.5,1)}
+@keyframes arSpin{0%{transform:rotate(0) scale(1)}45%{transform:rotate(200deg) scale(1.3)}100%{transform:rotate(360deg) scale(1)}}
+.arWrap .tk{display:none;transform-box:view-box}
+.arWrap.arT .tk{display:block}
+.arWrap.arT[data-w=samurai] .tk{transform-origin:92px 126px;animation:arSlash .45s ease-in-out 4 alternate}
+@keyframes arSlash{from{transform:rotate(-70deg)}to{transform:rotate(45deg)}}
+.arWrap.arT[data-w=elementa] .tk{transform-origin:90px 136px;animation:arRock .5s ease-in-out 4 alternate}
+@keyframes arRock{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.arWrap.arT[data-w=atlantis] .bod,.arWrap.arT[data-w=astral] .bod{animation:arFloat 2.3s ease-in-out}
+@keyframes arFloat{0%,100%{transform:translateY(0)}35%,65%{transform:translateY(-14px)}}
+.arWrap.arT[data-w=cyber] .bod{animation:arGlitch .8s steps(2) 2}
+@keyframes arGlitch{0%,100%{transform:none;filter:none}25%{transform:translateX(-4px) skewX(10deg);filter:hue-rotate(90deg)}50%{transform:translateX(4px);filter:hue-rotate(-90deg)}75%{transform:translateX(-2px) skewX(-8deg)}}
+.arWrap.arT[data-w=ice] .bod{animation:arShiver .12s linear 14}
+.arWrap.arT[data-w=buganda] .bod,.arWrap.arT[data-w=roman] .bod{animation:arJump .45s ease-in-out 4}
+.arWrap.arT[data-w=gold] .bod,.arWrap.arT[data-w=jungle] .bod{animation:arSway .7s ease-in-out 3 alternate}
+@keyframes arSway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+/* ===== v154: wardrobe ===== */
+.arWrap .shd{transition:transform .2s}
+.arWrap:not([data-m=idle]):not([data-m=think]):not([data-m=sleep]) .shd{transform:translateY(-17px)}
+
+/* ===== v156: ARIS tower brag cards (floors 25, 50, 100, 200, 500, 1000) ===== */
+#arBrag{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--bc) 38%,#0b0716),#05030c 78%);overflow:hidden}
+#arBrag.on{display:flex;animation:bgIn .5s ease-out}
+@keyframes bgIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+html.noaris #arBrag .arWrap{display:block!important}
+#arBrag .bgCard{position:relative;width:min(92vw,380px);max-height:100%;padding:18px 16px 16px;border-radius:20px;text-align:center;color:#fff7e0;background:linear-gradient(170deg,#1a1230ee,#0c0818ee);border:2px solid var(--bc);box-shadow:0 0 0 4px #0008,0 0 38px color-mix(in srgb,var(--bc) 70%,transparent),inset 0 0 40px #0007;overflow:hidden;z-index:2}
+#arBrag .bgRays{position:absolute;left:50%;top:150px;width:560px;height:560px;margin:-280px 0 0 -280px;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--bc) 34%,transparent) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 66%);mask:radial-gradient(circle,#000 8%,transparent 66%);animation:bgSpin 26s linear infinite;pointer-events:none}
+@keyframes bgSpin{to{transform:rotate(360deg)}}
+#arBrag .bgTop{position:relative;font:800 11px/1 system-ui,sans-serif;letter-spacing:.28em;opacity:.8}
+#arBrag .bgFloor{position:relative;margin-top:6px}
+#arBrag .bgFloor small{display:block;font:800 13px/1 system-ui,sans-serif;letter-spacing:.4em;color:var(--bc)}
+#arBrag .bgFloor b{display:block;font:900 76px/1 Georgia,'Times New Roman',serif;color:#fff;text-shadow:0 0 18px var(--bc),0 4px 0 #0009}
+#arBrag .bgTitle{position:relative;display:inline-block;margin-top:4px;padding:5px 16px;border-radius:99px;font:900 15px/1.1 system-ui,sans-serif;letter-spacing:.14em;color:#1a1024;background:linear-gradient(180deg,#fff3c4,var(--bc))}
+#arBrag .bgStage{position:relative;width:240px;height:256px;margin:6px auto 0;--arW:150px}
+#arBrag .bgStage .arWrap{position:absolute;left:45px;top:52px;width:150px;z-index:2}
+#arBrag .bgBack,#arBrag .bgFront{position:absolute;inset:0;pointer-events:none}
+#arBrag .bgBack{z-index:1}#arBrag .bgFront{z-index:3}
+#arBrag .bgBack svg,#arBrag .bgFront svg{width:100%;height:100%;overflow:visible}
+#arBrag .bgLine{position:relative;min-height:54px;margin:12px 6px 0;padding:10px 12px;border-radius:14px;background:#ffffff14;border:1px solid #ffffff30;font:700 15px/1.35 system-ui,sans-serif}
+#arBrag .bgMeta{position:relative;margin-top:9px;font:700 11px/1.3 system-ui,sans-serif;opacity:.78;letter-spacing:.04em}
+#arBrag .bgBtns{position:relative;display:flex;gap:8px;margin-top:12px}
+#arBrag .bgBtns button{flex:1 1 0;min-width:0;width:auto;margin:0;box-sizing:border-box;padding:11px 8px;border-radius:12px;border:2px solid var(--bc);font:900 14px/1 system-ui,sans-serif;letter-spacing:.06em;cursor:pointer;color:#fff7e0;background:#ffffff14}
+#arBrag .bgBtns button.go{color:#1a1024;background:linear-gradient(180deg,#fff3c4,var(--bc))}
+#arBrag .bgConf{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#arBrag .bgConf i{position:absolute;top:-8%;font-style:normal;animation:bgFall linear infinite}
+@keyframes bgFall{to{transform:translateY(118vh) rotate(360deg)}}
+#arBrag .tw{animation:bgTw 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes bgTw{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+#arBrag .fl2{animation:bgFl 2.6s ease-in-out infinite alternate;transform-box:fill-box}
+#arBrag .wg{transform-origin:0% 60%;animation-name:bgWR}
+@keyframes bgWR{from{transform:rotate(7deg)}to{transform:rotate(-9deg)}}
+@keyframes bgFl{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){#arBrag .bgRays,#arBrag .bgConf i,#arBrag .tw,#arBrag .fl2{animation:none!important}}
+/* v157: ENDLESS TOWER ZONES. The backdrop changes every 25 floors (stone, clouds, stars, gold); the 100th floor is a named boss. The layer #twBd is built by twTh() in the main script. */
+#s-mg.twT{isolation:isolate}
+#twBd{display:none;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;animation:none!important}
+#s-mg.twT #twBd{display:block}
+#twBd *{pointer-events:none}
+#twBd .twZn{position:absolute;top:calc(58px + env(safe-area-inset-top));left:0;right:0;text-align:center;font:800 10px/1 system-ui,sans-serif;letter-spacing:.24em;color:#fff;opacity:.72;text-shadow:0 1px 4px #000}
+#twBd .bs{position:absolute;inset:0;display:none;background:radial-gradient(circle at 50% 45%,transparent 40%,#4a0a08aa 100%);box-shadow:inset 0 0 90px 16px #c0201a88;animation:tzBs 1.8s ease-in-out infinite alternate}
+#s-mg.twB #twBd .bs{display:block}
+@keyframes tzBs{from{opacity:.55}to{opacity:1}}
+#twBd.z0{background:radial-gradient(ellipse 70% 38% at 4% 100%,#ff8a3c44,transparent 70%),radial-gradient(ellipse 70% 38% at 96% 100%,#ff8a3c44,transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='72'%3E%3Cpath d='M0 0H132M0 36H132M0 72H132M66 0V36M0 36V72M132 36V72' fill='none' stroke='%23000' stroke-opacity='.38' stroke-width='3'/%3E%3C/svg%3E") 0 0/132px 72px,linear-gradient(#2a2e38,#12141a)}
+#twBd.z0::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 30% at 4% 100%,#ffb24a55,transparent 70%),radial-gradient(ellipse 50% 30% at 96% 100%,#ffb24a55,transparent 70%);animation:tzFk 2.2s ease-in-out infinite alternate}
+@keyframes tzFk{from{opacity:.45}to{opacity:1}}
+#twBd.z1{background:linear-gradient(#173a73,#3f7fc4 55%,#9cc9ee)}
+#twBd.z1::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a1428b0,#0a142850)}
+#twBd.z1 .cl{position:absolute;left:-30%;border-radius:999px;background:#fff;filter:blur(5px);box-shadow:34px -16px 0 8px #fff,-38px -8px 0 4px #fff;animation:tzCl linear infinite}
+@keyframes tzCl{from{transform:translateX(0)}to{transform:translateX(300%)}}
+#twBd.z2{background:radial-gradient(ellipse at 50% 125%,#5b2d8f77,transparent 60%),linear-gradient(#04030f,#0d0a2e 60%,#1a1050)}
+#twBd.z2 i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 5px #fff;animation:tzTn 3s ease-in-out infinite}
+@keyframes tzTn{0%,100%{opacity:.25}50%{opacity:1}}
+#twBd.z2 .mn{position:absolute;top:13%;right:11%;width:34px;height:34px;border-radius:50%;box-shadow:inset -11px -3px 0 0 #f4ecc8,0 0 22px #f4ecc844}
+#twBd.z2 .sh{position:absolute;width:90px;height:2px;background:linear-gradient(90deg,#fff,transparent);opacity:0;animation:tzSh 7s linear infinite}
+@keyframes tzSh{0%{opacity:0;transform:translate(0,0) rotate(-25deg)}3%{opacity:1}12%{opacity:0;transform:translate(-260px,120px) rotate(-25deg)}100%{opacity:0}}
+#twBd.z3{background:radial-gradient(ellipse at 50% 30%,#ffd45a55,transparent 65%),linear-gradient(#3a2208,#7a4a10 55%,#2a1604)}
+#twBd.z3::before{content:"";position:absolute;left:50%;top:30%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(#ffd45a2e 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 5%,transparent 65%);mask:radial-gradient(circle,#000 5%,transparent 65%);animation:tzSp 40s linear infinite}
+@keyframes tzSp{to{transform:rotate(360deg)}}
+#twBd.z3 b{position:absolute;bottom:-8%;font-weight:400;color:#ffd45a;text-shadow:0 0 8px #ffb020;opacity:.85;animation:tzUp linear infinite}
+@keyframes tzUp{to{transform:translateY(-115vh) rotate(180deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){#twBd,#twBd *,#twBd::before,#twBd::after{animation:none!important}}

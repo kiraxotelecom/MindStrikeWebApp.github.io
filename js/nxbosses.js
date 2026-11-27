@@ -1,0 +1,21 @@
+/* MindStrike 2 Nexus — PLACEHOLDER BOSS SPRITES for the Boss Duel (CraftPix free packs: knights, trolls, wizards, pirate).
+   Licence: CraftPix freebie licence — commercial use in games allowed, no attribution required; raw files may not be resold
+   or used for AI training (https://craftpix.net/file-licenses/). Sheets are built from the packs' PNG frames: one WebP strip
+   per animation in img/bosses/<world>_<anim>.webp, frames trimmed to a shared box, 300 px tall. Swap these files (same names,
+   update META) when the final boss art arrives.
+   Aris uses the same player: keys aris_<armour> (the CraftPix woman warriors recoloured to Aris: brown skin, purple-black hair,
+   blue eyes, armour tinted per armour; built by assets_review/aris.html). Aris also has a jump animation for victories.
+   NXSP.mount(el, key) → player; player.play(anim, {loop, hold, then}) with anim in idle|attack|hurt|die|jump. */
+(function(){
+const META={"roman":{"fw":440,"fh":300,"a":{"idle":10,"attack":10,"hurt":10,"die":10}},"samurai":{"fw":352,"fh":300,"a":{"idle":10,"attack":10,"hurt":10,"die":10}},"gold":{"fw":336,"fh":300,"a":{"idle":10,"attack":10,"hurt":10,"die":10}},"jungle":{"fw":382,"fh":300,"a":{"idle":10,"attack":10,"hurt":10,"die":10}},"cyber":{"fw":380,"fh":300,"a":{"idle":10,"attack":10,"hurt":10,"die":10}},"buganda":{"fw":376,"fh":300,"a":{"idle":10,"attack":10,"hurt":10,"die":10}},"ice":{"fw":474,"fh":300,"a":{"idle":5,"attack":5,"hurt":5,"die":5}},"astral":{"fw":487,"fh":300,"a":{"idle":5,"attack":5,"hurt":5,"die":5}},"elementa":{"fw":448,"fh":300,"a":{"idle":5,"attack":5,"hurt":5,"die":5}},"atlantis":{"fw":393,"fh":300,"a":{"idle":7,"attack":7,"hurt":7,"die":7}},"aris_tunic":{"fw":356,"fh":300,"a":{"idle":10,"attack":10,"hurt":10,"die":10,"jump":10}},"aris_lorica":{"fw":328,"fh":300,"a":{"idle":10,"attack":10,"hurt":10,"die":10,"jump":10}},"aris_centurion":{"fw":328,"fh":300,"a":{"idle":10,"attack":10,"hurt":10,"die":10,"jump":10}},"aris_ember":{"fw":356,"fh":300,"a":{"idle":10,"attack":10,"hurt":10,"die":10,"jump":10}},"aris_frost":{"fw":328,"fh":300,"a":{"idle":10,"attack":10,"hurt":10,"die":10,"jump":10}},"aris_phoenix":{"fw":301,"fh":300,"a":{"idle":10,"attack":10,"hurt":10,"die":10,"jump":10}},"aris_regalia":{"fw":301,"fh":300,"a":{"idle":10,"attack":10,"hurt":10,"die":10,"jump":10}}};
+const FPS={idle:9,attack:14,hurt:12,die:11,jump:12};
+function mount(el,w){const M=META[w];if(!M||!el)return null;el.innerHTML='';const s=document.createElement('nd-sprite');s.style.aspectRatio=M.fw+'/'+M.fh;el.appendChild(s);
+ Object.keys(M.a).forEach(a=>{const i=new Image();i.src=`img/bosses/${w}_${a}.webp`});
+ let cur='idle',fr=0,t0=0,opt={loop:true},raf=0;
+ const set=()=>{const n=M.a[cur];s.style.backgroundImage=`url(img/bosses/${w}_${cur}.webp)`;s.style.backgroundSize=`${n*100}% 100%`;s.style.backgroundPosition=`${n>1?fr/(n-1)*100:0}% 0`};
+ const tick=t=>{raf=requestAnimationFrame(tick);if(!s.isConnected){cancelAnimationFrame(raf);return}const n=M.a[cur],f=Math.floor((t-t0)/1000*(FPS[cur]||10));
+  if(f>=n){if(opt.loop)fr=f%n;else{fr=n-1;set();if(!opt.done){opt.done=1;if(opt.hold)return;const th=opt.then;cur='idle';opt={loop:true};t0=t;if(th)th()}return}}else fr=f;set()};
+ const P={play(a,o){if(!M.a[a])a='idle';cur=a;opt=Object.assign({loop:a==='idle'},o||{});t0=performance.now();fr=0;set()},get cur(){return cur},el:s,meta:M};
+ set();raf=requestAnimationFrame(tick);return P}
+window.NXSP={has:w=>!!META[w],mount,META};
+})();
