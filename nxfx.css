@@ -175,3 +175,33 @@ html.nx3d .bm-cta::after,html.nx3d #again::after,html.nx3d #nextB::after{content
 #kxE.nxCine .nxBanner b{display:block;font:900 clamp(2rem,10vw,3rem)/1 Georgia,serif;letter-spacing:.18em;color:#1a0d04;text-shadow:0 2px 0 rgba(255,255,255,.5)}
 @keyframes nxBan{0%{transform:translateX(-50%) scale(3) rotate(-6deg);opacity:0;filter:blur(8px)}60%{opacity:1;filter:none}100%{transform:translateX(-50%) scale(1) rotate(0);opacity:1}}
 @media (prefers-reduced-motion:reduce){#kxE.nxCine .nxBanner{animation:none}#kxE.nxCine.nxFreeze .kSh{filter:none;transform:none}}
+
+/* Imperial Frontier map backdrop (2.0.3): CraftPix lava-fields level maps, start at the bottom bridge, portal at the top */
+#s-wmap #wmBox{background:linear-gradient(rgba(10,5,12,.30),rgba(10,5,12,.15) 40%,rgba(10,5,12,.45)),url(img/frontier_map.webp) 50% 100%/100% auto no-repeat,#13101f!important}
+
+/* ===== Imperial Frontier layout (2.0.3, js/nxfront.js) ===== */
+#s-wmap .wmG.nxTight{padding-top:7px;padding-bottom:7px}
+#s-wmap .wmG.nxTight small{font-size:.86em;line-height:1.35}
+#s-wmap nx-gens.nxGens{display:block;padding:8px 8px 9px}
+#s-wmap nx-gens nx-gh{display:block;font-weight:900;letter-spacing:.08em;font-size:.82rem;color:var(--wa,#ffd47a);margin:0 2px 7px}
+#s-wmap nx-gens nx-grow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#s-wmap nx-gens nx-gc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:7px 4px 6px;border-radius:10px;background:rgba(0,0,0,.28);border:1px solid color-mix(in srgb,var(--wa,#ffd47a) 30%,transparent);min-width:0}
+#s-wmap nx-gens nx-gc.sup{background:linear-gradient(rgba(255,200,80,.12),rgba(0,0,0,.3));border-color:color-mix(in srgb,var(--wa,#ffd47a) 65%,transparent)}
+#s-wmap nx-gens nx-gc.dn{opacity:.55;filter:grayscale(.6)}
+#s-wmap nx-gens nx-gi{display:block;font-size:1.5rem;line-height:1}
+#s-wmap nx-gens nx-gi .ea{width:1.6rem;height:1.6rem}
+#s-wmap nx-gens nx-gn{display:block;font-weight:900;font-size:.72rem;letter-spacing:.03em;line-height:1.2;overflow-wrap:anywhere}
+#s-wmap nx-gens nx-gr{display:block;font-size:.64rem;opacity:.75;line-height:1.2}
+#s-wmap .wmG.nxGate{border-color:#ffb347;box-shadow:0 0 12px rgba(255,170,60,.25)}
+#s-wmap nx-notes{display:block;flex:none;width:min(94%,390px);margin:8px auto 4px;border-radius:14px;border:1px solid color-mix(in srgb,var(--wa,#ffd47a) 45%,transparent);background:rgba(10,6,4,.6);overflow:hidden}
+#s-wmap nx-notes nx-nh{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer}
+#s-wmap nx-notes nx-nt{display:block;font-weight:900;letter-spacing:.06em;font-size:.82rem;color:var(--wa,#ffd47a);white-space:nowrap}
+#s-wmap nx-notes nx-ns{display:block;flex:1;min-width:0;font-size:.74rem;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-wmap nx-notes nx-nc{display:block;font-size:.7rem;opacity:.8}
+#s-wmap nx-notes nx-nb{display:none;padding:0 8px 8px;flex-direction:column;gap:6px}
+#s-wmap nx-notes.open nx-nb{display:flex}
+#s-wmap nx-notes .wmG{width:auto;margin:0}
+/* fog of war stays, but lets the painted map show through dimly */
+#s-wmap #wmBox svg>rect[fill="url(#wmG)"]{opacity:.5}
+/* no "unexplored" label on the fog */
+#s-wmap #wmBox .wmQ{display:none}

@@ -517,7 +517,7 @@ html:not(.noaris) #fcAlt{display:none!important}
    sw.js after every change. Plays on every load and again when the app returns after 10+ minutes in the background (never during a
    match). Tap skips. Animation and colours are CSS at the top of #spl. */
 (function(){
-window.APP_VER='2.0.2';
+window.APP_VER='2.0.3';
 const RMq=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let tpl='',tm=[];
 function setVer(){const t=document.getElementById('verTx');if(t)t.textContent='Version '+APP_VER;const v=document.getElementById('splV');if(v)v.textContent=APP_VER.toUpperCase()}
@@ -572,4 +572,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="js/nxbosses.js"></script>
 <script src="js/nxduel.js"></script>
 <script src="js/nxeco.js"></script>
+<script src="js/nxfront.js"></script>
 </body></html>

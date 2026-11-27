@@ -245,3 +245,126 @@
 #nxD nd-slash.arrow::before{content:'';position:absolute;right:-2px;top:-5px;border:7px solid transparent;border-left:12px solid #e8eef4;border-right:0}
 #nxD nd-slash.arrow.crit{height:6px;filter:drop-shadow(0 0 10px var(--ac)) drop-shadow(0 0 20px var(--ac))}
 @keyframes ndArrow{0%{transform:translateX(0);opacity:0}15%{opacity:1}100%{transform:translateX(var(--pd,200px));opacity:1}}
+
+/* ===== painted battlefields (2.0.3): CraftPix battle backgrounds replace the gradient wall, 3D floor and pillars ===== */
+#nxD nd-scene,#nxD nd-front{position:absolute;display:block;inset:-5% -6% -3%;background-size:cover;background-position:50% 100%;background-repeat:no-repeat;pointer-events:none}
+#nxD nd-scene{transform:translateZ(-2px);filter:saturate(.9) brightness(.92)}
+#nxD nd-front{inset:-5% -6% -4%;transform-origin:50% 30%;transform:translateZ(60px) scale(.914);filter:brightness(.85)}
+#nxD.scn nf-wall,#nxD.scn nf-floor,#nxD.scn nf-pillar{display:none}
+#nxD.scn nf-stage{background:#1a1a12}
+#nxD.scn nf-fighter{bottom:13%}
+#nxD.scn nf-shadow{opacity:.55}
+#nxD.p3 nd-scene{filter:sepia(.5) hue-rotate(-30deg) saturate(1.6) brightness(.85)}
+#nxD.ndFinish nd-scene,#nxD.ndFinish nd-front{filter:brightness(.45) saturate(.6);transition:filter .6s}
+#nxD nd-scene{transition:opacity .8s ease}
+#nxD nd-scene.px{image-rendering:pixelated}
+
+/* ===== duel title card (2.0.3) ===== */
+nd-intro,nd-intro *{box-sizing:border-box}
+nd-intro{position:fixed;inset:0;z-index:99980;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px 16px;text-align:center;color:#f6ead0;font-family:Georgia,'Times New Roman',serif;overflow:hidden;cursor:pointer;
+ background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--ac) 38%,#1a0c06),#050307 72%);animation:ndIIn .35s ease-out both}
+nd-intro.out{animation:ndIOut .5s ease-in forwards}
+nd-intro nd-ib{position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--ac) 22%,transparent) 0 6deg,transparent 6deg 18deg);opacity:.35;animation:ndISpin 18s linear infinite;pointer-events:none}
+nd-intro>*:not(nd-ib){position:relative;display:block}
+nd-intro nd-ik{font-size:13px;letter-spacing:.18em;text-transform:uppercase;opacity:.75;animation:ndIUp .5s .1s both}
+nd-intro nd-it{font-size:clamp(26px,9vw,40px);font-weight:900;letter-spacing:.08em;color:#ffe2a0;text-shadow:0 0 18px var(--ac),0 3px 0 #000;animation:ndISlam .55s .2s cubic-bezier(.2,1.6,.4,1) both}
+nd-intro nd-vs{display:flex!important;align-items:flex-end;justify-content:center;gap:0;width:min(96vw,420px);height:min(62vw,250px);margin:4px 0}
+nd-intro nd-iv{display:block;height:100%;flex:1 1 0;min-width:0;display:flex;justify-content:center;align-items:flex-end}
+nd-intro nd-iv.a{height:72%;animation:ndIL .6s .35s cubic-bezier(.2,1.2,.4,1) both}
+nd-intro nd-iv.b{animation:ndIR .6s .35s cubic-bezier(.2,1.2,.4,1) both}
+nd-intro nd-iv nd-sprite{display:block;height:100%;width:auto;max-width:none;background-repeat:no-repeat}
+nd-intro nd-iv.b nd-sprite{transform:scaleX(-1)}
+nd-intro nd-ix{align-self:center;flex:none;margin:0 -10px;z-index:2;font-size:30px;font-weight:900;color:#fff;text-shadow:0 0 14px var(--ac),0 0 4px #000;animation:ndISlam .5s .7s cubic-bezier(.2,1.8,.4,1) both}
+nd-intro nd-in{font-size:clamp(20px,6.4vw,28px);font-weight:900;letter-spacing:.06em;color:#fff;text-shadow:0 0 12px var(--ac),0 2px 0 #000;animation:ndIUp .5s .9s both}
+nd-intro nd-ig{font-size:15px;font-style:italic;opacity:.9;max-width:320px;animation:ndIUp .5s 1.1s both}
+nd-intro nd-ir{margin-top:6px;font-size:12px;letter-spacing:.06em;padding:6px 12px;border-radius:99px;background:rgba(0,0,0,.4);border:1px solid color-mix(in srgb,var(--ac) 60%,transparent);animation:ndIUp .5s 1.3s both}
+nd-intro nd-iskip{position:absolute!important;bottom:calc(18px + env(safe-area-inset-bottom));font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.45}
+@keyframes ndIIn{from{opacity:0}to{opacity:1}}
+@keyframes ndIOut{to{opacity:0;transform:scale(1.08)}}
+@keyframes ndISpin{to{transform:rotate(360deg)}}
+@keyframes ndIUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ndISlam{from{opacity:0;transform:scale(2.4)}to{opacity:1;transform:none}}
+@keyframes ndIL{from{opacity:0;transform:translateX(-60%)}to{opacity:1;transform:none}}
+@keyframes ndIR{from{opacity:0;transform:translateX(60%)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){nd-intro,nd-intro *{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* ===================== FIGHTING-GAME HUD + KEYPAD (2.0.3) ===================== */
+/* top HUD: portrait · slanted bar · crest · slanted bar · portrait */
+#nxD nf-top{max-width:460px;gap:6px;align-items:center;padding:2px 0}
+#nxD nx-pf{display:block;flex:none;width:46px;height:46px;border-radius:12px;overflow:hidden;position:relative;
+ background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--ac) 35%,#2a1a10),#0c0806);border:2px solid #d9b46a;box-shadow:0 0 0 2px #120a05,0 3px 8px rgba(0,0,0,.7),inset 0 0 10px rgba(0,0,0,.8)}
+#nxD nx-pf.a{transform:skewX(-8deg)}#nxD nx-pf.b{transform:skewX(8deg);border-color:#e0705a}
+#nxD nx-pf canvas{display:block;width:100%;height:100%;transform:scale(1.12)}
+#nxD nx-pf.a canvas{transform:skewX(8deg) scale(1.12)}#nxD nx-pf.b canvas{transform:skewX(-8deg) scale(1.12)}
+#nxD nf-nm{font:900 .66rem/1.25 system-ui,sans-serif;letter-spacing:.12em;text-shadow:0 1px 0 #000,0 0 6px rgba(0,0,0,.8);margin:0 4px 3px}
+#nxD nf-hp.a nf-nm{color:#d8ffcf}#nxD nf-hp.b nf-nm{color:#ffd9cf}
+#nxD nf-bar{height:16px;border-radius:3px;background:linear-gradient(#0a0605,#1e120c);border:2px solid #d9b46a;box-shadow:0 0 0 2px #120a05,inset 0 3px 6px #000,0 3px 6px rgba(0,0,0,.6)}
+#nxD nf-hp.a nf-bar{transform:skewX(-18deg)}#nxD nf-hp.b nf-bar{transform:skewX(18deg);border-color:#e0705a}
+#nxD nf-bar i{background:linear-gradient(#d8ff9a 0%,#7be04a 35%,#2f9a22 70%,#1c6a14 100%)}
+#nxD nf-hp.b nf-bar i{background:linear-gradient(#ffc39a 0%,#ff5a3a 35%,#c0201a 70%,#7a0e0a 100%)}
+#nxD nf-bar b{background:linear-gradient(#fff6c0,#ffb030)}
+#nxD nf-bar u{background:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.05) 45%,transparent 50%),repeating-linear-gradient(90deg,transparent 0 9px,rgba(0,0,0,.18) 9px 10px)}
+#nxD nf-bar s{width:3px;background:#120a05}
+#nxD nf-clock{width:48px;height:52px;border-radius:0;border:0;font:900 1.1rem/1 Georgia,serif;color:#fff3c8;text-shadow:0 0 8px var(--ac),0 2px 0 #000;
+ background:linear-gradient(160deg,#f6dc9a,#a8782e 45%,#5a3a12);clip-path:polygon(50% 0,100% 22%,100% 70%,50% 100%,0 70%,0 22%);position:relative}
+#nxD nf-clock::before{content:'';position:absolute;inset:3px;clip-path:inherit;background:radial-gradient(circle at 50% 40%,#3a2614,#140a04);z-index:-1}
+#nxD nf-clock{isolation:isolate}
+#nxD nf-clock.low{color:#ff8a7a;background:linear-gradient(160deg,#ffb0a0,#c0301a 45%,#5a0a06)}
+/* phase + strike meter row */
+#nxD nd-sub{max-width:460px;padding:0 4px}
+#nxD nd-phase{padding:4px 12px;border-radius:4px;transform:skewX(-14deg);background:linear-gradient(#2a1a0e,#120a05);border:1.5px solid var(--ac);box-shadow:0 0 10px color-mix(in srgb,var(--ac) 40%,transparent);font-size:.62rem}
+#nxD nd-meter{gap:4px}
+#nxD nd-meter i{width:22px;height:10px;transform:skewX(-24deg);background:#140c06;border:1.5px solid #6a5238;box-shadow:inset 0 2px 3px #000}
+#nxD nd-meter i.on{background:linear-gradient(#fff8d0,#ffd24a 40%,var(--ac));border-color:#fff2c8;box-shadow:0 0 8px var(--ac),0 0 16px color-mix(in srgb,var(--ac) 60%,transparent)}
+/* info line */
+#nxD nf-info{font-size:.9rem;text-shadow:0 1px 2px #000}
+/* the pad sits on a forged panel */
+#nxD nf-pad{width:min(100%,420px);margin-top:4px;padding:10px 10px 12px;border-radius:18px;position:relative;
+ background:linear-gradient(rgba(255,255,255,.04),transparent 30%),radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--ac) 16%,transparent),transparent 60%),linear-gradient(#21160e,#120b07);
+ border:1.5px solid #5a4430;box-shadow:inset 0 1px 0 rgba(255,220,160,.18),inset 0 -8px 20px rgba(0,0,0,.6),0 8px 24px rgba(0,0,0,.6)}
+#nxD nf-pad::before{content:'';position:absolute;left:18%;right:18%;top:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--ac),transparent);opacity:.8}
+/* number plaque */
+#nxD nf-num{width:150px;margin:0 auto 10px;padding:6px 0 4px;border-radius:12px;font:900 2.2rem/1.15 Georgia,serif;color:#fff6dc;letter-spacing:.06em;
+ text-shadow:0 0 12px var(--ac),0 2px 0 #000;background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--ac) 25%,transparent),transparent 70%),linear-gradient(#070403,#150d08);
+ border:2px solid var(--ac);box-shadow:0 0 0 3px #120a05,0 0 0 4.5px #6a5238,0 0 18px color-mix(in srgb,var(--ac) 45%,transparent),inset 0 4px 12px #000}
+/* powers: round medallions */
+#nxD nd-pw{gap:6px;margin-bottom:10px}
+#nxD nd-pw button{aspect-ratio:1;max-width:52px;width:100%;margin:0 auto;padding:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 50% 30%,#4a3622,#1a110a 70%);border:2px solid #b08a50;box-shadow:0 0 0 2px #0e0805,inset 0 2px 0 rgba(255,230,180,.25),inset 0 -4px 8px rgba(0,0,0,.6),0 3px 6px rgba(0,0,0,.6);font-size:1.05rem}
+#nxD nd-pw small{font-size:.36rem;letter-spacing:.04em;margin-top:1px;opacity:.9}
+#nxD nd-pw em{top:-4px;right:-4px;min-width:17px;font-size:.58rem;line-height:17px;border-radius:9px;border:1.5px solid #120a05;box-shadow:0 1px 3px #000}
+#nxD nd-pw button.on{background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--ac) 70%,#fff),color-mix(in srgb,var(--ac) 45%,#1a110a) 70%);border-color:#fff2c8;box-shadow:0 0 0 2px #0e0805,0 0 14px var(--ac)}
+#nxD nd-pw button:not(:disabled):active{transform:scale(.92)}
+#nxD nd-pw .fin.ready{background:radial-gradient(circle at 50% 30%,#fff3c0,var(--ac) 70%)}
+/* keys: forged bronze */
+#nxD nf-keys{gap:7px}
+#nxD nf-keys button{position:relative;padding:12px 0 11px;border-radius:12px;font:900 1.4rem/1 Georgia,serif;color:#fff3dc;text-shadow:0 2px 0 #000,0 0 8px rgba(255,200,120,.25);
+ background:linear-gradient(#6a5236,#3a2a1a 45%,#221710);border:1.5px solid #a07c4a;
+ box-shadow:0 0 0 1.5px #0c0705,inset 0 2px 0 rgba(255,236,200,.35),inset 0 -3px 0 rgba(0,0,0,.35),0 5px 0 #0c0705,0 7px 10px rgba(0,0,0,.5);transition:transform .06s,box-shadow .06s,filter .1s}
+#nxD nf-keys button::after{content:'';position:absolute;left:8%;right:8%;top:3px;height:35%;border-radius:8px 8px 40% 40%;background:linear-gradient(rgba(255,255,255,.18),transparent);pointer-events:none}
+#nxD nf-keys button:active{transform:translateY(5px);filter:brightness(1.15);box-shadow:0 0 0 1.5px #0c0705,inset 0 2px 0 rgba(255,236,200,.2),0 0 0 #0c0705,0 0 14px color-mix(in srgb,var(--ac) 70%,transparent)}
+#nxD nf-keys .del{background:linear-gradient(#8a2a1e,#4a0e08 50%,#2a0604);border-color:#c0503a;font-size:1.2rem}
+#nxD nf-keys .go{font:900 1.15rem/1 Georgia,serif;letter-spacing:.2em;color:#2a1204;text-shadow:0 1px 0 rgba(255,255,255,.5);overflow:hidden;
+ background:linear-gradient(#fff2c0,#ffc456 35%,#e07a18 75%,#a8440a);border:2px solid #fff2c8;
+ box-shadow:0 0 0 1.5px #0c0705,inset 0 2px 0 rgba(255,255,255,.6),inset 0 -4px 0 rgba(120,40,0,.35),0 5px 0 #5a2204,0 0 18px color-mix(in srgb,var(--ac) 50%,transparent)}
+#nxD nf-keys .go::before{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);animation:ndSheen 2.8s ease-in-out infinite}
+@keyframes ndSheen{0%,55%{left:-60%}100%{left:130%}}
+#nxD nf-keys .go:active{box-shadow:0 0 0 1.5px #0c0705,0 0 0 #5a2204,0 0 26px var(--ac)}
+@media (prefers-reduced-motion:reduce){#nxD nf-keys .go::before{animation:none;display:none}}
+#nxD nf-keys button,#nxD nf-num,#nxD nf-clock,#nxD nf-nm{font-variant-numeric:lining-nums tabular-nums}
+#nxD nf-keys button:not(.go),#nxD nf-num,#nxD nf-clock{font-family:'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',serif}
+
+/* blurred world behind the whole duel (2.0.3): the current arena scene, out of focus, under the old gradient */
+#nxD{isolation:isolate}
+#nxD nd-blur{position:absolute;inset:-40px;z-index:-1;display:block;background-size:cover;background-position:50% 60%;filter:blur(12px) brightness(.8) saturate(1.2);transform:scale(1.08);transition:background-image .8s ease;pointer-events:none}
+#nxD nd-blur::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--ac,#ffb347) 18%,transparent),rgba(7,5,10,.35) 55%,rgba(7,5,10,.7))}
+#nxD.p3 nd-blur{filter:blur(14px) brightness(.45) saturate(1.4) sepia(.3) hue-rotate(-20deg)}
+
+/* surprise moves */
+#nxD nd-minion{position:absolute;display:block;bottom:13%;right:30%;height:42%;width:30%;transform-style:preserve-3d;z-index:3;pointer-events:none}
+#nxD nd-minion.fly{bottom:34%;right:40%;height:38%}
+#nxD nd-minion nd-sprite{display:block;height:100%;width:auto;margin-left:auto}
+#nxD nd-ball{position:absolute;left:10%;top:35%;width:34px;height:34px;display:block;background-size:300% 100%;background-repeat:no-repeat;animation:ndBall .3s steps(2) infinite;filter:drop-shadow(0 0 8px #fff)}
+@keyframes ndBall{from{background-position:0 0}to{background-position:100% 0}}
+#nxD nd-dust{position:absolute;left:50%;bottom:0;width:160%;height:30%;margin-left:-80%;display:block;border-radius:50%;border:4px solid rgba(255,230,180,.8);animation:ndDust .7s ease-out forwards;pointer-events:none}
+@keyframes ndDust{from{transform:scale(.2);opacity:1}to{transform:scale(1.4);opacity:0}}
