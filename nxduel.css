@@ -426,3 +426,20 @@ nd-intro nd-iv{position:relative}
 @keyframes ndFlick{50%{filter:drop-shadow(0 0 22px var(--ac)) brightness(1.25)}}
 #nxD nd-wave{position:absolute;display:block;width:44px;height:58px;margin:-29px 0 0 -10px;z-index:6;pointer-events:none;border-radius:50%;border-right:6px solid #fff;
  filter:drop-shadow(0 0 5px var(--ac)) drop-shadow(0 0 12px var(--ac))}
+/* finisher preview */
+#nxD.pv nf-pad,#nxD.pv nf-hist,#nxD.pv nd-meter{visibility:hidden}
+#nxD.pv nd-phase{background:linear-gradient(#3a2a0e,#1a1006);color:#ffe2a0}
+
+/* boss rush results */
+nd-rres,nd-rc,nd-rt,nd-rk,nd-rl,nd-rb{display:block}
+nd-rres{position:fixed;inset:0;z-index:99985;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,3,8,.82)}
+nd-rc{width:min(100%,340px);padding:20px 16px 16px;border-radius:18px;text-align:center;color:#f6ead0;font-family:Georgia,serif;background:linear-gradient(160deg,#2a1d0e,#120c1e);border:2px solid #d8a84a;box-shadow:0 18px 60px rgba(0,0,0,.6);animation:ndIIn .35s ease-out}
+nd-rt{font-size:1.35rem;font-weight:900;letter-spacing:.06em;color:#ffd47a;text-shadow:0 0 14px rgba(255,190,90,.5)}
+nd-rk{font-size:1.4rem;letter-spacing:.2em;margin:8px 0}
+nd-rl{font-size:.92rem;margin:5px 0}nd-rl b{color:#ffe2a0}nd-rl em{color:#7be04a;font-style:normal;font-weight:900}nd-rl.sm{font-size:.74rem;opacity:.7}
+nd-rb{display:flex!important;gap:8px;margin-top:12px}
+nd-rb button{flex:1;min-width:0;width:auto;margin:0;padding:12px 6px;border-radius:12px;font-weight:900;letter-spacing:.08em;background:linear-gradient(#ffe0a0,#e6b86a);color:#2a1604;border:2px solid #fff2c8}
+nd-rb button[data-r=close]{background:linear-gradient(#3a2a1a,#1c140e);color:#ffe2a0;border-color:#6a5238}
+/* 2.0.7: the dazed / finishing moment dims the arena gently instead of turning it near-black */
+#nxD.ndFinish nd-scene,#nxD.ndFinish nd-front{filter:brightness(.72) saturate(.85)!important}
+#nxD.ndFinish nf-stage{box-shadow:inset 0 0 50px rgba(0,0,0,.55)!important}

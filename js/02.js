@@ -2596,7 +2596,7 @@ function hrtRow(n,u,p,risk){const s=HSH[wdKey()];return Array.from({length:n},(_
 function hpRender(){if(!G)return;if(G.hpB!==!!G.boss){G.hpB=!!G.boss;G.hp=[null,null]}G.hp=G.hp||[null,null];G.hp[G.cur]={m:G.maxAtt,u:G.att,r:G.rf&&G.rf.risk?1:0};
  [0,1].forEach(p=>{const e=$('#hp'+p);if(!e)return;const s=G.hp[p]||{m:G.maxAtt,u:0,r:0},on=p===G.cur;e.className='hp p'+p+(on?' on':' off');e.innerHTML=hrtRow(s.m,s.u,p,on&&s.r);e.setAttribute('aria-label',nm(p)+': '+(s.m-s.u)+' attempts left')})}
 function render(msg){if(!G)return;const b=G.boss;
- $('#n0').textContent=(PRO.ps&&!PSKI[PRO.ps]?PSK[PRO.ps][0]+' ':'')+nm(0)+(G.combo[0]>1?' 🔥'+G.combo[0]:'');$('#n1h').textContent=nm(1)+(G.mode==='AI'?' '+mood():G.combo[1]>1?' 🔥'+G.combo[1]:'');$('#s0').textContent=G.score[0];skinHud();try{KXB.sync()}catch(e){}$('#s1').textContent=G.score[1];
+ $('#n0').textContent=nm(0)+(G.combo[0]>1?' 🔥'+G.combo[0]:'');$('#n1h').textContent=nm(1)+(G.mode==='AI'?(eKS()&&KSC[eKS()]?'':' '+mood()):G.combo[1]>1?' 🔥'+G.combo[1]:'');$('#s0').textContent=G.score[0];skinHud();try{KXB.sync()}catch(e){}$('#s1').textContent=G.score[1];
  $('#h0').classList.toggle('act',G.cur===0&&G.mode==='PVP');$('#h1').classList.toggle('act',G.cur===1&&G.mode==='PVP');
  $('#lvl').textContent=b?'BOSS PHASE':`ROUND ${G.round}`;
  $('#tgt').textContent=b?`${G.layers}/${G.total} SHIELDS`:(G.M.t<9999?`TARGET ${G.M.t}`:G.M.label);

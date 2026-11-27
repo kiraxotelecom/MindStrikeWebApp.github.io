@@ -38,3 +38,4 @@
 @keyframes nfEmb{50%{transform:translateY(-6px) scale(1.04);box-shadow:0 0 46px rgba(255,190,90,.65),inset 0 0 30px rgba(0,0,0,.7)}}
 @keyframes nfEmbR{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#nxFin nx-emb,#nxFin nx-emb::after{animation:none}}
+#nxFin nx-info button.naPv{background:linear-gradient(#3a2a1a,#1c140e)!important;color:#ffe2a0!important;border:1.5px solid #d9b46a!important}

@@ -40,18 +40,20 @@ function tgPay(w){if(!ai())return'';const q=PRO.tgs=PRO.tgs||{d:'',n:0,w:0,h:0},
   if(w===0&&L==='Hard'&&!q.h){q.h=1;gems(2,'First Hard Tug win');h+='<br>💎 <b>+2 💎</b> · first win on HARD!'}}
  LS.set('ms_pro',PRO);try{profUI()}catch(e){}return h}
 function end(w){const rw=tgPay(w);try{ARIS.tugEnd({neutral:!ai(),win:w===0,w:nm(w),l:nm(1-w)})}catch(e){}sfx('fanfare');burst(['🏆','✨','🎉'],34);$('#tgEndT').innerHTML=`${ICO[w]} <b style="color:${COL[w]}">${E(nm(w))}</b> WINS!<br><small>🏆 ${E(nm(0))} ${wins[0]} – ${wins[1]} ${E(nm(1))}${lastLoser>=0?'<br>'+E(nm(lastLoser))+' starts the rematch':''}</small>${rw}`;$('#tgEnd').classList.add('on')}
-function step(){fv+=(W/2+T.pos*W*.34-fx)*.08;fv*=.86;fx+=fv;const lean=(fx-W/2)*.22,hl=36+lean,hr=W-36+lean,y0=118,m=N>>1,rest=(hr-hl)/(N-1)*1.04;
+function step(){const ON=window.NXTUG_ON,EDGE=ON?96:36;fv+=(W/2+T.pos*W*(ON?.19:.34)-fx)*.08;fv*=.86;fx+=fv;const lean=(fx-W/2)*.22,hl=EDGE+lean,hr=W-EDGE+lean,y0=118,m=N>>1,rest=(hr-hl)/(N-1)*1.04;
  P.forEach((p,i)=>{if(i&&i<N-1){const vx=(p.x-p.ox)*.985,vy=(p.y-p.oy)*.985;p.ox=p.x;p.oy=p.y;p.x+=vx;p.y+=vy+.32}});
  for(let k=0;k<8;k++){P[0].x=hl;P[0].y=y0;P[N-1].x=hr;P[N-1].y=y0;P[m].x=fx;
   for(let i=0;i<N-1;i++){const a=P[i],b=P[i+1],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=(d-rest)/d*.5;if(i){a.x+=dx*f;a.y+=dy*f}if(i+1<N-1){b.x-=dx*f;b.y-=dy*f}}}}
-function draw(){const y0=118;x.clearRect(0,0,W,190);x.fillStyle='#f0c56526';x.fillRect(0,0,50,190);x.fillStyle='#ff6b5e26';x.fillRect(W-50,0,50,190);
+function draw(){const y0=118;x.clearRect(0,0,W,190);if(!window.NXTUG_ON){x.fillStyle='#f0c56526';x.fillRect(0,0,50,190);x.fillStyle='#ff6b5e26';x.fillRect(W-50,0,50,190)}
  x.setLineDash([4,5]);x.strokeStyle='#ffffff55';x.lineWidth=1.5;x.beginPath();x.moveTo(W/2,20);x.lineTo(W/2,176);x.stroke();
  x.fillStyle='#0008';x.beginPath();x.ellipse(W/2,y0+44,34,7,0,0,7);x.fill();
  x.setLineDash([]);x.lineCap='round';x.lineJoin='round';const path=()=>{x.beginPath();x.moveTo(P[0].x,P[0].y);for(let i=1;i<N-1;i++){const a=P[i],b=P[i+1];x.quadraticCurveTo(a.x,a.y,(a.x+b.x)/2,(a.y+b.y)/2)}x.lineTo(P[N-1].x,P[N-1].y)};
  path();x.strokeStyle='#5a3d1a';x.lineWidth=7;x.stroke();path();x.strokeStyle='#d1a766';x.lineWidth=4.5;x.stroke();path();x.strokeStyle='#8a6128';x.lineWidth=4.5;x.setLineDash([2,6]);x.stroke();x.setLineDash([]);
  const m=P[N>>1];x.fillStyle='#ff3b30';x.beginPath();x.moveTo(m.x-1,m.y+3);x.lineTo(m.x+16,m.y+12);x.lineTo(m.x-1,m.y+22);x.closePath();x.fill();x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke();
- x.font='34px serif';x.textAlign='center';[0,1].forEach(i=>{const p=P[i?N-1:0],act=!T.over&&T.turn===i;x.save();x.translate(p.x+(i?20:-20),y0+10);x.scale(i?-1:1,1);if(act){x.shadowColor=COL[i];x.shadowBlur=16}x.fillText(ICO[i],0,0);x.restore()});
- x.font='bold 11px sans-serif';x.fillStyle=COL[0];x.fillText(nm(0).slice(0,10),42,28);x.fillStyle=COL[1];x.fillText(nm(1).slice(0,10),W-42,28)}
+ x.font='34px serif';x.textAlign='center';if(!window.NXTUG_ON)[0,1].forEach(i=>{const p=P[i?N-1:0],act=!T.over&&T.turn===i;x.save();x.translate(p.x+(i?20:-20),y0+10);x.scale(i?-1:1,1);if(act){x.shadowColor=COL[i];x.shadowBlur=16}x.fillText(ICO[i],0,0);x.restore()});
+ if(!window.NXTUG_ON){x.font='bold 11px sans-serif';x.fillStyle=COL[0];x.fillText(nm(0).slice(0,10),42,28);x.fillStyle=COL[1];x.fillText(nm(1).slice(0,10),W-42,28)}}
+/* 2.0.7: read-only view of the rope for the sprite layer (js/nxtug.js) */
+window.__tugS=()=>({P,fx,W,N,T,ai:ai(),nm:[nm(0),nm(1)],wins:wins.slice()});
 function loop(){raf=requestAnimationFrame(loop);if(document.hidden||!$('#s-tug').classList.contains('on'))return;step();draw()}
 
 setInterval(()=>{const b=$('#tgTm i');if(!T||T.over||!onScr()||!CF.t||aiTurn())return;if(document.hidden){T.tEnd+=250;return}const l=T.tEnd-Date.now();b.style.width=Math.max(0,Math.min(100,l/(TIME*10)))+'%';if(l>0&&l<=6e3)try{ARIS.tugTimer(T.tEnd,nm(T.turn),!ai())}catch(e){}if(l<=0)slow()},250);

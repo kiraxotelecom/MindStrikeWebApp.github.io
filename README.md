@@ -6,7 +6,14 @@ Developed by **Kirabo Isa Bilal**.
 2. Settings → Pages → Deploy from branch → `main` / root.
 3. After one load it works offline and can be installed (Add to Home Screen).
 
-**Bump `V` in `sw.js` whenever you change files** so players get the update (2.0.6 now). `APP_VER` is in the `splJs` script in `index.html` (also 2.0.6).
+**Bump `V` in `sw.js` whenever you change files** so players get the update (2.0.7 now). `APP_VER` is in the `splJs` script in `index.html` (also 2.0.7).
+
+## 2.0.7 — The Gauntlet, Tug of War arena
+- **The Gauntlet** (Mini Games, `js/nxrush.js` tile; mode in `js/nxduel.js` NXDUEL.rush): five bosses from five worlds back to back, HP carries over (+25 between stages), rewards 3 runs a day, best stored in `PRO.rush`.
+- **Tug of War redesign** (`js/nxtug.js`, `nxtug.css`): world arena, mud pit, warrior Aris vs the world's boss (or a second Aris), pull reactions, loser dragged into the mud, player cards, first-game picture rules, MIGHTY PULL / STRONG PULL labels.
+- **Finisher preview** (▶ PREVIEW in the Finishers room): plays the finisher on a dazed training dummy.
+- **Score cards:** the skin badge sits on the card corner and the emoji is no longer repeated in the name; Kiraxo's mood face shows once. In-match Aris helper peeks from the edge so she never covers the keypad.
+- **Polish:** sword Aris stops at the boss's solid body in melee finishers (wide wizard frames and spears no longer throw it off); the dazed moment dims the arena gently.
 
 ## 2.0.6 — Finishers
 - **FINAL BLOW rebuilt** on the fighters' real animations (attack/jump/hurt/die), with letterbox, hit-stop, slash streaks, afterimages, no camera zoom. Archer Aris (Tunic/Ember) fires arrow volleys; sword Aris throws sword waves.

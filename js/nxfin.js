@@ -21,15 +21,16 @@ const price=f=>f.price?`💰 ${f.price.toLocaleString('en-US')}`:'FREE';
 let room=null,sel='blade';
 function openRoom(){if(!room){room=doc.createElement('div');room.id='nxFin';room.setAttribute('role','dialog');room.setAttribute('aria-label','Finishers');(doc.getElementById('app')||doc.body).appendChild(room);
   room.addEventListener('click',e=>{if(e.target.closest('.naX')){room.classList.remove('on');return}const b=e.target.closest('[data-f]');if(!b)return;const id=b.dataset.f,act=b.dataset.act;
-   if(act==='sel'){sel=id;try{sfx('click')}catch(x){}draw();return}if(act==='buy')buy(id);if(act==='eq'){st().eq=id;save();try{sfx('powerup')}catch(x){}draw()}})}
+   if(act==='sel'){sel=id;try{sfx('click')}catch(x){}draw();return}if(act==='pv'){try{sfx('click')}catch(x){}if(!(window.NXDUEL&&NXDUEL.preview&&NXDUEL.preview(id)))try{toast('Preview needs the battle sprites to load first')}catch(x){}return}if(act==='buy')buy(id);if(act==='eq'){st().eq=id;save();try{sfx('powerup')}catch(x){}draw()}})}
  sel=st().eq;room.classList.add('on');draw()}
 function draw(){const s=st(),F=byId(sel),p=P()||{},own=!!s.own[F.id],on=s.eq===F.id,lock=F.rk&&rank()<F.rk,randOff=F.id==='rand'&&owned().length<2;
  const ranks=(()=>{try{return RANKS}catch(e){return[]}})();
+ const pv=F.id!=='rand'?`<button data-f="${F.id}" data-act="pv" class="naPv">▶ PREVIEW</button>`:'';
  let btn;if(on)btn=`<button class="naOn" disabled>✔ EQUIPPED</button>`;else if(randOff)btn=`<button disabled>BUY ANOTHER FINISHER FIRST</button>`;else if(own)btn=`<button data-f="${F.id}" data-act="eq">EQUIP</button>`;
  else if(lock)btn=`<button disabled>🔒 RANK ${(ranks[F.rk]||['?'])[0]}</button>`;else btn=`<button data-f="${F.id}" data-act="buy" class="naBuy">BUY · ${price(F)}</button>`;
  room.innerHTML=`<nx-ah><button class="naX" aria-label="Close">‹</button><b>💥 FINISHERS</b><small>💰 ${(p.gold||0).toLocaleString('en-US')}</small></nx-ah>
  <nx-stagea><nx-spot></nx-spot><nx-emb data-f="${F.id}">${F.e}</nx-emb></nx-stagea>
- <nx-info><b>${F.e} ${F.n}</b><small>${F.d}</small><small class="nxaWhere">${F.bow}</small><em>FINAL BLOW · BOSS DUEL</em>${btn}</nx-info>
+ <nx-info><b>${F.e} ${F.n}</b><small>${F.d}</small><small class="nxaWhere">${F.bow}</small><em>FINAL BLOW · BOSS DUEL</em>${pv}${btn}</nx-info>
  <nx-list>${FIN.map(f=>`<button data-f="${f.id}" data-act="sel" class="${f.id===F.id?'sel':''} ${s.eq===f.id?'eq':''}"><nx-ico>${f.e}</nx-ico><b>${f.n}</b><small>${s.eq===f.id?'EQUIPPED':s.own[f.id]?'OWNED':f.rk&&rank()<f.rk?'🔒 '+((ranks[f.rk]||['?'])[0]):price(f)}</small></button>`).join('')}</nx-list>`}
 function buy(id){const F=byId(id),s=st(),p=P();if(!p||s.own[id])return;if(F.rk&&rank()<F.rk)return;
  if((p.gold||0)<F.price){try{toast('Not Enough Gold')}catch(e){}try{sfx('buzz')}catch(e){}return}
