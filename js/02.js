@@ -594,7 +594,7 @@ const HELP=`<header class="bm-hero"><div class="bm-kicker">Know the rules</div><
 <h2>TIMER</h2><p>You have limited time per guess; if it runs out the round is forfeited (a SHIELD still absorbs it). Turn it off in Settings.</p>
 <h2>SPECIAL BATTLES</h2><p>Golden Spoils ×2 · Gladius Trial (1 attempt) · Killing Ground (tight range) · Imperator's Wrath (sharper Kiraxo; Overdrive in 2-player) · Bullseye (within 2 counts) · Shield.</p>
 <h2>CONQUEST MAP</h2><p>You get <b>5 battles a day</b> on the map (they refill at midnight); after that, one extra battle costs 2 💎 gems. <b>Win the battle, or at least one round of it, and the battle is given back</b>; only a fight where you win no round at all uses it up. Fight through Gaul, Egypt, Carthage, Britannia, Germania, Parthia, Dacia and finally Rome. Every battle has its own rules; the last battle of each region is a <b>Boss fight</b>: win the scoreboard, then beat the general in a Boss Duel, with a signature trick all of his own. Earn ⭐ for a win, for the battle’s own star goal (a “win N rounds in a row” goal also counts if you win the whole match with no failed round in fewer than N rounds; shown on the briefing and above the board while you play — each one is set to fit that battle’s score target), and for a win with no powers. Stars (and the general) unlock the next region, and the gates are tight: each region needs roughly four out of every five ⭐ you could have earned before it, so winning alone is not enough. Go back and earn the star goals.</p>\n<h2>TUG OF WAR</h2><p>Play the computer, a friend on one device, or a friend online. You both chase the same secret and take turns. Against the computer the range is 1 to 25 on Easy, 1 to 50 on Medium and 1 to 100 on Hard; two players on one device use 1 to 100, and online matches use 1 to 50. The closer you land (compared with what is still possible), the harder you pull the rope; a freezing guess makes you slip. Crack the number or leave only one number left to pull extra and start a new secret. Each player has one 💥 SURGE to double a pull. Against the computer you earn coins and XP for every match you play, up to 5 rewarded matches a day (Hard pays most, and your first Hard win pays 2 💎); two-player and online games pay nothing. <b>Online:</b> make a Tug of War room in Clash Online and pull against a friend anywhere. The host keeps the secret, you take turns, and the first to win 2 ropes wins the match. The flag over your line wins. The rope is heavier near your own edge, so comebacks are possible.</p>\n<h2>MINI GAMES</h2><p>Nine ranks open one each: <b>Lightning Round</b>, <b>Codebreaker</b>, <b>Sniper Range</b>, <b>Oracle’s Sequence</b>, <b>Number Duel</b>, <b>Echo Scroll</b>, <b>Arena Gauntlet</b>, <b>Fate’s Cards</b>, <b>Treasure Hunt</b>. Every game keeps its own best score, plays and mastery level; mastery level-ups pay bonus coins.</p>\n<h2>BOSS DUEL</h2><p>Reach the target and the boss challenges you to a <b>duel in his arena</b>. Each exchange you both guess the secret: <b>the closer guess attacks</b>, and closer guesses hit harder. An <b>exact hit is a CRITICAL</b>, and a new secret rolls in a smaller range. You see his guess and he sees yours, so out-think him. At <b>66%</b> HP he becomes <b>ENRAGED</b> and uses his world's signature attack; at <b>33%</b> it's his <b>LAST STAND</b>: he guesses sharper, but your criticals hit 30% harder. Win exchanges to fill the <b>Strike meter</b>, then unleash a <b>FINISHER</b> (stop the blade in the gold zone). Your powers become moves: SCAN, FOCUS, GUARD (halves a hit), FURY (×2), LEECH (heal), JAM. Scutum gear adds HP, Gladius adds damage. Knock his HP to zero to win; in 2-player duels you take turns and whoever deals more damage wins.</p>
-<h2>GEAR &amp; THE FORGE</h2><p>In the Armory, forge your <b>Galea</b> (extra SCAN/FOCUS), <b>Scutum</b> (extra SHIELDS, more Boss attempts) and <b>Gladius</b> (bonus points, wider weak point) up to level 5; levels 4 and 5 are the big late-game coin sinks. Relics are one-time buys: <b>Spy Glass</b> (free odd/even omen in your first 3 rounds), <b>Second Wind</b> (one extra attempt per match), <b>Battle Standard</b> (combo bonuses). Gear works against Kiraxo and on the Conquest Map.</p>
+<h2>GEAR &amp; THE FORGE</h2><p>In the Armory, forge your <b>Galea</b> (extra SCAN/FOCUS), <b>Scutum</b> (extra SHIELDS, more Boss attempts) and <b>Gladius</b> (bonus points, wider weak point) up to level 10; levels 6 to 10 are the big late-game coin sinks. Relics are one-time buys: <b>Spy Glass</b> (free odd/even omen in your first 3 rounds), <b>Second Wind</b> (one extra attempt per match), <b>Battle Standard</b> (combo bonuses). Gear works against Kiraxo and on the Conquest Map.</p>
 <h2>TODAY'S MARKET</h2><p>Five fresh discounted bundles every day, the same for everyone, plus one gear slot on sale. Each offer can be bought once per day.</p>
 <h2>WAGERS &amp; GENERALS</h2><p>Before a VS match, stake coins: win to be paid ×1.5 / ×2 / ×2.5 (by difficulty), a draw refunds you, a loss or quitting forfeits it. Bigger stakes unlock with rank: 250 at Centurion, 500 at Legatus, ALL-IN at Consul. <b>Side-bets</b> add a bonus multiplier (No Powers +0.5, Swift +0.5, Flawless +1) and only lose the bonus if you miss them. <b>Insurance</b> costs 10% of the stake and returns half of it if you lose. The arena keeps a 5% rake on your winnings. Each general has a doctrine and a signature trick — Mariamne, Imrandros, Asantius and Christinea.</p>
 <h2>RANK TRIALS</h2><p>XP is not enough to rise. From <b>Hastatus</b> up, every rank also needs a <b>trial</b>: win Conquest battles, defeat a region’s general, earn Conquest ⭐, play or master mini games, win matches in another world, clear world-map battles, defeat route generals, conquer world maps, finish a Daily Strike, or reach a floor in the ★ Endless Tower. The next trial is shown on your profile card.</p>
@@ -649,7 +649,7 @@ function afterTurn(){if(G.done)return;const t=G.M.t,w=G.cur;
 function award(who,tries,risky){let pts=Math.round((PTS[tries]||3)*G.D.mult)*(risky?3:1),crit=tries===1;if(crit)pts*=2;
  const c=++G.combo[who];G.st[who].best=Math.max(G.st[who].best,c);G.st[who].ok++;if(crit)G.st[who].crit++;if(who===0)G.st[0].mt=Math.min(G.st[0].mt||99,tries);
  if(c>=2)pts+=4*(c-1);if(c===5)pts+=15;if(G.special==='DOUBLE')pts*=2;if(G.mut==='rush')pts=Math.round(pts*1.25);if(G.mut==='lean')pts=Math.round(pts*1.5);if(Math.random()<.05)pts+=10;
- if(who===0&&G.mode==='AI'){pts+=[0,1,2,3,4,6][gl('b')];if(PRO.rel.std){if(c===3)pts+=8;if(c===5)pts+=15}}
+ if(who===0&&G.mode==='AI'){pts+=GPT[gl('b')];if(PRO.rel.std){if(c===3)pts+=8;if(c===5)pts+=15}}
  G.score[who]+=pts;G.wins[who]++;fxWin(who,pts,c,crit);if(who===0&&G.mode==='AI'){qEv('round');if(tries===1)qEv('first');if(crit)qEv('crit');qMax('combo',c);try{window.__am&&__am.ev({k:'hit',t:tries,d:G.d,c},1)}catch(e){}}return{pts,crit,c}}
 function temp(g){const span=Math.max(1,G.hi-G.lo),c=1-Math.abs(g-G.secret)/span;
  const t=c>.85?'blazing':c>.6?'hot':c>.35?'warm':c>.15?'cold':'freezing';
@@ -724,7 +724,7 @@ function useIntel(t){if(!canAct())return;if(G.rf.intelUsed.includes(t)){const ix
  if(t==='PROPERTY'){const p=[];if(isPrime(G.secret))p.push('prime');if(G.secret%3===0)p.push('multiple of 3');if(G.secret%5===0)p.push('multiple of 5');p.push(G.secret>mid?'high':'low');r=`SECRET TRAIT: ${pick(p).toUpperCase()}.`}
  G.rf.info.push(r);sn.r=r;$('#secPop').classList.remove('on');render(r)}
 // ---- boss ----
-function enterBoss(trig){const[lo,hi]=G.D.boss,o=1-trig;G.boss=true;G.cur=trig;G.vit=[0,0];G.vit[trig]=4;G.vit[o]=3;if(G.mode==='AI'&&gl('s')>=3)G.vit[0]+=gl('s')>=5?2:1;
+function enterBoss(trig){const[lo,hi]=G.D.boss,o=1-trig;G.boss=true;G.cur=trig;G.vit=[0,0];G.vit[trig]=4;G.vit[o]=3;if(G.mode==='AI')G.vit[0]+=GAT[gl('s')];
  Object.assign(G,{lo,hi,kLo:lo,kHi:hi,secret:rndS(lo,hi),layers:G.D.layers+(G.mut==='armor'?1:0)+(G.cf?G.cf.ly:0),total:G.D.layers+(G.mut==='armor'?1:0)+(G.cf?G.cf.ly:0),armor:ARMOR,broken:0,bk:[0,0],own:[],dmg:[0,0]});
  if(G.mode==='PVP'){G.dmg[o]=40;G.pow[o].SCAN++}
  if(G.mode==='AI'){if(!G.cf)G.names[1]='KIRAXO';if(tkh('ambush')){G.vit[1]=Math.max(G.vit[1],G.vit[0]);G.dmg[1]+=30}if(G.bane){G.dmg[0]+=40;setTimeout(()=>toast('☄️ <b>BOSS BANE</b><br><small>+40 damage head start</small>'),1800)}}
@@ -1258,7 +1258,7 @@ if(RXP3&&(RXP3.dropped||RXP3.reopened)){setTimeout(()=>{try{const i=rk(),nx=i<12
 function trLine(i){const n=i+1;if(n<3||n>12||trOk(n))return'';const t=TRI(n);return`<div class="st">🎖️ TRIAL for ${RANKS[n][0]}: ${t.d} (${t.p})</div>`}
 function prow(){const c=PRO.pc||0,n=c+1,ok=pr()>=n,r={c:cx(1000+250*n),inv:{tome:1,pack:1}},t=[`💰 ${r.c}`,`1× ${nmOf('tome')}`,`1× ${nmOf('pack')}`].join(' · ');return `<div class="card" style="margin:0;display:flex;align-items:center;gap:10px;border-color:var(--gold)"><div style="flex:1"><b>👑 IMPERATOR ${rom(n)}</b> · prestige<br><small>${PXP(n)} XP · ${t}</small></div><button data-pc="1" style="min-width:84px;padding:8px" ${ok?'':'disabled'}>${ok?'CLAIM':'🔒'}</button></div>`}
 /* v27: prices are per item — bigger upgrades and stronger power-ups cost more, rank does not matter */
-const PR=n=>Math.max(10,Math.round(n*2/5)*5);let FCON=0;const COINX=1.6,cx=n=>Math.max(1,Math.round(n*COINX*(FCON&&PRO.fc&&PRO.fc.dbl>Date.now()?2:1))),FZC=1440;
+const PR=n=>Math.max(10,Math.round(n*2/5)*5);let FCON=0;const COINX=1.2,cx=n=>Math.max(1,Math.round(n*COINX*(FCON&&PRO.fc&&PRO.fc.dbl>Date.now()?2:1))),FZC=1440;
 /* v33: Worlds runtime. Lives here (after PRO, PR, toast, tone, qEv exist) so worldsH is initialised before the Armory uses it. WORLDS itself stays in <head>. */
 /* v148: one-time JUNGLE reset. Players who got Jungle Quest under the old rule (beat a Region 1 general) lose it unless they already have 50 map stars; they must earn it again with 50 stars (see jglCheck). */
 try{if(!PRO.jgl50){PRO.jgl50=1;const _js=Object.values(PRO.wm||{}).reduce((t,m)=>t+Object.values((m&&m.s)||{}).reduce((x,y)=>x+(+y||0),0),0);PRO.own=PRO.own||{};if(PRO.own['wd:jungle']&&_js<50){delete PRO.own['wd:jungle'];if(PRO.wd==='jungle')PRO.wd='';if(PRO.pv&&PRO.pv.w==='jungle')delete PRO.pv;LS.set('ms_pro',PRO)}else LS.set('ms_pro',PRO)}}catch(e){}
@@ -1737,7 +1737,7 @@ const RH=[
 const RH_PAY=4,rhPaySc=()=>Math.round(X&&X.k==='rush'?X.score/RH_PAY:X.score);
 const RH_N=RH.length,RH_LY=[2,2,2,3,3,3,3,4,4,5],RH_HI=[15,25,40,60,90,130,200,300,500,800],RH_SP=[3,3,3,2,2,2,1,1,1,1];
 const rhRange=(bi,li)=>Math.max(8,Math.round(RH_HI[bi]*Math.pow(.8,li)));
-function rhGear(){const h=gl('h'),s=gl('s'),b=gl('b');return{sc:3+(h?[1,2,3,4,5][h-1]:0),fo:2+(h?[0,0,1,1,2][h-1]:0),sh:2+(s?[1,2,2,3,4][s-1]:0),at:s>=5?2:s>=3?1:0,pt:b?[1,2,3,4,6][b-1]:0}}
+function rhGear(){const h=gl('h'),s=gl('s'),b=gl('b');return{sc:3+GSC[h],fo:2+GFO[h],sh:2+GSH[s],at:GAT[s],pt:GPT[b]}}
 const rhLive=x=>X===x&&!x.done&&!x.abandon&&x.k==='rush';
 function rhBg(B){const u=B.w==='elementa'?'var(--ebg)':B.w==='roman'?'url(img/boss_bg.webp)':`url(img/${B.w}_boss.webp)`;$('#s-mg').style.setProperty('--bg',u)}
 function rhInit(){X.g=rhGear();X.sc=X.g.sc;X.fo=X.g.fo;X.sh=X.g.sh;X.bi=-1;X.li=0;X.lyN=0;X.bd=0;X.focus=0;X.scanned=0;X.intro=1;X.busy=true;X.maxA=0;X.att=0;X.t0=0;X.lp=0;
@@ -2044,17 +2044,20 @@ const dk=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`,today=()=>dk(n
 /* v58: Conquest daily battle limit. CQ_FREE free battles a day (local midnight reset); each extra battle costs CQ_COST gems.
    Gems can also be bought with coins in the Gem Vault: GEM_COIN coins each, no daily limit (1.9.9). */
 const CQ_FREE=5,CQ_COST=2,GEM_COIN=700,GEM_COIN_DAY=5;
+const gxWk=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return dk(d)};
+function gxS(){const g=PRO.gx||(PRO.gx={w:'',n:0});if(g.w!==gxWk()){g.w=gxWk();g.n=0}return g}
+const gemCost=()=>Math.round(GEM_COIN*Math.pow(1.15,gxS().n)/10)*10;
 function cqS(){const c=PRO.cq||(PRO.cq={d:'',n:0,x:0,g:0});if(c.d!==today()){c.d=today();c.n=0;c.x=0;c.g=0}return c}
 const cqCap=()=>CQ_FREE+cqS().x,cqLeft=()=>Math.max(0,cqCap()-cqS().n);
 function cqUse(){cqS().n++;LS.set('ms_pro',PRO)}
-function buyGemCoins(){const c=cqS();
- if(PRO.gold<GEM_COIN){tone(150,.2,'square');toast('Not Enough Coins 💰<br><small>A gem costs '+GEM_COIN+' 💰</small>');return false}
- PRO.gold-=GEM_COIN;PRO.gems=(PRO.gems||0)+1;c.g++;LS.set('ms_pro',PRO);tone(660,.1,'triangle');toast('💎 <b>+1 GEM</b><br><small>−'+GEM_COIN+' 💰 · bought today '+c.g+'</small>');return true}
+function buyGemCoins(){const c=cqS(),x=gxS(),p=gemCost();
+ if(PRO.gold<p){tone(150,.2,'square');toast('Not Enough Coins 💰<br><small>A gem costs '+p+' 💰 right now</small>');return false}
+ PRO.gold-=p;PRO.gems=(PRO.gems||0)+1;c.g++;x.n++;LS.set('ms_pro',PRO);tone(660,.1,'triangle');toast('💎 <b>+1 GEM</b><br><small>−'+p+' 💰 · next gem '+gemCost()+' 💰 (resets Monday)</small>');return true}
 let cqAfter=null;
 function cqPaint(){const c=cqS(),can=(PRO.gems||0)>=CQ_COST,gl=1;
  $('#cqT').innerHTML=`You used all <b>${cqCap()}</b> Conquest battles for today. They refill at midnight.<br><small>You have 💎 ${PRO.gems||0} · 💰 ${PRO.gold}</small>`;
  $('#cqBuy').textContent=`💎 ONE MORE BATTLE · ${CQ_COST} GEMS`;$('#cqBuy').disabled=!can;
- $('#cqGem').style.display=can?'none':'';$('#cqGem').textContent=gl>0?`💰 ${GEM_COIN} → BUY 1 💎 GEM`:'💎 coin gems sold out today';$('#cqGem').disabled=gl<=0||PRO.gold<GEM_COIN}
+ $('#cqGem').style.display=can?'none':'';$('#cqGem').textContent=gl>0?`💰 ${gemCost()} → BUY 1 💎 GEM`:'💎 coin gems sold out today';$('#cqGem').disabled=gl<=0||PRO.gold<gemCost()}
 function cqAsk(fn){cqAfter=fn;cqPaint();$('#cqPop').classList.add('on')}
 $('#cqBuy').onclick=()=>{if((PRO.gems||0)<CQ_COST)return;PRO.gems-=CQ_COST;cqS().x++;LS.set('ms_pro',PRO);sfx('powerup');$('#cqPop').classList.remove('on');profUI();const f=cqAfter;cqAfter=null;if(f)f()};
 $('#cqGem').onclick=()=>{if(buyGemCoins()){cqPaint();profUI()}};
@@ -2369,7 +2372,7 @@ function shatter(i){const el=$('#layers').children[i];if(!el)return;flash();ft('
  for(let k=0;k<18;k++){const e=document.createElement('i');e.className='sh';e.style.left=x+'px';e.style.top=y+'px';$('#fx').appendChild(e);
   e.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(${(Math.random()-.5)*320}px,${(Math.random()-.3)*320}px) rotate(${Math.random()*720}deg) scale(.2)`,opacity:0}],{duration:700+Math.random()*500,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>e.remove()}
  el.animate([{transform:'scale(1)'},{transform:'scale(1.5)'},{transform:'scale(.1) rotate(60deg)',opacity:0}],{duration:320})}
-function weakPoint(who){const g=G;g.busy=true;render0();setTimeout(()=>{if(G!==g||g.done)return;const w=$('#wp'),z=$('#wpz'),m=$('#wpm'),zw=Math.max(10,24-4*g.broken)+(who===0&&g.mode==='AI'?[0,4,8,12,15,18][gl('b')]:0),zl=10+Math.random()*(80-zw),sp=1+.35*g.broken,t0=performance.now();let fin=0,raf;
+function weakPoint(who){const g=G;g.busy=true;render0();setTimeout(()=>{if(G!==g||g.done)return;const w=$('#wp'),z=$('#wpz'),m=$('#wpm'),zw=Math.max(10,24-4*g.broken)+(who===0&&g.mode==='AI'?GWP[gl('b')]:0),zl=10+Math.random()*(80-zw),sp=1+.35*g.broken,t0=performance.now();let fin=0,raf;
  z.style.left=zl+'%';z.style.width=zw+'%';w.classList.add('on');$('#wpt').textContent='TAP TO STRIKE THE WEAK POINT';
  const pos=()=>{const t=((performance.now()-t0)/1000*sp)%2;return(t<1?t:2-t)*100},tick=()=>{m.style.left=pos()+'%';raf=requestAnimationFrame(tick)};tick();
  const stop=()=>{if(fin)return;fin=1;cancelAnimationFrame(raf);removeEventListener('keydown',kd);const d=Math.abs(pos()-(zl+zw/2)),v=d<=zw*.15?40:d<=zw/2?20:0;g.dmg[who]+=v;
@@ -2405,7 +2408,7 @@ shopOn(e=>{const b=e.target.closest('[data-sk]');if(!b)return;const k=b.dataset.
  LS.set('ms_pro',PRO);applyTheme();shopUI();profUI()});
 /* v56: Gem Vault */
 const GMI=[['fz','🧊','STREAK FREEZE','Saves your Daily Strike streak if you miss a day. Hold up to 3.',3],['phx','🕊️','PHOENIX TOKEN','Forgives your first failed round in your next match.',2,{inv:{phx:1}}],['pack','🎒','2× ARMORY PACK','+1 charge of every power, two matches.',3,{inv:{pack:2}}],['bane','☄️','2× BOSS BANE','+40 damage head start in the Boss Phase, two matches.',3,{inv:{bane:2}}],['boost','📚','DOUBLE BOOST','×1.5 XP and ×1.5 coins in your next match.',4,{inv:{tome:1,mag:1}}],['chestS','📚','SCHOLAR’S CHEST','×1.5 XP and ×1.5 coins, two matches.',7,{inv:{tome:2,mag:2}}],['chestW','👑','WARLORD’S CHEST','2 Armory Packs · 2 Boss Banes · Lucky Charm · Hourglass.',9,{inv:{pack:2,bane:2,att:1,time:1}}]];
-function gmH(card,bt){return `<div class="card" style="margin:0"><b>💎 ${PRO.gems||0} gems</b><br><small>Gems buy <b>Worlds</b> and the two big chests. Earn them with a 🎯 first-try hit on the secret number (1 gem, any mode except Easy), Daily Strike streaks (3, 7, 14, 30 days), ranking up, mini game mastery, three-starring a Conquest region, beating bosses, achievements, quest sweeps and your first Colosseum run each day.<br>You can also spend ${RVC} 💎 to <b>Continue</b> a mini game after you run out of lives, or ${CQ_COST} 💎 for one extra Conquest battle after your ${CQ_FREE} free ones each day.</small></div>`+card('💎','BUY A GEM','Bought today: '+cqS().g,`<button data-gc="1" ${bt}>💰 ${GEM_COIN}</button>`)+GMI.map((it,i)=>card(it[1],it[2],it[3]+(it[0]==='fz'?` · owned ${PRO.fz||0}/3`:''),`<button data-gm="${i}" ${bt}>💎 ${it[4]}</button>`)).join('')+shopOld('gm')}
+function gmH(card,bt){return `<div class="card" style="margin:0"><b>💎 ${PRO.gems||0} gems</b><br><small>Gems buy <b>Worlds</b> and the two big chests. Earn them with a 🎯 first-try hit on the secret number (1 gem, any mode except Easy), Daily Strike streaks (3, 7, 14, 30 days), ranking up, mini game mastery, three-starring a Conquest region, beating bosses, achievements, quest sweeps and your first Colosseum run each day.<br>You can also spend ${RVC} 💎 to <b>Continue</b> a mini game after you run out of lives, or ${CQ_COST} 💎 for one extra Conquest battle after your ${CQ_FREE} free ones each day.</small></div>`+card('💎','BUY A GEM','Price rises 15% per gem this week · bought '+gxS().n+' · resets Monday',`<button data-gc="1" ${bt}>💰 ${gemCost()}</button>`)+GMI.map((it,i)=>card(it[1],it[2],it[3]+(it[0]==='fz'?` · owned ${PRO.fz||0}/3`:''),`<button data-gm="${i}" ${bt}>💎 ${it[4]}</button>`)).join('')+shopOld('gm')}
 shopOn(e=>{if(e.target.closest('[data-gc]')){if(buyGemCoins()){shopUI();profUI()}return}const b=e.target.closest('[data-gm]');if(!b)return;const it=GMI[+b.dataset.gm];if(it[0]==='fz'&&(PRO.fz||0)>=3)return toast('🧊 You can hold 3 freezes');if((PRO.gems||0)<it[4]){tone(150,.2,'square');return toast('Not Enough Gems 💎')}
  PRO.gems-=it[4];if(it[0]==='fz')PRO.fz=(PRO.fz||0)+1;else grant(it[5]);qEv('buy');tone(660,.1,'triangle');toast(`${it[1]} <b>${it[2]}</b><br><small>Added. 💎 ${PRO.gems} left</small>`);LS.set('ms_pro',PRO);shopUI();profUI()});
 $('#shopBtn').onclick=()=>{sfx('click');SHCAT='';shopUI();go('s-shop')};applyTheme();
@@ -2419,8 +2422,8 @@ function useInv(){if(G.cf)G.mut=G.cf.mut;else{G.mut=CM()[0];setTimeout(()=>toast
  if(PRO.pm==='ring')G.bonusT=(G.bonusT||0)+2*pml('ring');
  if(PRO.pm==='vigil'){G.pow[0].SCAN+=pml('vigil');u.push('🧿')}if(PRO.pm==='eagle'){G.pow[0].FOCUS+=pml('eagle');u.push('🦅')}if(PRO.pm==='bulwark'){G.pow[0].SHIELD+=pml('bulwark');u.push('🧱')}
  const gh=gl('h'),gs=gl('s'),gb=gl('b');
- if(gh){G.pow[0].SCAN+=[0,1,2,3,4,5][gh];if(gh>=3)G.pow[0].FOCUS+=gh>=5?2:1;u.push('🪖')}
- if(gs){G.pow[0].SHIELD+=[0,1,2,2,3,4][gs];u.push('🛡️')}
+ if(gh){G.pow[0].SCAN+=GSC[gh];G.pow[0].FOCUS+=GFO[gh];u.push('🪖')}
+ if(gs){G.pow[0].SHIELD+=GSH[gs];u.push('🛡️')}
  if(gb)u.push('🗡️');
  if(PRO.rel.spy){G.spyLeft=3;u.push('🔭')}if(PRO.rel.wind){G.wind=1;u.push('💨')}if(PRO.rel.std)u.push('🚩');
  
@@ -2656,14 +2659,14 @@ function endBrag(win,draw,cr,hold){ENDB=null;const b=$('#bragB');if(b)b.classLis
 $('#bragB').onclick=()=>{sfx('click');if(ENDB)try{ARIS.bragWin(ENDB.kind,ENDB.o)}catch(e){}};
 $('#mgBrag').onclick=()=>{sfx('click');if(MGB)try{ARIS.bragWin(MGB.kind,MGB.o)}catch(e){}};
 // ---- v14: gear, daily market, relics, wagers, generals, friend challenges ----
-const gl=k=>(PRO.gear&&PRO.gear[k])||0;
+const gl=k=>(PRO.gear&&PRO.gear[k])||0,GMAX=10,GSC=[0,1,2,3,4,5,6,6,7,7,8],GFO=[0,0,0,1,1,2,2,3,3,4,4],GSH=[0,1,2,2,3,4,4,5,5,6,7],GAT=[0,0,0,1,1,2,2,2,3,3,3],GPT=[0,1,2,3,4,6,7,8,9,10,12],GWP=[0,4,8,12,15,18,20,22,24,26,28];
 const ptxt=n=>Math.round(n/5)*5;
 Object.assign(PSK,{legion:['🛡️','#b22222','LEGIONARY'],centurion:['🪖','#cd7f32','CENTURION'],senator:['📜','#f5eedc','SENATOR'],vestal:['🔥','#ff8a3d','VESTAL FLAME']});
 ACH.rival=['🤝','RIVAL SLAIN','Beat a friend in a live online match'];
 // -- gear
-const GEAR={h:['🪖','GALEA','Helmet',['+1 SCAN each match','+2 SCAN each match','+3 SCAN & +1 FOCUS each match','+4 SCAN & +1 FOCUS each match','+5 SCAN & +2 FOCUS each match'],[120,240,420,700,1100]],
- s:['🛡️','SCUTUM','Shield',['+1 SHIELD charge each match','+2 SHIELD charges each match','+2 SHIELD charges · +1 Boss Phase attempt','+3 SHIELD charges · +1 Boss Phase attempt','+4 SHIELD charges · +2 Boss Phase attempts'],[120,240,420,700,1100]],
- b:['🗡️','GLADIUS','Blade',['+1 pt per round won · weak point +4% wider','+2 pts per round won · weak point +8% wider','+3 pts per round won · weak point +12% wider','+4 pts per round won · weak point +15% wider','+6 pts per round won · weak point +18% wider'],[150,300,500,800,1250]]};
+const GEAR={h:['🪖','GALEA','Helmet',['+1 SCAN each match','+2 SCAN each match','+3 SCAN & +1 FOCUS each match','+4 SCAN & +1 FOCUS each match','+5 SCAN & +2 FOCUS each match','+6 SCAN & +2 FOCUS each match','+6 SCAN & +3 FOCUS each match','+7 SCAN & +3 FOCUS each match','+7 SCAN & +4 FOCUS each match','+8 SCAN & +4 FOCUS each match'],[120,240,420,700,1100,1600,2200,3000,4000,5200]],
+ s:['🛡️','SCUTUM','Shield',['+1 SHIELD charge each match','+2 SHIELD charges each match','+2 SHIELD charges · +1 Boss Phase attempt','+3 SHIELD charges · +1 Boss Phase attempt','+4 SHIELD charges · +2 Boss Phase attempts','+4 SHIELD charges · +2 attempts · tougher in duels','+5 SHIELD charges · +2 attempts · tougher in duels','+5 SHIELD charges · +3 attempts · tougher in duels','+6 SHIELD charges · +3 attempts · tougher in duels','+7 SHIELD charges · +3 attempts · tougher in duels'],[120,240,420,700,1100,1600,2200,3000,4000,5200]],
+ b:['🗡️','GLADIUS','Blade',['+1 pt per round won · weak point +4% wider','+2 pts per round won · weak point +8% wider','+3 pts per round won · weak point +12% wider','+4 pts per round won · weak point +15% wider','+6 pts per round won · weak point +18% wider','+7 pts per round won · harder duel hits','+8 pts per round won · harder duel hits','+9 pts per round won · harder duel hits','+10 pts per round won · harder duel hits','+12 pts per round won · harder duel hits'],[150,300,500,800,1250,1800,2500,3400,4500,6000]]};
 const RELICS=[['spy','🔭','SPY GLASS','Your first 3 rounds each match start with a free odd/even omen',180],['wind','💨','SECOND WIND','Once per match: one extra attempt when you run out',220],['std','🚩','BATTLE STANDARD','Combo ×3 = +8 pts, combo ×5 = +15 more',260],['seal','🪙','MERCHANT’S SEAL','+10% coins from every match',240],['quill','🪶','SCRIBE’S QUILL','+10% XP from every match',240]];
 const BUNDLES=[['🧰','SCOUT’S KIT','+4 SCAN · +2 FOCUS',130,{inv:{'x:SCAN':2,'x:FOCUS':1}}],['🏰','FORTRESS KIT','+4 SHIELD · a Phoenix Token',170,{inv:{'x:SHIELD':2,phx:1}}],['🎲','GAMBLER’S KIT','+4 RISK · +2 STEAL · +15 pts start',160,{inv:{'x:RISK':2,'x:STEAL':1,head:1}}]];
 const SETK=['legion','centurion','senator','vestal'],SETP=1350;
@@ -2672,9 +2675,11 @@ const DPOOL=[['🎒','2× ARMORY PACK','+1 of every power, two matches',160,{inv
  ['🛡️','AEGIS PAIR','+2 SHIELD for two matches',100,{inv:{'x:SHIELD':2}}],['☄️','BOSS BANE ×2','+40 boss damage, two matches',220,{inv:{bane:2}}],['🕊️','PHOENIX ×2','Forgive a failed round, twice',180,{inv:{phx:2}}],
  ['📜','SCHOLAR + MAGNET','×1.5 XP and ×1.5 coins for a match',200,{inv:{tome:1,mag:1}}],['⏳','HOURGLASS ×3','+10s per guess, three matches',150,{inv:{time:3}}],['🍀','LUCKY CHARM ×2','+1 attempt every round, two matches',240,{inv:{att:2}}],['🏁','HEAD START ×3','+15 points, three matches',140,{inv:{head:3}}],
  ['🧰','SCOUT’S KIT','+4 SCAN · +2 FOCUS',130,{inv:{'x:SCAN':2,'x:FOCUS':1}}],['🏰','FORTRESS KIT','+4 SHIELD · a Phoenix Token',170,{inv:{'x:SHIELD':2,phx:1}}],['🎲','GAMBLER’S KIT','+4 RISK · +2 STEAL · +15 pts',160,{inv:{'x:RISK':2,'x:STEAL':1,head:1}}],['🪙','THIEF’S HAUL','+4 STEAL charges',80,{inv:{'x:STEAL':2}}],['🎲','WAGER BAG','+4 RISK charges',80,{inv:{'x:RISK':2}}],['🎒','TRIPLE PACK','+1 of every power, three matches',240,{inv:{pack:3}}],['📚','SCHOLAR’S CHEST','×1.5 XP, two matches',180,{inv:{tome:2}}],['💰','MERCHANT’S CHEST','×1.5 coins, two matches',180,{inv:{mag:2}}],['☄️','BOSS BANE ×3','+40 boss damage, three matches',300,{inv:{bane:3}}]];
-function dsDay(){if(!PRO.dsh||PRO.dsh.d!==today())PRO.dsh={d:today(),b:[]};const r=mul(seed('shop'+today())),ix=DPOOL.map((_,i)=>i),offers=[];
- for(let i=0;i<5;i++){const id=ix.splice(Math.floor(r()*ix.length),1)[0],pct=[20,25,30,40][Math.floor(r()*4)];offers.push({id,pct})}
- return{offers,gs:['h','s','b'][Math.floor(r()*3)],gp:[20,25,30][Math.floor(r()*3)]}}
+function dsDay(){if(!PRO.dsh||PRO.dsh.d!==today())PRO.dsh={d:today(),b:[],r:0};const pick=r=>{const ix=DPOOL.map((_,i)=>i),o=[];for(let i=0;i<5;i++){const id=ix.splice(Math.floor(r()*ix.length),1)[0],pct=[20,25,30,40][Math.floor(r()*4)];o.push({id,pct})}return o};
+ const r=mul(seed('shop'+today()));let offers=pick(r);const gs=['h','s','b'][Math.floor(r()*3)],gp=[20,25,30][Math.floor(r()*3)];
+ if(PRO.dsh.r)offers=pick(mul(seed('shop'+today()+'#'+PRO.dsh.r)));
+ return{offers,gs,gp}}
+const MK_RR=[250,500,1000],mkRR=()=>{dsDay();return MK_RR[PRO.dsh.r||0]};
 const dPrice=(it,pct)=>PR(it[3]*(1-pct/100));
 function gearPrice(k,l){const b=GEAR[k][4][l],d=dsDay();return PR(d.gs===k?b*(1-d.gp/100):b)}
 let SHCAT='';
@@ -2700,9 +2705,9 @@ function shopUI(){$('#gold').textContent='💰 '+PRO.gold+' · 💎 '+(PRO.gems|
  if(SHCAT==='gm'){g='💎 '+(PRO.gems||0);h=gmH(card,bt)}
  else if(SHCAT==='wd')h=worldsH(card,h2,bt);
  else if(SHCAT==='aw'){g='💰 '+(PRO.gold||0);h=window.awH?awH(card,bt):''}
- else if(SHCAT==='mk'){g='Refreshes in '+hh+'h '+mm+'m';h=dd.offers.map(o=>{const it=DPOOL[o.id],got=PRO.dsh.b.includes(o.id);return card(it[0],it[1],`${it[2]}<br><s>${PR(it[3])}</s> −${o.pct}%`,`<button data-dp="${o.id}" ${bt} ${got?'disabled':''}>${got?'SOLD':'💰 '+dPrice(it,o.pct)}</button>`)}).join('')}
- else if(SHCAT==='fg')h=['h','s','b'].map(k=>{const g=GEAR[k],l=gl(k),sale=dd.gs===k&&l<5;
-  return card(g[0],`${g[1]} · ${g[2]} ${'■'.repeat(l)}${'□'.repeat(5-l)}`,(l?`NOW: ${g[3][l-1]}<br>`:'')+(l<5?`NEXT: ${g[3][l]}${sale?` · 🔥 −${dd.gp}% today`:''}`:'MAX LEVEL'),`<button data-gu="${k}" ${bt} ${l>=5?'disabled':''}>${l>=5?'MAX':'⬆ 💰 '+gearPrice(k,l)}</button>`)}).join('');
+ else if(SHCAT==='mk'){const rc=mkRR();g='Refreshes in '+hh+'h '+mm+'m';h=card('🎲','REROLL THE MARKET','Five new deals now'+(rc?' · '+(3-(PRO.dsh.r||0))+' left today':' · no rerolls left today'),`<button data-mrr="1" ${bt} ${rc?'':'disabled'}>${rc?'💰 '+rc:'TOMORROW'}</button>`)+dd.offers.map(o=>{const it=DPOOL[o.id],got=PRO.dsh.b.includes(o.id);return card(it[0],it[1],`${it[2]}<br><s>${PR(it[3])}</s> −${o.pct}%`,`<button data-dp="${o.id}" ${bt} ${got?'disabled':''}>${got?'SOLD':'💰 '+dPrice(it,o.pct)}</button>`)}).join('')}
+ else if(SHCAT==='fg')h=['h','s','b'].map(k=>{const g=GEAR[k],l=gl(k),sale=dd.gs===k&&l<GMAX;
+  return card(g[0],`${g[1]} · ${g[2]} <nx-lv>LV ${l}/${GMAX}</nx-lv>`,(l?`NOW: ${g[3][l-1]}<br>`:'')+(l<GMAX?`NEXT: ${g[3][l]}${sale?` · 🔥 −${dd.gp}% today`:''}`:'MAX LEVEL'),`<button data-gu="${k}" ${bt} ${l>=GMAX?'disabled':''}>${l>=GMAX?'MAX':'⬆ 💰 '+gearPrice(k,l)}</button>`)}).join('');
  else if(SHCAT==='rl')h=RELICS.map(r=>{const own=PRO.rel[r[0]];return card(r[1],r[2],r[3],`<button data-rl="${r[0]}" ${bt} ${own?'disabled':''}>${own?'OWNED':'💰 '+PR(r[4])}</button>`)}).join('');
  else if(SHCAT==='bn')h=BUNDLES.map((bn,i)=>card(bn[0],bn[1],bn[2],`<button data-bn="${i}" ${bt}>💰 ${PR(bn[3])}</button>`)).join('');
  else if(SHCAT==='pm')h=pmH(card,bt);
@@ -2715,9 +2720,10 @@ function shopClose(){SHCAT='';shopUI()}
 $('#shopList').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;sfx('click');shopOpen(b.dataset.cat)});
 $('#shopPopX').onclick=()=>{sfx('click');shopClose()};
 $('#shopPop').addEventListener('click',e=>{if(e.target.id==='shopPop')shopClose()});
-shopOn(e=>{const b=e.target.closest('[data-dp],[data-gu],[data-rl],[data-set],[data-eq],[data-bn]');if(!b||b.disabled)return;let ok=0;const pay=p=>{if(PRO.gold<p){tone(150,.2,'square');toast('Not Enough Gold');return false}PRO.gold-=p;return true};
- if(b.dataset.dp!=null){const id=+b.dataset.dp,o=dsDay().offers.find(x=>x.id===id),it=DPOOL[id];if(o&&!PRO.dsh.b.includes(id)&&pay(dPrice(it,o.pct))){grant(it[4]);PRO.dsh.b.push(id);qEv('buy');toast(`${it[0]} <b>${it[1]}</b><br><small>Added to your pack</small>`);ok=1}}
- else if(b.dataset.gu){const k=b.dataset.gu,l=gl(k);if(l<5&&pay(gearPrice(k,l))){PRO.gear[k]=l+1;qEv('buy');toast(`${GEAR[k][0]} <b>${GEAR[k][1]} LEVEL ${l+1}</b><br><small>${GEAR[k][3][l]}</small>`);burst(['⚒️','✨','🪙'],18);ok=1}}
+shopOn(e=>{const b=e.target.closest('[data-mrr],[data-dp],[data-gu],[data-rl],[data-set],[data-eq],[data-bn]');if(!b||b.disabled)return;let ok=0;const pay=p=>{if(PRO.gold<p){tone(150,.2,'square');toast('Not Enough Gold');return false}PRO.gold-=p;return true};
+ if(b.dataset.mrr){const c=mkRR();if(c&&pay(c)){PRO.dsh.r=(PRO.dsh.r||0)+1;PRO.dsh.b=[];toast('🎲 <b>MARKET REROLLED</b><br><small>Five new deals</small>');ok=1}}
+ else if(b.dataset.dp!=null){const id=+b.dataset.dp,o=dsDay().offers.find(x=>x.id===id),it=DPOOL[id];if(o&&!PRO.dsh.b.includes(id)&&pay(dPrice(it,o.pct))){grant(it[4]);PRO.dsh.b.push(id);qEv('buy');toast(`${it[0]} <b>${it[1]}</b><br><small>Added to your pack</small>`);ok=1}}
+ else if(b.dataset.gu){const k=b.dataset.gu,l=gl(k);if(l<GMAX&&pay(gearPrice(k,l))){PRO.gear[k]=l+1;qEv('buy');toast(`${GEAR[k][0]} <b>${GEAR[k][1]} LEVEL ${l+1}</b><br><small>${GEAR[k][3][l]}</small>`);burst(['⚒️','✨','🪙'],18);ok=1}}
  else if(b.dataset.rl){const k=b.dataset.rl,r=RELICS.find(x=>x[0]===k);if(!PRO.rel[k]&&pay(PR(r[4]))){PRO.rel[k]=1;qEv('buy');toast(`${r[1]} <b>${r[2]}</b><br><small>${r[3]}</small>`);ok=1}}
  else if(b.dataset.set){if(!PRO.own.romanset&&pay(PR(SETP))){PRO.own.romanset=1;qEv('buy');toast('🏛️ <b>ROMAN LEGION SET</b><br><small>Equip a skin below</small>');ok=1}}
  else if(b.dataset.bn!=null){const bn=BUNDLES[+b.dataset.bn];if(pay(PR(bn[3]))){grant(bn[4]);qEv('buy');toast(`${bn[0]} <b>${bn[1]}</b><br><small>${bn[2]} — added to your pack</small>`);ok=1}}
@@ -2728,12 +2734,12 @@ shopOn(e=>{const b=e.target.closest('[data-pv]');if(!b)return;const k=b.dataset.
  else if(f==='ps')skSplash(PSKI[v]||PSK[v][0],PSK[v][1],PSK[v][2],'PREVIEW');else if(f==='ks')skSplash(KSE(v),KSC[v],it[2],'PREVIEW')});
 // -- coin wagers
 // v50: rank-unlocked stakes, side-bets, loss insurance, a 5% rake on winnings (the coin sink)
-const WM={Easy:1.5,Medium:2,Hard:2.5},WS=[0,25,50,100,250,500],WR={250:4,500:8},ALLR=11,ALLMIN=600,ALLCAP=10000,RAKE=.05,INS_FEE=.10,INS_BACK=.5;
+const WM={Easy:1.5,Medium:2,Hard:2.5},WS=[0,25,50,100,250,500],WR={250:4,500:8},ALLR=11,ALLMIN=600,ALLCAP=2500,RAKE=.10,INS_FEE=.10,INS_BACK=.5;
 const WB={np:['🛡️','NO POWERS',.5,'Win without using a single power'],flaw:['💎','FLAWLESS',1,'Win with no failed or timed-out round'],fast:['⚡','SWIFT',.5,'Win at or under the match’s normal pace (the round limit shows in the match)']};
-const wsList=()=>WS.filter(w=>!WR[w]||rk()>=WR[w]),wsAll=()=>rk()>=ALLR&&PRO.gold>=ALLMIN;
+const wsList=()=>WS.filter(w=>!WR[w]||rk()>=WR[w]),wsAll=()=>rk()>=ALLR&&PRO.gold>=ALLMIN&&typeof setup!=='undefined'&&setup.d!=='Easy';
 const wpay=(w,m)=>{const gr=Math.round(w*m),r=Math.max(1,Math.ceil((gr-w)*RAKE));return gr-r};
 function wbN(D,M){const t=M.t;if(!t||t>=9999)return 0;const p=k=>Math.round((PTS[Math.min(k,D.att)]||3)*D.mult),rp=(p(2)+p(Math.min(D.att,3)))/2;return Math.max(2,Math.ceil(t/(rp+4)))}
-function wagerOpen(o,D,M){G.wsb=[];G.wfee=0;G.wfn=wbN(D,M);G.wsb=(o.wb||[]).filter(k=>WB[k]&&(k!=='fast'||G.wfn));
+function wagerOpen(o,D,M){G.wsb=[];G.wfee=0;G.wfn=wbN(D,M);G.wsb=G.d==='Easy'?[]:(o.wb||[]).filter(k=>WB[k]&&(k!=='fast'||G.wfn));
  if(o.wi){const fee=Math.ceil(G.wager*INS_FEE);if(PRO.gold>=fee){PRO.gold-=fee;G.wfee=fee}}
  if((o.wb||[]).includes('fast')&&!G.wfn)setTimeout(()=>toast('⚡ <b>SWIFT side-bet dropped</b><br><small>This match has no round pace</small>'),400)}
 const wbOK=k=>k==='np'?!G.powUsed:k==='flaw'?!G.st[0].fail:k==='fast'?(G.brd||G.round)<=G.wfn:false,
@@ -2742,14 +2748,15 @@ function wgUI(){const g=document.getElementById('wgrid');if(!g||typeof setup==='
  if(setup.wa){if(wsAll())setup.w=Math.min(PRO.gold,ALLCAP);else{setup.wa=0;setup.w=0}}
  if(setup.w>PRO.gold){setup.wa=0;setup.w=wsList().slice().reverse().find(x=>x<=PRO.gold)||0}
  if(!setup.w){setup.wb=[];setup.wi=0}
+ if(setup.d==='Easy')setup.wb=[];
  const m=WM[setup.d]||2,sel=w=>setup.w===w&&!setup.wa&&w>0||(!w&&!setup.w);
  let h=WS.map(w=>{const lock=WR[w]&&rk()<WR[w],dis=lock||w>PRO.gold;
   return `<button class="bm-opt${sel(w)?' sel':''}" data-w="${w}" ${dis?'disabled style="opacity:.4"':''}><span class="bm-sym">${w?'🪙':'🕊️'}</span><strong>${w?w+' 💰':'No wager'}</strong><small>${lock?'🔒 '+RANKS[WR[w]][0]:w?'Win → '+wpay(w,m)+' 💰':'Play for glory'}</small></button>`}).join('');
- const aLock=rk()<ALLR,aDis=aLock||PRO.gold<ALLMIN,aAmt=Math.min(PRO.gold,ALLCAP);
- h+=`<button class="bm-opt${setup.wa?' sel':''}" data-all="1" ${aDis?'disabled style="opacity:.4"':''}><span class="bm-sym">🔥</span><strong>ALL-IN${aDis?'':' · '+aAmt+' 💰'}</strong><small>${aLock?'🔒 '+RANKS[ALLR][0]:PRO.gold<ALLMIN?'Needs '+ALLMIN+' 💰':'Win → '+wpay(aAmt,m)+' 💰'}</small></button>`;
+ const aEz=setup.d==='Easy',aLock=rk()<ALLR,aDis=aLock||aEz||PRO.gold<ALLMIN,aAmt=Math.min(PRO.gold,ALLCAP);
+ h+=`<button class="bm-opt${setup.wa?' sel':''}" data-all="1" ${aDis?'disabled style="opacity:.4"':''}><span class="bm-sym">🔥</span><strong>ALL-IN${aDis?'':' · '+aAmt+' 💰'}</strong><small>${aLock?'🔒 '+RANKS[ALLR][0]:aEz?'Medium or Hard only':PRO.gold<ALLMIN?'Needs '+ALLMIN+' 💰':'Win → '+wpay(aAmt,m)+' 💰'}</small></button>`;
  g.innerHTML=h;
- $('#wsbH').textContent=setup.w?'SIDE-BETS · bonus multiplier, lose only the bonus':'';
- $('#wsb').innerHTML=setup.w?Object.keys(WB).map(k=>`<button class="bm-opt${setup.wb.includes(k)?' sel':''}" data-sb="${k}" title="${WB[k][3]}"><span class="bm-sym">${WB[k][0]}</span><strong>${WB[k][1]}</strong><small>+${WB[k][2]}×</small></button>`).join(''):'';
+ $('#wsbH').textContent=setup.w?(setup.d==='Easy'?'SIDE-BETS · Medium or Hard only':'SIDE-BETS · bonus multiplier, lose only the bonus'):'';
+ $('#wsb').innerHTML=setup.w&&setup.d!=='Easy'?Object.keys(WB).map(k=>`<button class="bm-opt${setup.wb.includes(k)?' sel':''}" data-sb="${k}" title="${WB[k][3]}"><span class="bm-sym">${WB[k][0]}</span><strong>${WB[k][1]}</strong><small>+${WB[k][2]}×</small></button>`).join(''):'';
  const fee=Math.ceil((setup.w||0)*INS_FEE),insOK=setup.w&&!setup.wa&&PRO.gold>=setup.w+fee;if(!insOK)setup.wi=0;
  $('#wins').innerHTML=setup.w?`<button class="bm-opt${setup.wi?' sel':''}" data-ins="1" ${insOK?'':'disabled style="opacity:.4"'} style="width:100%"><span class="bm-sym">🧾</span><strong>INSURANCE · ${fee} 💰</strong><small>${insOK?'Lose and get half your stake back':'Not available for all-in'}</small></button>`:'';
  const bon=setup.wb.reduce((a,k)=>a+WB[k][2],0);

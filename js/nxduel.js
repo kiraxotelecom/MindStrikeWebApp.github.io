@@ -16,6 +16,7 @@
    ─ 2 players: they take turns against the boss, each with their own HP; whoever deals more damage wins the match.
    When the duel ends it calls the game's own finish(w), so rewards, quests and the cinematic ending run as before. */
 (function(){
+ /* gear levels 6-10 count half in the duel (2.0.2) */const gEff=l=>l<=5?l:5+(l-5)/2;
 if(typeof window.enterBoss!=='function')return;
 const doc=document,$=s=>doc.querySelector(s),RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const g=n=>{try{return Function('return typeof '+n+'!=="undefined"?'+n+':undefined')()}catch(e){return undefined}};
@@ -63,11 +64,11 @@ function build(){root=doc.createElement('div');root.id='nxD';root.setAttribute('
 function open(G,trig){if(!root)build();const w=W(),R=G.D.boss;root.style.setProperty('--ac',AC[w]||'#ffb347');root.dataset.w=w;
  $('#ndWall').style.backgroundImage=`linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.65)),url(img/${w==='roman'?'boss_bg':w+'_boss'}.webp)`;
  const AR=window.NXARM?NXARM.stats():{hp:0,guard:0,dmg:0,meter:0,imm:0,revive:0,crit:0,healCrit:0};const akey='aris_'+((window.NXARM&&NXARM.eq().id)||'tunic');A_SP=null;if(window.NXSP&&NXSP.has(akey)){A_SP=NXSP.mount($('#ndAB'),akey);root.classList.add('asp')}else{root.classList.remove('asp');$('#ndAB').innerHTML=window.NXBF?NXBF.svg(window.NXARM?NXARM.eq():null):(window.NXARM?NXARM.dress(arisSVG()):arisSVG());root.classList.toggle('bf',!!window.NXBF)}if(window.NXSP&&NXSP.has(w)){D_SP=NXSP.mount($('#ndBB'),w);root.classList.add('spr')}else{D_SP=null;root.classList.remove('spr');$('#ndBB').innerHTML=bossSVG()}
- const extra=(G.mut==='armor'?1:0)+(G.cf&&G.cf.ly?G.cf.ly:0),gs=G.mode==='AI'?((PRO.gear&&PRO.gear.s)||0):0;
+ const extra=(G.mut==='armor'?1:0)+(G.cf&&G.cf.ly?G.cf.ly:0),gs=G.mode==='AI'?gEff((PRO.gear&&PRO.gear.s)||0):0;
  let bhp=(HPB[G.d]||160)+30*extra-(G.bane?40:0);
  const ah=G.mode==='AI'?AR.hp:0;D={G,w,pvp:G.mode==='PVP',cur:G.mode==='PVP'?trig:0,hp:[100+10*gs+ah,100],mhp:[100+10*gs+ah,100],AR:G.mode==='AI'?AR:{},revived:false,bhp,bmax:bhp,ph:1,meter:0,lo:R[0],hi:R[1],rlo:R[0],rhi:R[1],
   dealt:[0,0],crits:[0,0],ex:0,used:[],guard:[0,0],fury:false,leech:false,jam:false,focus:false,frozen:-1,hideT:0,scr:0,burn:[0,0],volley:false,dbl:false,last:null,done:false,lock:true,in:'',hist:[],
-  gb:G.mode==='AI'?((PRO.gear&&PRO.gear.b)||0):0};
+  gb:G.mode==='AI'?gEff((PRO.gear&&PRO.gear.b)||0):0};
  if(D.pvp)D.hp[1]=D.mhp[1]=100;
  D.knock=[false,false];if(D.AR.meter)D.meter=Math.min(4,D.AR.meter);if(D.AR.guard){try{G.pow[0].SHIELD=(G.pow[0].SHIELD||0)+D.AR.guard}catch(e){}}newSecret(true);
  $('#ndBn').textContent=bossName();root.classList.add('on');root.classList.remove('p2','p3','ended');setPhase(1,true);hud();

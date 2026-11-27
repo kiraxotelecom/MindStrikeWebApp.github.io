@@ -6,7 +6,13 @@ Developed by **Kirabo Isa Bilal**.
 2. Settings → Pages → Deploy from branch → `main` / root.
 3. After one load it works offline and can be installed (Add to Home Screen).
 
-**Bump `V` in `sw.js` whenever you change files** so players get the update (2.0.1 now). `APP_VER` is in the `splJs` script in `index.html` (also 2.0.1).
+**Bump `V` in `sw.js` whenever you change files** so players get the update (2.0.2 now). `APP_VER` is in the `splJs` script in `index.html` (also 2.0.2).
+
+## 2.0.2 — Fair economy
+- **Coin conversion (once, `js/nxeco.js`):** first 10,000 coins kept 1:1, the next 40,000 at 3:1, anything above 50,000 at 10:1, with a one-time popup. Players with 10,000 or fewer are unchanged. Stored in `PRO.eco2`. Shop prices unchanged.
+- **Coin rewards:** multiplier `COINX` lowered from ×1.6 to ×1.2.
+- **Fair wagers:** no side-bets and no ALL-IN on Easy; ALL-IN capped at 2,500; house cut on winnings 5% → 10%.
+- **New coin sinks:** gear levels 6–10 in the Forge (levels above 5 count half in the Boss Duel); Market reroll (250 / 500 / 1,000 coins, 3 a day); the gem exchange price rises 15% with each gem bought in a week and resets on Monday (`PRO.gx`).
 
 ## 2.0.1
 New launch / reload animation "The Forge" (inline `#spl` in `index.html`): embers and a molten line, a sword drops and slams into the ground (flash, shockwave, cracks, shake), the Nexus logo bursts out of the impact, a molten forging bar fills while short lines rotate, then a zoom-through into the game. Still pure CSS first with a failsafe auto-hide, world-coloured, tap to skip, replays after 10+ minutes away (never mid-match), and a short version for reduced motion.
