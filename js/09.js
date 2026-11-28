@@ -161,7 +161,7 @@ function mapSVG(){const v=vis(),S=st().s,H=M.H;let e='',n='',topY=H;
  return `<svg class="wmsvg" viewBox="0 0 360 ${H}" role="img" aria-label="${esc(M.W.title)} map">${e}${n}${fog}</svg>`}
 function sums(){const S=st().s,v=vis(),tot=M.N.length,ex=M.N.filter(n=>(S[n.id]||0)>0).length,stars=Object.values(S).reduce((a,b)=>a+b,0),mx=tot*3;
  const gens=['A','B','C','Z'].filter(k=>M.W.gen[k]).map(k=>{const n=M.N.find(x=>x.gen===k);return{k,g:M.W.gen[k],done:n&&cl(n.id)}});return{tot,ex,stars,mx,gens,v}}
-function wmUI(){const W=M.W,sc=$('#s-wmap'),s=sums(),WN=(WORLDS[wid]&&WORLDS[wid].n)||'';sc.style.setProperty('--wa',W.a);sc.style.setProperty('--wb',W.b);{const art=WORLDS[wid]&&WORLDS[wid].art;sc.style.setProperty('--bg',`url(img/${art?art+'_menu':'menu_bg'}.webp)`)}
+function wmUI(){const W=M.W,sc=$('#s-wmap');sc.dataset.w=wid;const s=sums(),WN=(WORLDS[wid]&&WORLDS[wid].n)||'';sc.style.setProperty('--wa',W.a);sc.style.setProperty('--wb',W.b);{const art=WORLDS[wid]&&WORLDS[wid].art;sc.style.setProperty('--bg',`url(img/${art?art+'_menu':'menu_bg'}.webp)`)}
  $('#wmKick').textContent=WN.split(' · ')[0].replace(/\s+/g,' ');$('#wmTitle').textContent=W.title;$('#wmSub').textContent=W.tag;
  $('#wmSum').innerHTML=`<div class="wmS"><b>🧭 ${s.ex}/${s.tot}</b><small>cleared</small></div><div class="wmS"><b>⭐ ${s.stars}/${s.mx}</b><small>stars</small></div><div class="wmS"><b>${st().d?'👑 YES':'🌫️ NO'}</b><small>conquered</small></div>`;
  $('#wmGen').innerHTML=s.gens.map(x=>`<div class="wmG ${x.done?'dn':''}"><span>${x.k==='Z'?'👑':'🎖️'}</span><div><b>${esc(x.g.name)}</b><small>${x.done?'defeated':x.k==='Z'?'Supreme general — waits beyond the Gate':'Route general'}</small></div></div>`).join('');

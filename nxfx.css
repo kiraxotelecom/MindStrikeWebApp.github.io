@@ -228,3 +228,37 @@ html.nx3d .bm-cta::after,html.nx3d #again::after,html.nx3d #nextB::after{content
 /* 2.0.7: in matches Aris peeks from the left edge and slides out only while she is talking, so she never sits on the keypad */
 .arWrap.arGame.show{transform:translateX(-68%)!important;opacity:.9}
 .arWrap.arGame.show:has(.arB.on){transform:none!important;opacity:1}
+
+/* 2.0.8: each world gets its own Frontier map (CraftPix tower-defense maps, turned upright); Rome and Astral keep the lava climb */
+#s-wmap[data-w=ice] #wmBox{background:linear-gradient(rgba(10,5,12,.30),rgba(10,5,12,.15) 40%,rgba(10,5,12,.45)),url(img/fmap_snow.webp) 50% 100%/100% auto no-repeat,#13101f!important}
+#s-wmap[data-w=jungle] #wmBox{background:linear-gradient(rgba(10,5,12,.30),rgba(10,5,12,.15) 40%,rgba(10,5,12,.45)),url(img/fmap_swamp.webp) 50% 100%/100% auto no-repeat,#13101f!important}
+#s-wmap[data-w=buganda] #wmBox{background:linear-gradient(rgba(10,5,12,.30),rgba(10,5,12,.15) 40%,rgba(10,5,12,.45)),url(img/fmap_swamp.webp) 50% 100%/100% auto no-repeat,#13101f!important}
+#s-wmap[data-w=atlantis] #wmBox{background:linear-gradient(rgba(10,5,12,.30),rgba(10,5,12,.15) 40%,rgba(10,5,12,.45)),url(img/fmap_swamp.webp) 50% 100%/100% auto no-repeat,#13101f!important}
+#s-wmap[data-w=gold] #wmBox{background:linear-gradient(rgba(10,5,12,.30),rgba(10,5,12,.15) 40%,rgba(10,5,12,.45)),url(img/fmap_mine.webp) 50% 100%/100% auto no-repeat,#13101f!important}
+#s-wmap[data-w=cyber] #wmBox{background:linear-gradient(rgba(10,5,12,.30),rgba(10,5,12,.15) 40%,rgba(10,5,12,.45)),url(img/fmap_mine.webp) 50% 100%/100% auto no-repeat,#13101f!important}
+#s-wmap[data-w=samurai] #wmBox{background:linear-gradient(rgba(10,5,12,.30),rgba(10,5,12,.15) 40%,rgba(10,5,12,.45)),url(img/fmap_lava.webp) 50% 100%/100% auto no-repeat,#13101f!important}
+#s-wmap[data-w=elementa] #wmBox{background:linear-gradient(rgba(10,5,12,.30),rgba(10,5,12,.15) 40%,rgba(10,5,12,.45)),url(img/fmap_lava.webp) 50% 100%/100% auto no-repeat,#13101f!important}
+
+/* 2.0.8: the treasure chest glows instead of shooting light sticks */
+.kcChest .kcRays{display:none!important}
+.kcChest::before{content:'';position:absolute;inset:-14%;border-radius:50%;pointer-events:none;z-index:-1;
+ background:radial-gradient(circle,rgba(255,214,110,.75) 0%,rgba(255,180,60,.35) 38%,transparent 68%);animation:kcGlow 2.4s ease-in-out infinite}
+.kcChest.z::before{opacity:.25;animation:none}
+@keyframes kcGlow{50%{transform:scale(1.12);opacity:.75}}
+@media (prefers-reduced-motion:reduce){.kcChest::before{animation:none}}
+
+/* 2.0.8: Hall of Glory tabs (js/nxhall.js) */
+#lb nx-htabs,#lb nx-hbody,#lb nx-hr,#lb nx-hm,#lb nx-hn,#lb nx-hs,#lb nx-he{display:block}
+#lb nx-htabs{display:flex!important;flex-wrap:wrap;gap:6px;justify-content:center;width:min(94vw,420px);margin:0 auto 10px}
+#lb nx-htabs button{min-width:0;width:auto;margin:0;padding:7px 10px;border-radius:999px;font:800 .66rem/1 system-ui,sans-serif;letter-spacing:.06em;background:rgba(0,0,0,.4);color:#f6ead0;border:1.5px solid #6a5238;box-shadow:none}
+#lb nx-htabs button.on{background:linear-gradient(#ffe0a0,#e6b86a);color:#2a1604;border-color:#fff2c8}
+#lb nx-hbody{display:flex!important;flex-direction:column;gap:6px;width:min(94vw,420px);margin:0 auto}
+#lb nx-hr{display:flex!important;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:linear-gradient(#2a1d12,#140c07);border:1.5px solid #5a4430}
+#lb nx-hr.top{border-color:#b8904c}
+#lb nx-hm{flex:none;width:28px;text-align:center;font:900 1.05rem Georgia,serif;color:#ffd890}
+#lb nx-hn{flex:1;min-width:0}
+#lb nx-hn b{display:block;font:900 .9rem Georgia,serif;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lb nx-hn small{display:block;font:700 .68rem system-ui,sans-serif;opacity:.75;margin-top:2px}
+#lb nx-hs{flex:none;text-align:right;font:900 1.25rem Georgia,serif;color:#ffe2a0;font-variant-numeric:lining-nums}
+#lb nx-hs small{display:block;font:800 .58rem system-ui,sans-serif;letter-spacing:.1em;opacity:.7;color:#f6ead0}
+#lb nx-he{text-align:center;padding:18px 12px;opacity:.8;font-size:.88rem}

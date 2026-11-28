@@ -12,3 +12,8 @@ html.wd-jungle{--ea-d0:#fff2a0;--ea-d1:#e8b820;--ea-d2:#7a5000;--ea-s0:#dcebd0;-
 .ea{display:inline-block;position:relative;width:1.08em;height:1.08em;vertical-align:-.2em;font-style:normal;line-height:1}
 .ea .eg{position:absolute;opacity:0;width:0;height:0;overflow:hidden;pointer-events:none}
 .ea svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 1.2px rgba(0,0,0,.5))}
+
+/* 2.0.8 painted icons */
+.ea .eai{position:absolute;inset:-6%;width:112%;height:112%;object-fit:contain;filter:drop-shadow(0 1px 1.2px rgba(0,0,0,.55));pointer-events:none;user-select:none}
+/* painted icons always fill their emoji box, whatever the surrounding card styles do to images */
+ms-ea.ea>img.eai{position:absolute!important;inset:-6%!important;width:112%!important;height:112%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;object-fit:contain!important;background:none!important;box-shadow:none!important}

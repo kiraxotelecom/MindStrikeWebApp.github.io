@@ -6,7 +6,17 @@ Developed by **Kirabo Isa Bilal**.
 2. Settings → Pages → Deploy from branch → `main` / root.
 3. After one load it works offline and can be installed (Add to Home Screen).
 
-**Bump `V` in `sw.js` whenever you change files** so players get the update (2.0.7 now). `APP_VER` is in the `splJs` script in `index.html` (also 2.0.7).
+**Bump `V` in `sw.js` whenever you change files** so players get the update (2.0.8 now). `APP_VER` is in the `splJs` script in `index.html` (also 2.0.8).
+
+## 2.0.8 — New art from the CraftPix packs
+- **Special-round popups** (img/double, oneshot, hotzone, rage, bullseye, shield, taunt + world versions): world-coloured medallions with painted art; Taunt shows the world's boss. Replaces the clip-art players called babyish. Builder: assets_review/medal.html.
+- **Atlantis arenas:** cartoon beach + underwater scenes (sunken Colosseum) replace the pixel water; Buganda gains a beach-hut scene.
+- **Per-world Frontier maps** (img/fmap_*.webp, tower-defense maps turned upright): Ice snow, Jungle/Buganda/Atlantis swamp, Gold/Cyber crystal mine, Samurai/Elementa lava roads; Rome/Astral keep the lava climb. js/09.js tags #s-wmap with data-w.
+- **Cyber arenas:** clean neon-city skylines (futuristic city pack) replace the war-ruin scenes.
+- **Duel:** Aris strikes by heat (JAB cold, SLASH warm, HEAVY STRIKE hot, PERFECT POWER STRIKE exact; archer fires 1-4 arrows); JAM replaced by a healing POTION (+25% max HP, 2 per duel, 1 per Gauntlet stage); a collapsed range shows "🎯 n".
+- **Hall of Glory** (js/nxhall.js): a top 5 per match type (ms_lbm) plus Gauntlet and mini-game bests, in tabs; old records sorted in once.
+- **Chest** glows instead of light rays; refined jewelled crown (emoji-art icon + boss brag card); old gem icon kept.
+- **Painted icons** (img/ico/*.webp) for coin, trophy, lock, key, medal, gift, dagger, castle, tower, planet, globe, galaxy, sun, comet, plus kit, pack, clover, phoenix, sack (📚), scan (👁️), glove, through the emoji-art system (js/23-ea-js.js IMG table).
 
 ## 2.0.7 — The Gauntlet, Tug of War arena
 - **The Gauntlet** (Mini Games, `js/nxrush.js` tile; mode in `js/nxduel.js` NXDUEL.rush): five bosses from five worlds back to back, HP carries over (+25 between stages), rewards 3 runs a day, best stored in `PRO.rush`.
