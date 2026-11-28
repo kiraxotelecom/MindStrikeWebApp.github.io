@@ -8,8 +8,8 @@
    ─ PHASE 2 at 66%: ENRAGED, the world's signature attack unlocks. PHASE 3 at 33%: LAST STAND, he guesses
      sharper but your criticals hit 30% harder.
    ─ STRIKE METER: +1 per exchange won, +2 per critical; at 4 the FINISHER unlocks (slow-motion timing bar).
-   ─ Your real power charges (G.pow) become moves, max 2 per exchange: SCAN halves your range · FOCUS shows the
-     exact distance · SHIELD = Guard (halve next hit) · RISK = Fury (×2 dealt, ×1.5 taken if he's closer) ·
+   ─ Your real power charges (G.pow) become moves, max 2 per exchange: SCAN halves your range · FOCUS charges = ⚡ DOUBLE STRIKE (2.0.10: two numbers, the closer counts; was: FOCUS shows the
+     exact distance) · SHIELD = Guard (halve next hit) · RISK = Fury (×2 dealt, ×1.5 taken if he's closer) ·
      STEAL = Leech (heal half of what you deal) · JAM (he can't learn this exchange).
    ─ Gear: Scutum +10 HP per level · Gladius +5% damage per level and a wider Finisher zone.
    ─ Generals' tricks: ambush (free opening hit) · raid (he heals when he hits) · sand (hot/cold hidden every other exchange).
@@ -46,7 +46,7 @@ const MOVE={roman:['LEGION VOLLEY','his next hit lands 50% harder'],ice:['DEEP F
  cyber:['GLITCH','your next hint is scrambled'],samurai:['IAIDO','if he is closer, he strikes twice'],buganda:['WAR DRUMS','he heals 12'],astral:['ECLIPSE','your known range goes dark'],
  atlantis:['RIPTIDE','your next hot/cold hint is washed away'],jungle:['AMBUSH','he strikes first for 8'],elementa:['VOLATILE MIX','you burn for 4 a turn, 3 turns']};
 const HPB={Easy:120,Medium:160,Hard:220},BDM={Easy:.8,Medium:1,Hard:1.2};
-const POW=[['FOCUS','🎯','FOCUS'],['SHIELD','🛡️','GUARD'],['RISK','🔥','FURY'],['STEAL','🩸','LEECH'],['HEAL','🧪','HEAL']];
+const POW=[['FOCUS','⚡','DOUBLE'],['SHIELD','🛡️','GUARD'],['RISK','🔥','FURY'],['STEAL','🩸','LEECH'],['HEAL','🧪','HEAL']];
 const snd=(f,d,t,v)=>{try{tone(f,d,t,v)}catch(e){}},fx=n=>{try{sfx(n)}catch(e){}},vb=p=>{try{vib(p)}catch(e){}};
 let D=null,root=null,tmr=0,D_SP=null,A_SP=null;
 /* boss reactions: sprite animation when a placeholder sprite is mounted, otherwise the old SVG moods */
@@ -62,12 +62,25 @@ function compMount(){const old=doc.querySelector('#nxD nd-seer');if(old)old.remo
 /* SUMMON button (in the powers row) + the companion's menu with their two powers */
 function compBtn(){if(!D||!D.cp||!compOn())return '';const C=NXCOMP.cur(),left=C.pw.reduce((n,x)=>n+(D.cp[x.id]||0),0);
  return `<button data-pw="COMP" class="comp ${doc.querySelector('#nxD nd-cbar')?'on':''}" ${!left||D.lock?'disabled':''}>${C.e}<small>SUMMON</small><em>${left}</em></button>`}
+let COMP_T=0;
+function compIn(){clearTimeout(COMP_T);const el=doc.querySelector('#nxD nd-seer');if(!el||el.classList.contains('in'))return;el.classList.add('in');
+ try{const p=doc.createElement('nd-poof');el.appendChild(p);setTimeout(()=>p.remove(),700)}catch(e){}try{COMP_SP&&COMP_SP.play('jump',{then:'idle'})}catch(e){}}
+function compOut(ms){clearTimeout(COMP_T);COMP_T=setTimeout(()=>{if(doc.querySelector('#nxD nd-cbar'))return;const el=doc.querySelector('#nxD nd-seer');if(el)el.classList.remove('in')},ms)}
+/* last power used: a flying monster from the boss's side swoops in and gobbles the companion up (2.0.10) */
+function compEat(){clearTimeout(COMP_T);COMP_T=setTimeout(()=>{const el=doc.querySelector('#nxD nd-seer'),w=doc.querySelector('#nxD nf-world');if(!el||!w||!D||D.done)return;
+ const gone=()=>{const p=doc.createElement('nd-poof');p.className='gulp';el.appendChild(p);el.classList.add('eaten');setTimeout(()=>{el.remove();COMP_SP=null},650)};
+ if(!(window.NXSP&&NXSP.has('tw_m4'))){gone();return}
+ const m=doc.createElement('nd-chomp');w.appendChild(m);const S=NXSP.mount(m,'tw_m4');S.play('run',{loop:true});const C=NXCOMP.cur();
+ try{info(`👾 <b>A boss monster gobbled up ${C?'the '+C.n.replace('THE ','').charAt(0)+C.n.replace('THE ','').slice(1).toLowerCase():'your companion'}!</b>`)}catch(e){}
+ const a=m.animate([{left:'104%'},{left:'20%'}],{duration:900,easing:'cubic-bezier(.3,.1,.5,1)',fill:'forwards'});
+ a.onfinish=()=>{S.play('attack',{rate:1.6});try{snd(180,.18,'sawtooth',.06)}catch(e){}setTimeout(()=>{gone();const g=doc.createElement('nd-gulp');g.textContent='GULP!';w.appendChild(g);setTimeout(()=>g.remove(),1100)},280);
+  setTimeout(()=>{m.classList.add('back');S.play('run',{loop:true});m.animate([{left:'20%'},{left:'110%'}],{duration:800,easing:'ease-in',fill:'forwards'}).onfinish=()=>m.remove()},900)}},3200)}
 function compMenu(open){const old=doc.querySelector('#nxD nd-cbar');if(!open){if(old)old.remove();return}if(old)return;const pad=root.querySelector('nf-pad');if(!pad)return;const bar=doc.createElement('nd-cbar');pad.prepend(bar);compBar()}
 function compBar(){const bar=doc.querySelector('#nxD nd-cbar');if(!bar||!D||!D.cp)return;const C=NXCOMP.cur();if(!C)return;
  bar.innerHTML=`<nd-cn>${C.e} TALK TO ${C.n.replace('THE ','')}</nd-cn>`+C.pw.map(x=>`<button type="button" data-cpw="${x.id}" ${!D.cp[x.id]||D.lock||D.done?'disabled':''}>${x.e} ${x.n}<em>${D.cp[x.id]}</em></button>`).join('')+`<button type="button" class="cx" data-cpw="x" aria-label="Close">✕</button>`}
 function compSay(t){const C=NXCOMP.cur(),b=doc.createElement('nd-seerbub');b.innerHTML=`${C?C.e:'🔮'} <b>${t}</b>`;const el=doc.querySelector('#nxD nd-seer');(el||doc.querySelector('#ndStage')).appendChild(b);setTimeout(()=>b.remove(),3400);
  try{snd(990,.12,'sine',.05);setTimeout(()=>snd(1320,.14,'sine',.04),120)}catch(e){}info(`${C?C.e:''} <b>${C?C.n.replace('THE ',''):''}:</b> ${t}`)}
-function compUse(id){if(id==='x'){compMenu(false);hud();return}if(!D||D.lock||D.done||!D.cp||!D.cp[id])return;compMenu(false);D.cp[id]--;try{COMP_SP&&COMP_SP.play('attack',{rate:1.4})}catch(e){}const s=D.sec;
+function compUse(id){if(id==='x'){compMenu(false);compOut(1200);hud();return}if(!D||D.lock||D.done||!D.cp||!D.cp[id])return;compMenu(false);compIn();D.cp[id]--;Object.values(D.cp).some(v=>v>0)?compOut(4200):compEat();try{COMP_SP&&COMP_SP.play('attack',{rate:1.4})}catch(e){}const s=D.sec;
  if(id==='parity')compSay(`The secret is ${s%2?'ODD':'EVEN'}.`);
  else if(id==='half'){const mid=Math.floor((D.lo+D.hi)/2);if(s>mid)D.lo=mid+1;else D.hi=mid;compSay(`It lies in the ${s>mid?'TOP':'LOWER'} half: ${D.lo}–${D.hi}.`)}
  else if(id==='pin')compSay(`Its last digit is ${s%10<=4?'0 to 4':'5 to 9'}.`);
@@ -104,7 +117,7 @@ function build(){root=doc.createElement('div');root.id='nxD';root.setAttribute('
  </nf-world></nf-cam><nf-fxl id="ndFx"></nf-fxl><nf-ann id="ndAnn"></nf-ann><nd-range id="ndRange"></nd-range></nf-stage>
  <nf-info id="ndInfo" aria-live="polite"></nf-info><nf-hist id="ndHist"></nf-hist>
  <nf-pad><nf-num id="ndNum">?</nf-num><nd-pw id="ndPw"></nd-pw>
-  <nf-keys id="ndKeys">${'1234567890'.split('').map(d=>`<button data-k="${d}">${d}</button>`).join('')}<button data-k="del" class="del">⌫</button><button data-k="go" class="go">⚔️ STRIKE</button></nf-keys></nf-pad>
+  <nf-keys id="ndKeys">${'1234567890'.split('').map(d=>`<button data-k="${d}">${d}</button>`).join('')}<button data-k="del" class="del">⌫</button><button data-k="go" class="go">⚔️ STRIKE</button></nf-keys></nf-pad><button type="button" id="ndPauseB" aria-label="Pause">⏸</button>
  <nd-fin id="ndFin"><nd-fbox><b>⚡ FINISHER</b><small>Tap when the blade is in the gold zone</small><nd-track><nd-zone id="ndZone"></nd-zone><nd-mark id="ndMark"></nd-mark></nd-track><button id="ndFinGo">STRIKE!</button></nd-fbox></nd-fin>`;
  (doc.getElementById('app')||doc.body).appendChild(root);
  root.addEventListener('click',e=>{const k=e.target.closest('[data-k]'),p=e.target.closest('[data-pw]');if(k)key(k.dataset.k);if(p)power(p.dataset.pw)});
@@ -145,7 +158,7 @@ function hud(){const c=D.cur,pa=Math.max(0,D.hp[c]/D.mhp[c]*100),pb=Math.max(0,D
  $('#ndTally').innerHTML=D.pvp?`${pname(0)} ⚔️${D.dealt[0]} · ${pname(1)} ⚔️${D.dealt[1]}`:'';
  const p=D.G.pow[c]||{};$('#ndPw').innerHTML=compBtn()+POW.map(([k,e,l])=>{const n=k==='HEAL'?(D.potions||0):(p[k]||0),on=D.used.includes(k);return `<button data-pw="${k}" class="${on?'on':''}" ${(!n&&!on)||D.lock?'disabled':''}>${e}<small>${l}</small><em>${n}</em></button>`}).join('')+
   `<button data-pw="FIN" class="fin ${D.meter>=4?'ready':''}" ${D.meter<4||D.lock?'disabled':''}>⚡<small>FINISHER</small></button>`;
- $('#ndNum').textContent=D.in||'?';
+ $('#ndNum').textContent=D.first!=null?`⚡${D.first} · ${D.in||'?'}`:(D.in||'?');
  $('#ndRange').textContent=(D.lo>=D.hi?'🎯 '+D.lo:D.hideRange?'??? — ???':`${D.lo} — ${D.hi}`);
  root.querySelectorAll('#ndKeys [data-k]').forEach(b=>b.classList.toggle('frz',b.dataset.k===String(D.frozen)))}
 function info(h){$('#ndInfo').innerHTML=h}
@@ -172,7 +185,7 @@ function face(st,ms){if(A_SP){if(st==='attack'||st==='crit')A_SP.play('attack');
 /* ---------- turn ---------- */
 function startTurn(){if(D.done)return;
  if(D.pvp&&D.knock[D.cur]){D.cur=1-D.cur}
- D.lock=false;D.in='';D.used=[];D.focus=false;D.fury=false;D.leech=false;D.jam=false;D.hideRange=false;
+ D.lock=false;D.in='';D.used=[];D.focus=false;D.ds=false;D.first=null;D.fury=false;D.leech=false;D.jam=false;D.hideRange=false;
  /* world move fires in phase 2+, on every 3rd exchange */
  let pre='';if(D.ph>=2&&D.ex>0&&D.ex%3===0){const m=worldMove();if(m)pre=m}
  if(D.burn[D.cur]>0){D.burn[D.cur]--;D.hp[D.cur]-=4;pre+=` 🔥 You burn for 4.`;if(D.hp[D.cur]<=0){hud();return knocked(D.cur)}}
@@ -186,10 +199,11 @@ function worldMove(){const w=D.w,mv=MOVE[w]||MOVE.roman;if(D.AR.imm&&['ice','gol
   case'jungle':D.hp[D.cur]-=8;try{hit($('#ndA'),1,8,false)}catch(e){}if(D.hp[D.cur]<=0){setTimeout(()=>knocked(D.cur),400)}break;case'elementa':D.burn[D.cur]=3;break}
  try{bmood('smug')}catch(e){}return h}
 function key(k){if(!D||D.lock||D.done)return;if(k==='del')D.in=D.in.slice(0,-1);
- else if(k==='go'){const v=parseInt(D.in,10);if(isNaN(v)||v<D.rlo||v>D.rhi){info(`Enter a number from ${D.rlo} to ${D.rhi}.`);fx('buzz');return}clearInterval(tmr);resolve(v);return}
+ else if(k==='go'){const v=parseInt(D.in,10);if(isNaN(v)||v<D.rlo||v>D.rhi){info(`Enter a number from ${D.rlo} to ${D.rhi}.`);fx('buzz');return}if(D.ds&&D.first==null){D.first=v;D.in='';info(`⚡ <b>DOUBLE STRIKE:</b> <b>${v}</b> is locked in. Now enter your second number.`);try{snd(760,.08,'triangle',.06)}catch(e){}hud();return}
+ clearInterval(tmr);if(D.first!=null){const a=D.first,b=v,pick=Math.abs(a-D.sec)<=Math.abs(b-D.sec)?a:b;D.first=null;learn(pick===a?b:a,'p');D.dsMsg=`⚡ ${a} & ${b} → <b>${pick}</b> counts`;resolve(pick);return}resolve(v);return}
  else{if(String(D.frozen)===k){info('❄️ That key is frozen this turn!');fx('buzz');return}if(D.in.length<String(D.rhi).length){D.in+=k;snd(520+(+k)*40,.04)}}hud()}
 function power(k){if(!D||D.lock||D.done)return;const p=D.G.pow[D.cur];
- if(k==='COMP'){compMenu(!doc.querySelector('#nxD nd-cbar'));try{snd(880,.08,'sine',.05)}catch(e){}hud();return}
+ if(k==='COMP'){const op=!doc.querySelector('#nxD nd-cbar');compMenu(op);if(op)compIn();else compOut(1200);try{snd(880,.08,'sine',.05)}catch(e){}hud();return}
  /* 2.0.8: healing potion replaces JAM: instant, does not use a power slot */
  if(k==='HEAL'){if(!D.potions){info('🧪 No potions left this duel.');fx('buzz');return}const c=D.cur;if(D.hp[c]>=D.mhp[c]){info('❤️ Already at full health.');return}
   const amt=Math.min(D.mhp[c]-D.hp[c],Math.round(D.mhp[c]*.25));D.potions--;D.hp[c]+=amt;hud();info(`🧪 <b>POTION:</b> +${amt} HP. ${D.potions} left.`);try{snd(520,.12,'sine',.07);setTimeout(()=>snd(780,.16,'sine',.06),110)}catch(e){}
@@ -200,8 +214,8 @@ function power(k){if(!D||D.lock||D.done)return;const p=D.G.pow[D.cur];
  if(!p[k]||D.used.length>=2){if(D.used.length>=2)info('⚡ Max 2 powers per exchange.');fx('buzz');return}
  p[k]--;D.used.push(k);apply(k,true);try{snd(660,.08,'triangle',.06)}catch(e){}hud()}
 function apply(k,on){if(k==='SCAN'&&on){const mid=(D.lo+D.hi)>>1;if(D.sec>mid)D.lo=mid+1;else D.hi=mid;info(`👁️ <b>SCAN:</b> the secret is in the ${D.sec>mid?'UPPER':'LOWER'} half (${D.lo}–${D.hi}).`)}
- if(k==='FOCUS')D.focus=on;if(k==='SHIELD')D.guard[D.cur]=on?1:0;if(k==='RISK')D.fury=on;if(k==='STEAL')D.leech=on;if(k==='JAM')D.jam=on;
- if(on&&k!=='SCAN')info({FOCUS:'🎯 <b>FOCUS:</b> your next guess shows the exact distance.',SHIELD:'🛡️ <b>GUARD:</b> the next hit you take is halved.',RISK:'🔥 <b>FURY:</b> ×2 damage if you win, ×1.5 taken if you lose.',STEAL:'🩸 <b>LEECH:</b> heal half the damage you deal.',JAM:'🌀 <b>JAM:</b> he learns nothing from this exchange.'}[k])}
+ if(k==='FOCUS'){D.ds=on;if(!on)D.first=null}if(k==='SHIELD')D.guard[D.cur]=on?1:0;if(k==='RISK')D.fury=on;if(k==='STEAL')D.leech=on;if(k==='JAM')D.jam=on;
+ if(on&&k!=='SCAN')info({FOCUS:'⚡ <b>DOUBLE STRIKE:</b> enter two numbers this turn. The closer one counts.',SHIELD:'🛡️ <b>GUARD:</b> the next hit you take is halved.',RISK:'🔥 <b>FURY:</b> ×2 damage if you win, ×1.5 taken if you lose.',STEAL:'🩸 <b>LEECH:</b> heal half the damage you deal.',JAM:'🌀 <b>JAM:</b> he learns nothing from this exchange.'}[k])}
 
 /* boss AI: narrows his range from every result he sees, aims near the middle, accuracy by difficulty + phase */
 function bossGuess(){const G=D.G;let acc=.6;try{acc=Math.min(.95,(G.special==='KIRAXO_RAGE'?RAGE_ACC:G.D.acc)+(PERS[G.pers]||{mod:0}).mod)}catch(e){}acc+=D.ph===2?.07:D.ph===3?.12:0;
@@ -209,14 +223,14 @@ function bossGuess(){const G=D.G;let acc=.6;try{acc=Math.min(.95,(G.special==='K
  const v=Math.random()<Math.min(.97,acc)?mid+(Math.random()-.5)*sp*.5:lo+Math.random()*(hi-lo);return Math.max(D.rlo,Math.min(D.rhi,Math.round(v)))}
 function learn(v,who){if(v==null)return;const up=v<D.sec,dn=v>D.sec;if(!(D.jam&&who!=='b')){if(up)D.blo=Math.max(D.blo,v+1);if(dn)D.bhi=Math.min(D.bhi,v-1)}if(up)D.lo=Math.max(D.lo,v+1);if(dn)D.hi=Math.min(D.hi,v-1)}
 
-function resolve(pg){D.lock=true;D.ex++;hud();const bg=bossGuess(),s=D.sec,R=Math.max(1,D.rhi-D.rlo),dp=pg==null?1e9:Math.abs(pg-s),db=Math.abs(bg-s);
+function resolve(pg){if(pg==null&&D.first!=null){pg=D.first;D.first=null}D.lock=true;D.ex++;hud();const bg=bossGuess(),s=D.sec,R=Math.max(1,D.rhi-D.rlo),dp=pg==null?1e9:Math.abs(pg-s),db=Math.abs(bg-s);
  learn(pg,'p');learn(bg,'b');
  const T=pg==null?null:TEMP.find(t=>dp/R<=t[0]);
  let hint='';if(T&&dp>0){if(!D.AR.imm&&(D.hideT||(g('tkh')&&tkh('sand')&&D.ex%2===0))){hint=` · ${s>pg?'↑ Higher':'↓ Lower'} <i>(hint buried)</i>`;D.hideT=0}
   else if(D.scr){hint=` · ${s>pg?'↑ Higher':'↓ Lower'} — ${['▒▒▒','☁️ ???','⚠️ ERR'][Math.floor(Math.random()*3)]}`;D.scr=0}
   else hint=` · ${T[2]} <b>${s>pg?'Higher':'Lower'}</b> (${T[1]})${D.focus?` · 🎯 exactly <b>${dp}</b> away`:''}`}
  if(pg!=null){D.hist.push({g:pg,T,up:s>pg});$('#ndHist').innerHTML=D.hist.slice(-6).map(h=>`<nf-chip style="--c:${h.T?h.T[3]:'#888'}">${h.g===s?'🎯':h.up?'↑':'↓'}${h.g}</nf-chip>`).join('')}
- const line=`You <b>${pg==null?'⏰ out of time':pg}</b> · Boss <b>${bg}${bg===s?'':bg<s?'↑':'↓'}</b>`;
+ const line=`${D.dsMsg?D.dsMsg+' · ':''}You <b>${pg==null?'⏰ out of time':pg}</b> · Boss <b>${bg}${bg===s?'':bg<s?'↑':'↓'}</b>`;D.dsMsg='';
  const who=dp<db?0:db<dp?1:-1,exact=who===0?dp===0:who===1?db===0:false;D.tier=exact?'perfect':(T?T[1]:'cold');
  D.frozen=-1;
  if(who===-1){const both=dp===0;info(`${line} — <b>${both?'BLADES LOCK!':'CLASH!'}</b> ${both?'You both found it, so a new secret is drawn.':'Same distance, no damage.'+hint}`);clash();
@@ -556,5 +570,18 @@ function rushResult(){const k=RU.kills,t=Math.round((Date.now()-RU.t0)/1000),st=
  doc.body.appendChild(el);try{sfx(clear?'fanfare':'buzz')}catch(e){}if(clear)try{burst(['👑','⚔️','✨','🪙'],40)}catch(e){}
  el.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;el.remove();try{play('theme')}catch(x){}if(b.dataset.r==='again')rush()});RU=null}
 doc.addEventListener('click',e=>{const b=e.target.closest('#nxD [data-cpw]');if(b){e.stopPropagation();compUse(b.dataset.cpw)}},true);
-window.NXDUEL={_state:()=>D,rush,rushBest:()=>rushSt().best,_sur:k=>{if(D)D.forceSur=k},preview,scene:w=>{const a=(ARENA[w]||ARENA.roman)[0];return{bg:`img/arenas/${a}_bg.webp`,fr:AFRONT.test(a)?`img/arenas/${a}_fr.webp`:'',px:APIX.test(a)}},world:()=>W()};
+/* ---------- pause (2.0.10): the duel covers the match's own pause button, so it has its own ---------- */
+function duelPause(on){if(!D||D.done)return;let pz=doc.querySelector('#nxD nd-pause');
+ if(on){if(pz)return;try{D.G.paused=true}catch(e){}pz=doc.createElement('nd-pause');
+  pz.innerHTML=`<nd-pc><nd-pt>⏸ PAUSED</nd-pt><nd-ps>${esc(bossName())} waits…</nd-ps><button type="button" data-pz="go">▶ RESUME</button><button type="button" data-pz="quit" class="q">🏳️ LEAVE DUEL</button></nd-pc>`;
+  root.appendChild(pz);try{snd(440,.08,'sine',.05)}catch(e){}}
+ else{if(pz)pz.remove();try{D.G.paused=false}catch(e){}try{snd(660,.08,'sine',.05)}catch(e){}}}
+const esc=x=>String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+doc.addEventListener('click',e=>{const b=e.target.closest('#nxD #ndPauseB,#nxD [data-pz]');if(!b)return;e.stopPropagation();
+ if(b.id==='ndPauseB')return duelPause(true);
+ if(b.dataset.pz==='go')return duelPause(false);
+ if(b.dataset.pz==='quit'){if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='TAP AGAIN: COUNTS AS A LOSS';return}
+  duelPause(false);if(D&&!D.done){if(D.preview)return end(0);D.hp[D.cur]=0;D.lock=true;clearInterval(tmr);hud();bossWins()}}},true);
+doc.addEventListener('visibilitychange',()=>{if(doc.hidden&&D&&!D.done&&!D.preview&&root&&root.classList.contains('on'))duelPause(true)});
+window.NXDUEL={_state:()=>D,pause:duelPause,rush,rushBest:()=>rushSt().best,_sur:k=>{if(D)D.forceSur=k},preview,scene:w=>{const a=(ARENA[w]||ARENA.roman)[0];return{bg:`img/arenas/${a}_bg.webp`,fr:AFRONT.test(a)?`img/arenas/${a}_fr.webp`:'',px:APIX.test(a)}},world:()=>W()};
 })();

@@ -21,7 +21,7 @@ function body(){const P=g('PRO')||{};
  if(tab==='gaunt'){const b=(P.rush&&P.rush.best)||{k:0,t:0};if(!b.k)return `<nx-he>No Gauntlet run yet. Find it in Mini Games.</nx-he>`;
   const t=b.t?`${Math.floor(b.t/60)}:${String(b.t%60).padStart(2,'0')}`:'';return rows([{n:(g('S')&&g('S').n1)||'YOU',d:t?'Best time '+t:'',s:b.k+'/5',u:'bosses'}],'')}
  const MI=g('MINI')||[],mg=P.mg||{},list=MI.filter(x=>mg[x.k]&&mg[x.k].b>0).map(x=>({n:(x.e?x.e+' ':'')+String(x.n||x.k).replace(/^★\s*/,''),d:(mg[x.k].p||0)+' plays',s:mg[x.k].b,u:'best'}));
- if(mg.vault3d&&mg.vault3d.b>0)list.unshift({n:'🔐 NUMBER VAULT 3D',d:(mg.vault3d.p||0)+' plays',s:mg.vault3d.b,u:'best'});
+ if(mg.kiravault&&mg.kiravault.b>0)list.unshift({n:'🔐 KIRAVAULT',d:(mg.kiravault.p||0)+' plays',s:mg.kiravault.b,u:'best'});
  list.sort((a,b)=>b.s-a.s);return rows(list,'Play a mini game to set your first record.')}
 function show(){migrate();const lb=$('#lb');if(!lb)return;
  const tabs=MODES.map(m=>`<button type="button" data-ht="${m[0]}" class="${tab===m[0]?'on':''}">${m[1]} ${m[2]}</button>`).join('')+`<button type="button" data-ht="gaunt" class="${tab==='gaunt'?'on':''}">⚔️ GAUNTLET</button><button type="button" data-ht="mini" class="${tab==='mini'?'on':''}">🎮 MINI GAMES</button>`;

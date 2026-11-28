@@ -1,0 +1,104 @@
+/* MindStrike 2 Nexus — KIRAVAULT (2.0.10, flat 2D). Pairs with js/nxkvault.js. Custom kv-* tags keep the game's global styles out. */
+#nxKV{position:absolute;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));overflow:hidden auto;
+ background:radial-gradient(ellipse at 50% 30%,#3a2a14 0%,#1a120a 55%,#0a0704 100%);color:#f6ead2;font-family:Georgia,'Times New Roman',serif;--kt:#7a6a4a}
+#nxKV.on{display:flex}
+#nxKV kv-top,#nxKV kv-ttl,#nxKV kv-loot,#nxKV kv-alarm,#nxKV kv-al,#nxKV kv-stage,#nxKV kv-wall,#nxKV kv-guard,#nxKV kv-gs,#nxKV kv-door,#nxKV kv-rim,#nxKV kv-bolt,#nxKV kv-name,#nxKV kv-wheels,#nxKV kv-wheel,#nxKV kv-num,#nxKV kv-light,#nxKV kv-emb,#nxKV kv-gold,#nxKV kv-tools,#nxKV kv-hint,#nxKV kv-hist,#nxKV kv-row,#nxKV kv-chip,#nxKV kv-end,#nxKV kv-card,#nxKV kv-big,#nxKV kv-rw{display:block}
+#nxKV button{min-width:0;width:auto;margin:0;font-family:inherit;box-shadow:none}
+#nxKV kv-top{width:100%;max-width:420px;display:flex;align-items:center;gap:10px}
+#nxKV .kvX{width:40px;height:40px;border-radius:50%;padding:0;font-size:1.6rem;line-height:1;background:#2a1c0e;border:1px solid #7a5a2a;color:#f3d79a}
+#nxKV kv-ttl{flex:1;text-align:center}
+#nxKV kv-ttl b{display:block;font-size:1.15rem;letter-spacing:.22em;color:#ffd77a;text-shadow:0 2px 0 #5a3a10,0 0 14px rgba(255,200,90,.45)}
+#nxKV kv-ttl small{display:block;font:700 .6rem/1.4 system-ui,sans-serif;letter-spacing:.12em;opacity:.75}
+#nxKV kv-loot{min-width:64px;text-align:center;padding:6px 10px;border-radius:12px;background:#2a1c0e;border:1px solid #7a5a2a;font:900 .85rem/1 system-ui,sans-serif;color:#ffd45a}
+/* alarm */
+#nxKV kv-alarm{display:flex;align-items:center;gap:8px}
+#nxKV kv-al{display:flex;gap:3px}
+#nxKV kv-al i{display:block;width:16px;height:10px;border-radius:3px;background:#3a2a1a;box-shadow:inset 0 0 0 1px #6a4a2a}
+#nxKV kv-al i.on{background:linear-gradient(180deg,#ff6a4a,#c41a10);box-shadow:0 0 8px rgba(255,60,30,.7)}
+#nxKV kv-al i.fz{background:#9fe4ff;box-shadow:0 0 8px #9fe4ff}
+#nxKV kv-alarm small{font:800 .6rem/1 system-ui,sans-serif;letter-spacing:.14em;color:#ffb39a}
+#nxKV.alert kv-alarm small{animation:kvBlink .6s steps(2) infinite}
+@keyframes kvBlink{50%{opacity:.25}}
+/* stage + flat vault door */
+#nxKV kv-stage{position:relative;width:min(100%,400px);aspect-ratio:1/0.82;border-radius:18px;overflow:hidden;box-shadow:0 0 0 2px #7a5a2a,0 0 0 5px #1a0f06,0 10px 30px rgba(0,0,0,.6)}
+#nxKV kv-wall{position:absolute;inset:0;background:repeating-linear-gradient(0deg,#2b2117 0 2px,transparent 2px 30px),repeating-linear-gradient(90deg,#2b2117 0 2px,transparent 2px 60px),linear-gradient(180deg,#5a4630,#3b2d1e)}
+#nxKV.alert kv-wall{animation:kvRed .9s ease-in-out infinite alternate}
+@keyframes kvRed{to{box-shadow:inset 0 0 80px rgba(255,30,20,.5)}}
+#nxKV kv-door{position:absolute;left:50%;top:50%;width:78%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;z-index:2;transition:translate .9s cubic-bezier(.5,0,.3,1),rotate .9s;
+ background:radial-gradient(circle at 38% 30%,#d9dde3,#9aa3ad 45%,#5d6670 80%,#3a4048);box-shadow:0 0 0 6px #c99a3a,0 0 0 10px #6a4a12,0 0 0 14px var(--kt),0 12px 24px rgba(0,0,0,.6)}
+#nxKV.glow kv-door{box-shadow:0 0 0 6px #c99a3a,0 0 0 10px #6a4a12,0 0 0 14px var(--kt),0 0 30px var(--kt),0 12px 24px rgba(0,0,0,.6)}
+#nxKV kv-door.open{translate:40% -50%;rotate:25deg}
+#nxKV kv-rim{position:absolute;inset:7%;border-radius:50%;border:3px dashed rgba(60,66,74,.5)}
+#nxKV kv-bolt{position:absolute;width:9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe6a0,#b8862a);box-shadow:0 2px 0 #5a3a0a}
+#nxKV kv-bolt.a{left:46%;top:2.5%}#nxKV kv-bolt.b{left:46%;bottom:2.5%}#nxKV kv-bolt.c{top:46%;left:2.5%}#nxKV kv-bolt.d{top:46%;right:2.5%}
+#nxKV kv-name{position:absolute;left:50%;top:15%;translate:-50% 0;white-space:nowrap;font:800 .62rem/1 system-ui,sans-serif;letter-spacing:.12em;color:#2a2f36;background:rgba(255,255,255,.45);padding:3px 8px;border-radius:8px}
+#nxKV kv-emb{position:absolute;left:50%;bottom:11%;translate:-50% 0;width:15%;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 35% 30%,#ffe6a0,#b8862a);color:#5a3a0a;font:900 1.1rem/1 Georgia,serif;box-shadow:0 2px 0 #5a3a0a}
+#nxKV kv-wheels{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;gap:6px;padding:8px 10px;border-radius:14px;background:#22262c;box-shadow:inset 0 3px 8px rgba(0,0,0,.7),0 0 0 3px #c99a3a}
+#nxKV kv-wheel{position:relative;display:flex;flex-direction:column;align-items:center;width:46px}
+#nxKV kv-wheel button{width:100%;height:24px;padding:0;border:0;border-radius:6px;background:#3a4048;color:#ffd77a;font-size:.75rem;line-height:1}
+#nxKV kv-wheel button:active{background:#5a6270}
+#nxKV kv-num{width:100%;margin:3px 0;padding:6px 0;border-radius:8px;text-align:center;background:linear-gradient(180deg,#fffaf0,#e8dcc0);color:#2a1a08;font:900 1.7rem/1 Georgia,serif;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);touch-action:none;user-select:none;cursor:ns-resize}
+#nxKV kv-wheel.fixed kv-num{background:linear-gradient(180deg,#fff2c0,#f0c860);box-shadow:0 0 10px #ffd34a}
+#nxKV kv-wheel.out kv-num{color:#b8a890;text-decoration:line-through}
+#nxKV kv-light{position:absolute;left:50%;bottom:-17px;translate:-50% 0;width:13px;height:13px;border-radius:50%;background:#555;box-shadow:inset 0 0 0 2px #222;font:900 .55rem/13px system-ui,sans-serif;text-align:center;color:#fff}
+#nxKV kv-light.g,#nxKV kv-light.ok{background:#3ad15a;box-shadow:0 0 8px #3ad15a}
+#nxKV kv-light.y{background:#ffc31a;box-shadow:0 0 8px #ffc31a}
+#nxKV kv-light.x{background:#2a2a2a}
+#nxKV kv-light.up,#nxKV kv-light.dn{background:#4a8af0;box-shadow:0 0 8px #4a8af0;width:16px;height:16px;line-height:16px;font-size:.7rem}
+#nxKV[data-t="num"] kv-light{display:none}
+#nxKV kv-gold{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:1;font-size:2.4rem;letter-spacing:-.2em;filter:drop-shadow(0 0 12px #ffd34a);opacity:0;transition:opacity .4s .4s}
+#nxKV.won kv-gold{opacity:1}
+/* the guard (world boss) peeks in from the right as the alarm rises */
+#nxKV kv-guard{position:absolute;right:0;bottom:4%;height:58%;z-index:3;display:flex;align-items:flex-end;translate:calc((1 - var(--gp,0)) * 85%) 0;transition:translate .5s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+#nxKV kv-gs{height:100%;display:flex;align-items:flex-end}
+#nxKV kv-gs nd-sprite{display:block;height:100%;width:auto;max-width:none;background-repeat:no-repeat;transform:scaleX(-1)}
+#nxKV kv-guard.catch{translate:-40% 0;transition:translate .6s ease-in}
+/* tools, hint, history, try */
+#nxKV kv-tools{display:flex;gap:8px;margin-top:4px}
+#nxKV kv-tools button{display:flex;flex-direction:column;align-items:center;gap:2px;width:78px;padding:6px 4px;border-radius:12px;background:linear-gradient(180deg,#4a3218,#2a1c0e);border:1px solid #9a7232;color:#f6ead2}
+#nxKV kv-tools button span{font-size:1.2rem}
+#nxKV kv-tools button b{font:800 .55rem/1 system-ui,sans-serif;letter-spacing:.1em}
+#nxKV kv-tools button:disabled{opacity:.35}
+#nxKV kv-hint{min-height:2.5em;max-width:400px;text-align:center;font:600 .82rem/1.35 system-ui,sans-serif}
+#nxKV kv-hist{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:24px}
+#nxKV kv-row{display:flex;gap:4px}
+#nxKV kv-row i{display:block;position:relative;width:24px;height:24px;border-radius:6px;font:900 .85rem/24px system-ui,sans-serif;font-style:normal;text-align:center;color:#fff;background:#3a3a3a}
+#nxKV kv-row i.g{background:#2fae4a}#nxKV kv-row i.y{background:#d9a312}#nxKV kv-row i.x{background:#3a3a3a;color:#aaa}#nxKV kv-row i.k{background:#2f5ea8}
+#nxKV kv-row sub{position:absolute;right:-2px;bottom:-4px;font-size:.55rem}
+#nxKV kv-chip{padding:3px 9px;border-radius:999px;border:1.5px solid var(--c);color:var(--c);font:800 .75rem/1.2 system-ui,sans-serif}
+#nxKV[data-t="num"] kv-hist{flex-direction:row;flex-wrap:wrap;justify-content:center;max-width:380px}
+#nxKV .kvTry{margin-top:auto;width:min(100%,400px);padding:13px;border-radius:14px;border:0;background:linear-gradient(180deg,#ffd77a,#c48a2a);color:#3a2306;font:900 1rem/1 Georgia,serif;letter-spacing:.08em;box-shadow:0 4px 0 #6a4510}
+#nxKV .kvTry:disabled{opacity:.5}
+/* end card */
+#nxKV kv-end:empty{display:none}
+#nxKV kv-end{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(10,6,2,.78)}
+#nxKV kv-card{width:min(88%,340px);padding:20px 16px;border-radius:18px;text-align:center;background:linear-gradient(180deg,#4a3218,#22160a);box-shadow:0 0 0 2px #c99a3a,0 12px 30px rgba(0,0,0,.6)}
+#nxKV kv-card>b{display:block;font-size:1rem;letter-spacing:.08em;color:#ffd77a}
+#nxKV kv-big{font:900 2.6rem/1.1 Georgia,serif;color:#fff;margin:6px 0}
+#nxKV kv-card small{font:700 .7rem/1.3 system-ui,sans-serif;opacity:.8}
+#nxKV kv-rw{display:flex;justify-content:center;gap:14px;margin:12px 0;font:800 .85rem/1 system-ui,sans-serif}
+#nxKV kv-card button{display:block;width:100%;margin-top:8px;padding:11px;border-radius:12px;border:0;font:900 .85rem/1 system-ui,sans-serif;letter-spacing:.06em}
+#nxKV .kvAgain{background:linear-gradient(180deg,#ffd77a,#c48a2a);color:#3a2306}
+#nxKV .kvBack{background:#2a1c0e;color:#f3d79a;box-shadow:0 0 0 1px #7a5a2a}
+kv-coin{position:fixed;z-index:9999;font-size:20px;pointer-events:none}
+.kvNew{font-style:normal;font-size:.6em;padding:1px 6px;border-radius:6px;background:#c48a2a;color:#2a1806;vertical-align:middle}
+/* old games out of the list: Code Breaker card hidden (still used by the seasonal Vault Heist week) */
+#miniList [data-mg="code"]{display:none!important}
+@media (max-height:720px){#nxKV kv-stage{aspect-ratio:1/0.7}#nxKV kv-door{width:66%}#nxKV kv-hint{min-height:2.2em;font-size:.76rem}}
+@media (prefers-reduced-motion:reduce){#nxKV kv-door,#nxKV kv-guard{transition:none}}
+#nxKV kv-guard:not(.peek):not(.catch){translate:110% 0}
+/* 2.0.10b: the K handle is the TRY button; the vault sits in the middle of the screen */
+#nxKV .kvTry{display:none}
+#nxKV kv-alarm{margin-top:auto}
+#nxKV kv-hist{margin-bottom:auto}
+#nxKV kv-emb{width:24%;bottom:7%;flex-direction:column;gap:1px;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent;
+ box-shadow:0 3px 0 #5a3a0a,0 0 0 3px rgba(255,215,120,.35);animation:kvPulse 1.6s ease-in-out infinite}
+#nxKV kv-emb b{font:900 1.35rem/1 Georgia,serif}
+#nxKV kv-emb small{font:900 .48rem/1 system-ui,sans-serif;letter-spacing:.14em}
+#nxKV kv-emb.turn{animation:kvTurn .45s cubic-bezier(.3,1.4,.5,1)}
+#nxKV.won kv-emb,#nxKV.lost kv-emb,#nxKV.ended kv-emb{animation:none;opacity:.7}
+@keyframes kvPulse{50%{box-shadow:0 3px 0 #5a3a0a,0 0 0 6px rgba(255,215,120,.55),0 0 18px rgba(255,210,90,.7)}}
+@keyframes kvTurn{0%{rotate:0deg}70%{rotate:380deg}100%{rotate:360deg}}
+@media (prefers-reduced-motion:reduce){#nxKV kv-emb{animation:none}}
+#nxKV kv-bolt.b{display:none}

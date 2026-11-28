@@ -19,5 +19,7 @@ function mount(el,w){const M=META[w];if(!M||!el)return null;el.innerHTML='';cons
   if(f>=n){if(opt.loop)fr=f%n;else{fr=n-1;set();if(!opt.done){opt.done=1;if(opt.hold)return;const th=opt.then;cur=base;opt={loop:true};t0=t;if(th)th()}return}}else fr=f;set()};
  const P={pause(b){paused=b?1:0},play(a,o){if(!M.a[a])a=base;cur=a;opt=Object.assign({loop:a===base},o||{});t0=performance.now();fr=0;set()},get cur(){return cur},el:s,meta:M};
  set();raf=requestAnimationFrame(tick);return P}
+/* 2.0.10: Endless Tower guardians (monsters) and pirate tower bosses */
+Object.assign(META,{"tw_m1":{"fw":316,"fh":220,"a":{"idle":9,"attack":9,"die":9,"run":9}},"tw_m2":{"fw":269,"fh":220,"a":{"idle":9,"attack":9,"die":9,"run":9}},"tw_m3":{"fw":408,"fh":220,"a":{"idle":9,"attack":9,"die":9,"run":9}},"tw_m4":{"fw":251,"fh":220,"a":{"idle":9,"attack":9,"die":9,"run":9}},"tw_m5":{"fw":232,"fh":220,"a":{"idle":9,"attack":9,"die":9,"run":9}},"tw_m6":{"fw":351,"fh":220,"a":{"idle":9,"attack":9,"die":9,"run":9}},"tw_m7":{"fw":325,"fh":220,"a":{"idle":9,"attack":9,"die":9,"run":9}},"tw_m8":{"fw":360,"fh":220,"a":{"idle":9,"attack":9,"die":9,"run":9}},"tw_m9":{"fw":410,"fh":220,"a":{"idle":9,"attack":9,"die":9,"run":9}},"tw_m10":{"fw":279,"fh":220,"a":{"idle":9,"attack":9,"die":9,"run":9}},"tw_p2":{"fw":333,"fh":300,"a":{"idle":7,"attack":7,"hurt":7,"die":7,"jump":7,"run":7}},"tw_p3":{"fw":320,"fh":300,"a":{"idle":7,"attack":7,"hurt":7,"die":7,"jump":7,"run":7}}});
 window.NXSP={has:w=>!!META[w],mount,META};
 })();
