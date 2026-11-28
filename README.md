@@ -6,7 +6,12 @@ Developed by **Kirabo Isa Bilal**.
 2. Settings → Pages → Deploy from branch → `main` / root.
 3. After one load it works offline and can be installed (Add to Home Screen).
 
-**Bump `V` in `sw.js` whenever you change files** so players get the update (2.0.8 now). `APP_VER` is in the `splJs` script in `index.html` (also 2.0.8).
+**Bump `V` in `sw.js` whenever you change files** so players get the update (2.0.9 now). `APP_VER` is in the `splJs` script in `index.html` (also 2.0.9).
+
+## 2.0.9 — Companions, Fairy Aris, tidier menus
+- **Conquest Map + Seasonal Marathon** (js/nxmenus.js): region chips with one region shown and a painted backdrop per region; the marathon in tabs (Map · Rewards · Quests · Trophies) with a themed backdrop.
+- **Companions** (js/nxcomp.js, nxcomp.css, 🔮 COMPANIONS in the Armory, PRO.comp): one per Boss Duel, called with the SUMMON button (which replaces SCAN in duels); two powers each with limited uses: Seer 💎30 (Odd or Even ×1, Half Sight ×1), Healer 💎35 (Mend ×2, Ward ×1), Hunter 💎40 (Volley 18 dmg ×1, Pinpoint last digit ×1). Sheets seer_*, comp_healer_*, comp_hunter_*.
+- **Fairy Aris forms** (Armour list: Fire 💎40 +12% dmg, Frost 💎40 +10 HP & immune, Thorn 💎45 +10 HP & crits heal 12): ranged, magic bolts. Sheets img/bosses/aris_fairy*, seer_*; builder assets_review/comp.html.
 
 ## 2.0.8 — New art from the CraftPix packs
 - **Special-round popups** (img/double, oneshot, hotzone, rage, bullseye, shield, taunt + world versions): world-coloured medallions with painted art; Taunt shows the world's boss. Replaces the clip-art players called babyish. Builder: assets_review/medal.html.

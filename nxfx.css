@@ -262,3 +262,27 @@ html.nx3d .bm-cta::after,html.nx3d #again::after,html.nx3d #nextB::after{content
 #lb nx-hs{flex:none;text-align:right;font:900 1.25rem Georgia,serif;color:#ffe2a0;font-variant-numeric:lining-nums}
 #lb nx-hs small{display:block;font:800 .58rem system-ui,sans-serif;letter-spacing:.1em;opacity:.7;color:#f6ead0}
 #lb nx-he{text-align:center;padding:18px 12px;opacity:.8;font-size:.88rem}
+
+/* 2.0.9: Conquest region chips + Seasonal tabs (js/nxmenus.js) */
+.nxHide{display:none!important}
+#mapList nx-rsel,#svList nx-stabs{display:flex;gap:6px;width:100%;max-width:420px;margin:0 auto 10px}
+#mapList nx-rsel{overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;scroll-snap-type:x mandatory}
+#mapList nx-rsel::-webkit-scrollbar{display:none}
+#mapList nx-rsel button{flex:none;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:74px;width:auto;margin:0;padding:7px 8px 6px;border-radius:12px;
+ background:linear-gradient(#2a1d12,#140c07);border:1.5px solid #5a4430;color:#f6ead0;box-shadow:none;font:inherit}
+#mapList nx-rsel button .ea{font-size:1.3rem}
+#mapList nx-rsel button b{font:900 .62rem/1.1 system-ui,sans-serif;letter-spacing:.08em}
+#mapList nx-rsel button small{font:800 .6rem system-ui,sans-serif;opacity:.8}
+#mapList nx-rsel button.on{border-color:#ffd890;background:linear-gradient(#5a3a16,#2a1a08);box-shadow:0 0 12px rgba(255,200,120,.45)}
+#mapList nx-rsel button.lk{opacity:.55}
+#mapList .mreg.nxReg{position:relative;overflow:hidden;background:linear-gradient(rgba(18,10,6,.55),rgba(18,10,6,.82)),var(--rbg) 50% 70%/cover no-repeat!important;border-color:#b8904c!important}
+#mapList .mreg.nxReg h3,#mapList .mreg.nxReg p{text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.8)}
+#svList nx-stabs{flex-wrap:wrap;justify-content:center}
+#svList nx-stabs button{position:relative;min-width:0;width:auto;flex:1 1 0;margin:0;padding:9px 6px;border-radius:12px;font:900 .64rem/1 system-ui,sans-serif;letter-spacing:.06em;
+ background:rgba(0,0,0,.42);color:#f6ead0;border:1.5px solid #6a5238;box-shadow:none;white-space:nowrap}
+#svList nx-stabs button.on{background:linear-gradient(#ffe0a0,#e6b86a);color:#2a1604;border-color:#fff2c8}
+#svList nx-stabs button em{position:absolute;top:-6px;right:-4px;min-width:17px;height:17px;border-radius:9px;background:#e8453c;color:#fff;font:900 .6rem/17px system-ui;font-style:normal;box-shadow:0 0 8px #e8453c}
+#svList .svh.nxEv{background:linear-gradient(rgba(8,14,30,.45),rgba(8,10,24,.82)),var(--ebg) 50% 60%/cover no-repeat!important}
+#svList .svh.nxEv *{text-shadow:0 1px 3px #000}
+#svList .mreg.nxReg{position:relative;overflow:hidden;background:linear-gradient(rgba(10,14,28,.5),rgba(10,10,24,.82)),var(--rbg) 50% 70%/cover no-repeat!important}
+#svList .mreg.nxReg h3,#svList .mreg.nxReg p{text-shadow:0 1px 3px #000}

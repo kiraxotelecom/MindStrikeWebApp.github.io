@@ -453,3 +453,39 @@ nd-rb button[data-r=close]{background:linear-gradient(#3a2a1a,#1c140e);color:#ff
 #nxD nd-pop.sty.heavy{color:#ffb060;text-shadow:0 0 10px #ff6a1a,0 2px 0 #000}
 #nxD nd-pop.sty.power{color:#fff;text-shadow:0 0 14px var(--ac),0 0 26px var(--ac),0 2px 0 #000}
 #nxD nf-dmg.heal{color:#7dff9a!important;text-shadow:0 0 10px #2aff6a,0 2px 0 #000!important}
+
+/* fairy forms: magic bolts instead of arrows (2.0.9) */
+#nxD .magic{--mc:#ff8a2a}#nxD .magic.fairyfrost{--mc:#6fe0ff}#nxD .magic.fairythorn{--mc:#7dff6a}
+#nxD nd-slash.arrow.magic,#nxD nd-arrow.magic{background:radial-gradient(circle at 70% 50%,#fff 0 18%,var(--mc) 40%,transparent 72%)!important;clip-path:none!important;border-radius:50%;
+ height:16px!important;width:26px!important;margin-top:-8px;filter:drop-shadow(0 0 6px var(--mc)) drop-shadow(0 0 14px var(--mc))!important}
+#nxD nd-arrow.magic.heavy,#nxD nd-slash.arrow.magic.heavy{height:22px!important;width:34px!important}
+#nxD nd-arrow.magic.final{height:34px!important;width:70px!important;margin-top:-17px}
+
+/* the Seer */
+#nxD nd-seer{position:absolute;left:-3%;bottom:56%;height:25%;display:flex;align-items:flex-end;z-index:1;pointer-events:none;opacity:.95;transform:translateZ(8px);animation:ndSeerF 3s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(160,120,255,.6))}
+#nxD nd-seer nd-sprite{display:block;height:100%;width:auto;max-width:none;background-repeat:no-repeat}
+@keyframes ndSeerF{50%{translate:0 -8px}}
+#nxD nd-seerbub{position:absolute;left:60%;bottom:88%;z-index:9;display:block;white-space:nowrap;padding:6px 10px;border-radius:12px;font:700 .72rem/1.2 system-ui,sans-serif;color:#2a1240;
+ background:linear-gradient(#f4ecff,#d8c4ff);border:1.5px solid #8a5ad8;box-shadow:0 4px 12px rgba(0,0,0,.5),0 0 14px rgba(160,120,255,.6);animation:ndSeerB 3.2s ease-out forwards}
+@keyframes ndSeerB{0%{opacity:0;transform:translateY(6px) scale(.8)}10%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+
+/* companion bar (2.0.9) */
+#nxD nd-cbar{display:flex;align-items:center;gap:6px;margin:0 0 9px;padding:6px 8px;border-radius:12px;background:linear-gradient(rgba(120,90,200,.18),rgba(0,0,0,.35));border:1px solid rgba(180,150,255,.45)}
+#nxD nd-cn{display:block;flex:none;font:900 .62rem/1.1 system-ui,sans-serif;letter-spacing:.08em;color:#d8c8ff;max-width:64px}
+#nxD nd-cbar button{position:relative;flex:1 1 0;min-width:0;width:auto;margin:0;padding:8px 4px;border-radius:10px;font:900 .6rem/1.15 system-ui,sans-serif;letter-spacing:.04em;color:#f3ecff;
+ background:linear-gradient(#4a3a7a,#241a44);border:1.5px solid #9a7ae0;box-shadow:0 0 0 1px #0c0814,0 3px 0 #0c0814}
+#nxD nd-cbar button em{position:absolute;top:-6px;right:-4px;min-width:16px;height:16px;border-radius:8px;background:#b89aff;color:#1a0c33;font:900 .58rem/16px system-ui;font-style:normal}
+#nxD nd-cbar button:disabled{opacity:.38}
+#nxD nd-cbar button:not(:disabled):active{transform:translateY(2px)}
+#nxD nf-fighter.ndWard nf-body{filter:drop-shadow(0 0 10px #7dffb0) drop-shadow(0 0 22px #3affa0)!important}
+#nxD.fbOn nd-cbar{visibility:hidden}
+#nxD nd-seer.c-hunter{height:27%}
+
+/* SUMMON button + talk menu (2.0.9) */
+#nxD nd-pw{grid-template-columns:repeat(7,1fr)}
+#nxD nd-pw button.comp{background:radial-gradient(circle at 50% 30%,#7a5ad0,#2a1a50 70%)!important;border-color:#c8b0ff!important;box-shadow:0 0 0 2px #0e0805,0 0 12px rgba(180,140,255,.55)!important}
+#nxD nd-pw button.comp.on{background:radial-gradient(circle at 50% 30%,#e0d0ff,#8a6ae0 70%)!important}
+#nxD nd-pw button.comp em{background:#c8b0ff!important;color:#1a0c33!important}
+#nxD nd-cbar{animation:ndCbar .22s ease-out}
+@keyframes ndCbar{from{opacity:0;transform:translateY(8px)}}
+#nxD nd-cbar button.cx{flex:none;width:30px;padding:8px 0;background:#2a1a10;border-color:#6a5238}

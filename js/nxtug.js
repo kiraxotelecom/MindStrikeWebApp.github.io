@@ -21,7 +21,7 @@ function help(){let seen=0;try{seen=localStorage.getItem('nx_tug_help')==='1'}ca
  h.querySelector('button').onclick=()=>{try{localStorage.setItem('nx_tug_help','1')}catch(e){}h.remove()};wrap.appendChild(h)}
 const S=()=>{try{return window.__tugS&&window.__tugS()}catch(e){return null}};
 function cast(){const st=S();if(!st)return;const arm=(()=>{try{return NXARM.eq().id}catch(e){return 'tunic'}})(),w=(()=>{try{return NXDUEL.world()}catch(e){return 'roman'}})();
- const kA='aris_'+arm,kB=st.ai?w:('aris_'+(['tunic','ember'].includes(arm)?'lorica':'tunic'));const tag=kA+'|'+kB;if(tag===setFor)return;setFor=tag;
+ const kA='aris_'+arm,kB=st.ai?w:('aris_'+((['tunic','ember'].includes(arm)||/^fairy/.test(arm))?'lorica':'tunic'));const tag=kA+'|'+kB;if(tag===setFor)return;setFor=tag;
  keyA=NXSP.has(kA)?kA:'aris_tunic';keyB=NXSP.has(kB)?kB:'aris_lorica';SA=NXSP.mount(PA,keyA);SB=NXSP.mount(PB,keyB);PB.classList.toggle('boss',st.ai);
  try{const sc=NXDUEL.scene(w);wrap.querySelector('nx-tbg').style.backgroundImage=`url(${sc.bg})`;wrap.querySelector('nx-tfr').style.backgroundImage=sc.fr?`url(${sc.fr})`:'none';wrap.dataset.w=w}catch(e){}}
 function reset(){ended=0;lastPos=null;[PA,PB].forEach(p=>{p.getAnimations().forEach(a=>a.cancel());p.classList.remove('lose','win')});if(SA)SA.play('idle');if(SB)SB.play('idle')}

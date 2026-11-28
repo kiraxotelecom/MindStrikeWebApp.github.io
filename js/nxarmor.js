@@ -21,7 +21,11 @@ const ARM=[
  {id:'phoenix',n:'PHOENIX AEGIS',e:'🦅',gems:45,d:'Crimson and gold. Rises once from defeat.',b:{revive:30},bt:'REVIVE ONCE AT 30 HP',
   c:{m1:'#ffd36a',m2:'#c0300a',tr:'#5a1004',cape:'#d8400c',acc:'#ffe9a0'},helm:'wing',chest:'phoenix',shield:'round',weap:'spear'},
  {id:'regalia',n:'IMPERATOR REGALIA',e:'👑',price:15000,rk:7,d:'The gold of emperors. For true legends only.',b:{hp:20,crit:.15,healCrit:10},bt:'+20 HP · CRITICALS +15% & HEAL 10',
-  c:{m1:'#fff2b8',m2:'#d4a017',tr:'#5a3e06',cape:'#5a1a7a',acc:'#ffffff'},helm:'laurel',chest:'eagle',shield:'scutum',weap:'goldsword'}];
+  c:{m1:'#fff2b8',m2:'#d4a017',tr:'#5a3e06',cape:'#5a1a7a',acc:'#ffffff'},helm:'laurel',chest:'eagle',shield:'scutum',weap:'goldsword'},
+ /* 2.0.9: fairy forms of Aris (CraftPix fairy sprites). Ranged: she hurls glowing magic bolts. */
+ {id:'fairyfire',n:'FIRE FAIRY FORM',e:'🔥',gems:40,fairy:1,d:'Aris takes the form of a fire fairy and hurls blazing bolts from the air.',b:{dmg:.12},bt:'+12% DAMAGE · FIRE BOLTS',c:{m1:'#a8743e',m2:'#6a4420',tr:'#3a2410',cape:'#7a4a24',acc:'#d8b07a'},helm:'band',chest:'vest',shield:'buckler',weap:'wood'},
+ {id:'fairyfrost',n:'FROST FAIRY FORM',e:'❄️',gems:40,fairy:1,d:'A frost fairy. Ice bolts, and boss tricks freeze before they reach her.',b:{hp:10,imm:1},bt:'+10 HP · IMMUNE TO BOSS TRICKS',c:{m1:'#a8743e',m2:'#6a4420',tr:'#3a2410',cape:'#7a4a24',acc:'#d8b07a'},helm:'band',chest:'vest',shield:'buckler',weap:'wood'},
+ {id:'fairythorn',n:'THORN FAIRY FORM',e:'🌿',gems:45,fairy:1,d:'A forest fairy. Thorn bolts, and every critical hit heals her.',b:{hp:10,healCrit:12},bt:'+10 HP · CRITICALS HEAL 12',c:{m1:'#a8743e',m2:'#6a4420',tr:'#3a2410',cape:'#7a4a24',acc:'#d8b07a'},helm:'band',chest:'vest',shield:'buckler',weap:'wood'}];
 const byId=id=>ARM.find(a=>a.id===id)||ARM[0];
 const st=()=>{try{PRO.arm=PRO.arm||{own:{tunic:1},eq:'tunic'};PRO.arm.own.tunic=1;return PRO.arm}catch(e){return{own:{tunic:1},eq:'tunic'}}};
 const eq=()=>byId(st().eq);

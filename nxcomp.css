@@ -1,0 +1,42 @@
+/* MindStrike 2 Nexus — BATTLE ARMOUR (pairs with js/nxarmor.js). Custom nx-* tags so global styles never hit it. */
+/* in the duel: Aris stands a little forward in a battle stance */
+
+/* ---- the armour room ---- */
+#nxComp{position:absolute;inset:0;z-index:65;display:none;flex-direction:column;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));overflow:hidden auto;
+ background:radial-gradient(ellipse at 50% 30%,#3a2a1a,#0d0906 70%);color:#f3ead8;font-family:Georgia,'Times New Roman',serif}
+#nxComp.on{display:flex}
+#nxComp button{min-width:0;width:auto;margin:0;font-family:inherit;box-shadow:none}
+#nxComp nx-ah{width:100%;max-width:420px;display:flex;align-items:center;gap:10px}
+#nxComp nx-ah b{flex:1;text-align:center;letter-spacing:.16em;font-size:1rem;color:#ffd890}
+#nxComp nx-ah small{font:800 .7rem system-ui,sans-serif;opacity:.85}
+#nxComp .naX{width:38px;height:38px;border-radius:50%;padding:0;font-size:1.5rem;line-height:1;background:#1c140e;border:1px solid #5a4630;color:#f3ead8}
+#nxComp nx-stagea{position:relative;width:min(100%,320px);height:min(62vw,250px);min-height:210px;perspective:700px}
+#nxComp nx-spot{position:absolute;left:50%;bottom:4%;width:220px;height:46px;margin-left:-110px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,216,144,.45),transparent 70%);box-shadow:0 0 30px rgba(255,200,120,.25)}
+#nxComp nx-stagea::before{content:'';position:absolute;left:50%;top:-10%;width:260px;height:120%;margin-left:-130px;background:radial-gradient(ellipse at 50% 0%,rgba(255,230,180,.28),transparent 60%);pointer-events:none}
+#nxComp nx-info{width:min(100%,400px);text-align:center;padding:10px 12px;border-radius:16px;background:linear-gradient(160deg,#2a1e12,#140c06);border:1.5px solid #6a5238}
+#nxComp nx-info>b{display:block;font-size:1.1rem;letter-spacing:.1em;color:#ffd890}
+#nxComp nx-info small{display:block;font-size:.8rem;line-height:1.35;opacity:.85;margin-top:3px}
+#nxComp nx-info em{display:inline-block;margin-top:7px;padding:3px 10px;border-radius:999px;font:800 .64rem/1.4 system-ui,sans-serif;letter-spacing:.12em;font-style:normal;color:#1a0d04;background:linear-gradient(#ffe9a0,#e6b86a)}
+#nxComp .nxaWhere{font:700 .62rem system-ui,sans-serif!important;letter-spacing:.08em;opacity:.6!important}
+#nxComp nx-info button{display:block;width:100%;margin-top:9px;padding:12px;border-radius:12px;font-weight:900;letter-spacing:.14em;color:#1a0d04;background:linear-gradient(#ffe0a0,#e6b86a);border:2px solid #fff2c8}
+#nxComp nx-info button:disabled{opacity:.6}
+#nxComp .naOn{background:linear-gradient(#bff0a0,#5aa83a)!important}
+#nxComp nx-list{width:min(100%,400px);display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+#nxComp nx-list button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;border-radius:12px;background:#1c140e;border:1.5px solid #4a3a2a;color:#f3ead8}
+#nxComp nx-list button.sel{border-color:#ffd890;box-shadow:0 0 12px rgba(255,216,144,.45)}
+#nxComp nx-list button.eq{background:linear-gradient(#2a3a1a,#16200c)}
+#nxComp nx-ico{font-size:1.5rem;line-height:1}
+#nxComp nx-list b{font-size:.7rem;letter-spacing:.08em}
+#nxComp nx-list small{font:800 .58rem system-ui,sans-serif;letter-spacing:.08em;opacity:.8}
+#nxCompTile{border-color:#ffd890!important;box-shadow:0 0 14px rgba(255,200,120,.35)!important}
+
+
+/* finishers room: an animated emblem instead of the armour figure */
+ background:radial-gradient(circle at 50% 40%,rgba(255,220,150,.35),rgba(40,20,8,.9) 70%);border:3px solid #d9b46a;box-shadow:0 0 30px rgba(255,190,90,.45),inset 0 0 30px rgba(0,0,0,.7);animation:nfEmb 2.4s ease-in-out infinite}
+@keyframes nfEmb{50%{transform:translateY(-6px) scale(1.04);box-shadow:0 0 46px rgba(255,190,90,.65),inset 0 0 30px rgba(0,0,0,.7)}}
+@keyframes nfEmbR{to{transform:rotate(360deg)}}
+#nxComp nx-info button.naPv{background:linear-gradient(#3a2a1a,#1c140e)!important;color:#ffe2a0!important;border:1.5px solid #d9b46a!important}
+#nxComp nx-cfig{position:absolute;left:50%;bottom:6%;height:86%;display:flex;align-items:flex-end;justify-content:center;transform:translateX(-50%);animation:nxSeerF 3s ease-in-out infinite}
+#nxComp nx-cfig nd-sprite{display:block;height:100%;width:auto;max-width:none;background-repeat:no-repeat}
+@keyframes nxSeerF{50%{transform:translateX(-50%) translateY(-8px)}}
+#nxComp nx-info button.naOn{background:linear-gradient(#bfe6ff,#6fb3e0)!important;color:#06223a!important}
