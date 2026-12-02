@@ -1416,7 +1416,7 @@ function campBtns(win){const c=G.cf;let nx=null;
  camp.next=nx;$('#nextB').style.display=nx?'':'none';$('#mapB').style.display=c?'':'none';$('#again').textContent=c&&win?'🔁 REPLAY FOR STARS':'FIGHT AGAIN';if(c&&c.gr)$('#again').style.display='none'}
 $('#mapBtn').onclick=()=>{sfx('click');play('theme');mapOpen()};
 $('#mapList').onclick=e=>{const b=e.target.closest('.cn');if(!b||b.disabled)return;sfx('click');cbrief(+b.dataset.cr,+b.dataset.cn)};
-$('#cbGo').onclick=()=>{if(camp.ev!=null){const i=camp.ev;camp.ev=null;evStart(i);return}if(camp.gr!=null){const r=camp.gr;camp.gr=null;grStart(r);return}const[r,i]=camp.sel;startCamp(r,i)};$('#cbX').onclick=()=>{camp.ev=null;camp.gr=null;$('#cbrief').classList.remove('on')};
+$('#cbGo').onclick=()=>{if(camp.ev!=null){const i=camp.ev;camp.ev=null;evStart(i);return}if(camp.gr!=null){const r=camp.gr;camp.gr=null;grStart(r);return}if(!camp.sel){$('#cbrief').classList.remove('on');return}const[r,i]=camp.sel;startCamp(r,i)};$('#cbX').onclick=()=>{camp.ev=null;camp.gr=null;$('#cbrief').classList.remove('on')};
 $('#nextB').onclick=()=>{if(camp.evNext!=null){sfx('click');evBrief(camp.evNext);return}if(camp.next){sfx('click');cbrief(camp.next[0],camp.next[1])}};$('#mapB').onclick=()=>{sfx('click');if(G&&G.cf&&G.cf.ev){home();svOpen();return}toMap()};
 
 /* v104: GARRISONS. Every territory you hold (region boss beaten) can be raided each day. Defend it with one quick battle for tribute. Raids roll from the date, 1-3 a day, free (no Conquest tickets), one attempt each. An ignored or lost raid just forfeits the tribute: stars and conquests are never touched. State: PRO.gr {d,z:{regionId:{a,n,f}},ds,dl,cl}; a: 0 quiet, 1 raided, 2 held, 3 plundered; f: battle started. */

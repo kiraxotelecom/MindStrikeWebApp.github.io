@@ -397,7 +397,9 @@ const pick=(k)=>{const oa=(OL[OID]||{})[k],a=oa&&Math.random()<.75?oa:L[k],ky=k+
 const D=document;let on=true;try{on=localStorage.getItem('ms_aris')!=='0'}catch(e){}
 D.documentElement.classList.toggle('noaris',!on);
 const inst=[];let lastAct=Date.now(),lastSay=0,lastToast=0,stuckKey='';
-function setMood(a,m){a.m=m;a.el.dataset.m=m;
+function setMood(a,m){/* 2.0.11: on a result screen a defeat keeps Aris sad (she used to drift back to her smiling idle face) */
+ if(a.kind==='end'){if(m==='sad')a.lost=1;else if(m!=='idle')a.lost=0;if(a.lost)m='sad';a.el.classList.toggle('arLost',!!a.lost)}
+ a.m=m;a.el.dataset.m=m;
  a.el.querySelectorAll('[data-s]').forEach(e=>{e.style.display=e.getAttribute('data-s').split(' ').indexOf(m)>=0?'':'none'});
  const chk=m==='hot'||m==='panic'?'.85':m==='cold'?'.15':'.42';a.el.querySelectorAll('.chk').forEach(c=>c.setAttribute('opacity',chk));
  const look=m==='think'?[3,-3]:m==='sad'?[0,2.5]:m==='cheer'||m==='happy'?[0,0]:a.look||[0,0];

@@ -231,7 +231,7 @@ const _ce137=campEnd;campEnd=function(w){const r=_ce137.apply(this,arguments);tr
  if(r&&typeof r.html==='string')r.html+=nt}catch(e){}return r};
 const _cb=campBtns;campBtns=function(w){const c=G&&G.cf;if(c&&c.wm){camp.evNext=null;camp.next=null;$('#nextB').style.display='none';const m=$('#mapB');m.style.display='';m.textContent=M.W.e+' WORLD MAP';$('#again').textContent=w?'🔁 REPLAY FOR STARS':'FIGHT AGAIN';return}return _cb.apply(this,arguments)};
 const _mb=$('#mapB').onclick;$('#mapB').onclick=function(){if(G&&G.cf&&G.cf.wm){sfx('click');home();wmOpen();return}return _mb&&_mb.apply(this,arguments)};
-const _cg=$('#cbGo').onclick;$('#cbGo').onclick=function(){if(camp.wmN&&camp.ev==null&&camp.gr==null&&!camp.sel){const id=camp.wmN;camp.wmN=null;wmStart(id);return}camp.wmN=null;return _cg&&_cg.apply(this,arguments)};
+const _cg=$('#cbGo').onclick;$('#cbGo').onclick=function(){if(camp.wmN!=null&&camp.ev==null&&camp.gr==null&&!camp.sel){const id=camp.wmN;camp.wmN=null;wmStart(id);return}camp.wmN=null;return _cg&&_cg.apply(this,arguments)};
 const _cx=$('#cbX').onclick;$('#cbX').onclick=function(){camp.wmN=null;return _cx&&_cx.apply(this,arguments)};
 const wb=document.createElement('button');wb.id='wmBtn';$('#mapBtn').insertAdjacentElement('beforebegin',wb);
 function wmTile(){const W=M.W,q=sums(),v=q.v,nx=M.N.filter(x=>v[x.id]==='a').sort((a,b)=>a.d-b.d||a.idx-b.idx)[0],tn=M.N.filter(x=>v[x.id]&&v[x.id]!=='s'&&v[x.id]!=='l'&&twOf(x.id)&&(x.kind==='b'||x.kind==='e')).length;wb.style.setProperty('--wa',W.a);wb.style.setProperty('--wb',W.b);

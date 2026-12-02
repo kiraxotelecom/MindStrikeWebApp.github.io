@@ -17,3 +17,6 @@ html.wd-jungle{--ea-d0:#fff2a0;--ea-d1:#e8b820;--ea-d2:#7a5000;--ea-s0:#dcebd0;-
 .ea .eai{position:absolute;inset:-6%;width:112%;height:112%;object-fit:contain;filter:drop-shadow(0 1px 1.2px rgba(0,0,0,.55));pointer-events:none;user-select:none}
 /* painted icons always fill their emoji box, whatever the surrounding card styles do to images */
 ms-ea.ea>img.eai{position:absolute!important;inset:-6%!important;width:112%!important;height:112%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;object-fit:contain!important;background:none!important;box-shadow:none!important}
+/* 2.0.11: the hidden emoji under a painted icon has no glyph at all. Gold gradient headings paint through every glyph
+   (background-clip:text), even invisible ones, which drew a second gold silhouette behind icons in titles. */
+.ea .eg{font-size:0!important;line-height:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;visibility:hidden!important}

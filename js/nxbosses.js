@@ -21,5 +21,9 @@ function mount(el,w){const M=META[w];if(!M||!el)return null;el.innerHTML='';cons
  set();raf=requestAnimationFrame(tick);return P}
 /* 2.0.10: Endless Tower guardians (monsters) and pirate tower bosses */
 Object.assign(META,{"tw_m1":{"fw":316,"fh":220,"a":{"idle":9,"attack":9,"die":9,"run":9}},"tw_m2":{"fw":269,"fh":220,"a":{"idle":9,"attack":9,"die":9,"run":9}},"tw_m3":{"fw":408,"fh":220,"a":{"idle":9,"attack":9,"die":9,"run":9}},"tw_m4":{"fw":251,"fh":220,"a":{"idle":9,"attack":9,"die":9,"run":9}},"tw_m5":{"fw":232,"fh":220,"a":{"idle":9,"attack":9,"die":9,"run":9}},"tw_m6":{"fw":351,"fh":220,"a":{"idle":9,"attack":9,"die":9,"run":9}},"tw_m7":{"fw":325,"fh":220,"a":{"idle":9,"attack":9,"die":9,"run":9}},"tw_m8":{"fw":360,"fh":220,"a":{"idle":9,"attack":9,"die":9,"run":9}},"tw_m9":{"fw":410,"fh":220,"a":{"idle":9,"attack":9,"die":9,"run":9}},"tw_m10":{"fw":279,"fh":220,"a":{"idle":9,"attack":9,"die":9,"run":9}},"tw_p2":{"fw":333,"fh":300,"a":{"idle":7,"attack":7,"hurt":7,"die":7,"jump":7,"run":7}},"tw_p3":{"fw":320,"fh":300,"a":{"idle":7,"attack":7,"hurt":7,"die":7,"jump":7,"run":7}}});
+/* 2.0.11: troll guards for boss duels */
+Object.assign(META,{"tw_troll2":{"fw":329,"fh":260,"a":{"idle":10,"attack":10,"hurt":10,"die":10,"run":10}}});
+/* 2.0.11: battle allies (Nordic warrior, storm mage, elf archer) */
+Object.assign(META,{"ally_nordic":{"fw":327,"fh":280,"a":{"idle":8,"attack":10,"run":12}},"ally_mage":{"fw":257,"fh":280,"a":{"idle":9,"attack":12,"run":12}},"ally_elf":{"fw":282,"fh":280,"a":{"idle":10,"attack":10,"run":10}}});
 window.NXSP={has:w=>!!META[w],mount,META};
 })();

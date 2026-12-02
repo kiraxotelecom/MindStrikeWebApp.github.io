@@ -201,3 +201,15 @@ html.noaris #arBrag .arWrap{display:block!important}
 #twBd.z3 b{position:absolute;bottom:-8%;font-weight:400;color:#ffd45a;text-shadow:0 0 8px #ffb020;opacity:.85;animation:tzUp linear infinite}
 @keyframes tzUp{to{transform:translateY(-115vh) rotate(180deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){#twBd,#twBd *,#twBd::before,#twBd::after{animation:none!important}}
+/* 2.0.11: defeat on a result screen: slumped, head down, tears and a little rain cloud */
+.arWrap.arLost{filter:saturate(.75) brightness(.92);position:relative}
+.arWrap.arLost .bod{animation:arDefeat 3.2s ease-in-out infinite}
+@keyframes arDefeat{0%,100%{transform:translateY(5px) rotate(-5deg) scaleY(.97)}50%{transform:translateY(7px) rotate(-6deg) scaleY(.955)}}
+.arWrap.arLost .armL{transform:rotate(4deg)}.arWrap.arLost .armR{transform:rotate(-4deg)}
+.arWrap.arLost .tear{animation:arDrip 1.1s ease-in infinite}
+.arWrap.arLost::before{content:'☁️';position:absolute;left:50%;top:-6%;translate:-50% 0;font-size:2.1em;filter:grayscale(1) brightness(.75) drop-shadow(0 2px 3px rgba(0,0,0,.4));animation:arCloud 3s ease-in-out infinite;pointer-events:none;z-index:2}
+.arWrap.arLost::after{content:'';position:absolute;left:50%;top:14%;width:44%;height:24%;translate:-50% 0;pointer-events:none;z-index:1;
+ background:repeating-linear-gradient(105deg,transparent 0 7px,rgba(140,190,255,.75) 7px 8.5px);-webkit-mask:linear-gradient(180deg,#000,transparent);mask:linear-gradient(180deg,#000,transparent);animation:arRain .5s linear infinite}
+@keyframes arCloud{50%{translate:-50% 3px}}
+@keyframes arRain{from{background-position:0 0}to{background-position:-4px 14px}}
+@media (prefers-reduced-motion:reduce){.arWrap.arLost .bod,.arWrap.arLost::before,.arWrap.arLost::after{animation:none}}
