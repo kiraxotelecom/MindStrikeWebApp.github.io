@@ -655,3 +655,8 @@ nd-rb button[data-r=close]{background:linear-gradient(#3a2a1a,#1c140e);color:#ff
 #nxD nd-mhn em{font-style:normal;font-size:.52rem;padding:1px 5px;border-radius:6px;background:rgba(255,200,90,.18);color:#ffe2a0;white-space:nowrap}
 #nxD nd-mhb{display:block;position:relative;height:8px;margin-top:2px;border-radius:3px;background:#0e1a0a;border:1.5px solid #8fd06a;box-shadow:0 0 0 1px #0a0604,inset 0 2px 3px #000;transform:skewX(18deg);overflow:hidden}
 #nxD nd-mhb i{position:absolute;right:0;top:0;bottom:0;background:linear-gradient(#c8ff9a,#4cbf3a 60%,#1f6a14);transition:width .35s ease-out}
+/* 2.0.13: the message line is short and never runs under the hint chips */
+#nxD nf-info{min-height:2.7em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.35}
+#nxD nd-mline{display:inline;margin:0 0 0 6px;font-size:.92em}
+#nxD nd-mline::before{content:'· ';opacity:.6}
+#nxD nf-hist{margin-top:2px;position:relative;z-index:1}

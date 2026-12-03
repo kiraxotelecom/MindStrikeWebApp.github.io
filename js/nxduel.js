@@ -42,9 +42,9 @@ const g=n=>{try{return Function('return typeof '+n+'!=="undefined"?'+n+':undefin
 const TEMP=[[.03,'blazing','🔥','#ff4d1a'],[.08,'hot','🌶️','#ff9a3c'],[.18,'warm','☀️','#e6c45a'],[.38,'cold','🌬️','#6fb3e0'],[2,'freezing','🧊','#a8e0ff']];
 const AC={roman:'#ffb347',cyber:'#00e5ff',samurai:'#ff4a68',ice:'#8fe0ff',buganda:'#f2b705',gold:'#ffd45a',astral:'#c9a8ff',atlantis:'#53d0ff',jungle:'#8be04a',elementa:'#f78fff'};
 const PROJ={roman:'🔱',cyber:'⚡',samurai:'🗡️',ice:'❄️',buganda:'🥁',gold:'🦂',astral:'☄️',atlantis:'🌊',jungle:'🌿',elementa:'⚗️'};
-const MOVE={roman:['LEGION VOLLEY','his next hit lands 50% harder'],ice:['DEEP FREEZE','one of your number keys is frozen'],gold:['SANDSTORM','your next hot/cold hint is buried'],
- cyber:['GLITCH','your next hint is scrambled'],samurai:['IAIDO','if he is closer, he strikes twice'],buganda:['WAR DRUMS','he heals 12'],astral:['ECLIPSE','your known range goes dark'],
- atlantis:['RIPTIDE','your next hot/cold hint is washed away'],jungle:['AMBUSH','he strikes first for 8'],elementa:['VOLATILE MIX','you burn for 4 a turn, 3 turns']};
+const MOVE={roman:['LEGION VOLLEY','next hit +50%'],ice:['DEEP FREEZE','a key is frozen'],gold:['SANDSTORM','hint hidden'],
+ cyber:['GLITCH','hint scrambled'],samurai:['IAIDO','next strike ×2'],buganda:['WAR DRUMS','he heals'],astral:['ECLIPSE','range hidden'],
+ atlantis:['RIPTIDE','hint hidden'],jungle:['AMBUSH','he strikes first'],elementa:['VOLATILE MIX','you burn 3 turns']};
 const HPB={Easy:120,Medium:160,Hard:220},BDM={Easy:.8,Medium:1,Hard:1.2};
 const POW=[['FOCUS','⚡','DOUBLE'],['SHIELD','🛡️','GUARD'],['RISK','🔥','FURY'],['STEAL','🩸','LEECH'],['HEAL','🧪','HEAL']];
 const snd=(f,d,t,v)=>{try{tone(f,d,t,v)}catch(e){}},fx=n=>{try{sfx(n)}catch(e){}},vb=p=>{try{vib(p)}catch(e){}};
@@ -196,15 +196,17 @@ function startTurn(){if(D.done)return;
  if(D.pvp&&D.knock[D.cur]){D.cur=1-D.cur}
  D.lock=false;D.poked=0;D.in='';D.used=[];D.focus=false;D.ds=false;D.first=null;D.fury=false;D.leech=false;D.jam=false;D.hideRange=false;
  /* world move fires in phase 2+, on every 3rd exchange */
- let pre='';if(D.ph>=2&&D.ex>0&&D.ex%3===0){const m=worldMove();if(m)pre=m}
- if(D.burn[D.cur]>0){D.burn[D.cur]--;D.hp[D.cur]-=4;pre+=` 🔥 You burn for 4.`;if(D.hp[D.cur]<=0){hud();return knocked(D.cur)}}
+ /* 2.0.13: only ONE short message shows at the start of a turn: the most important wins (monster > world move > burn > ally) */
+ const msg=[];let pre='';if(D.ph>=2&&D.ex>0&&D.ex%3===0){const m=worldMove();if(m)msg.push([2,m])}
+ if(D.burn[D.cur]>0){D.burn[D.cur]--;D.hp[D.cur]-=4;msg.push([1,'🔥 Burning']);if(D.hp[D.cur]<=0){hud();return knocked(D.cur)}}
  /* 2.0.11b: monsters act, then maybe a new one is summoned */
- if(!D.preview){if(D.ally&&D.ex>0&&D.ex%3===0){const al=allyAct();if(al)pre+=(pre?' ':'')+al}if(D.hp[D.cur]<=0){hud();return knocked(D.cur)}const w2=monPlan();if(w2){const t2=monSpawn(w2);if(t2){pre+=(pre?'<br>':'')+t2;if(D.mon)D.mon.fresh=1}}}
- hud();face(D.hp[D.cur]<D.mhp[D.cur]*.3?'low':'focus');info(`${pre?pre+'<br>':''}${D.pvp?`<b>${pname(D.cur)}</b>, your strike. `:''}${pre?'':cue()}`);
+ if(!D.preview){if(D.ally&&D.ex>0&&D.ex%3===0){const al=allyAct();if(al)msg.push([0,al])}if(D.hp[D.cur]<=0){hud();return knocked(D.cur)}const w2=monPlan();if(w2){const t2=monSpawn(w2);if(t2){msg.push([3,t2]);if(D.mon)D.mon.fresh=1}}}
+ msg.sort((a,b)=>b[0]-a[0]);pre=msg.length?msg[0][1]:'';
+ hud();face(D.hp[D.cur]<D.mhp[D.cur]*.3?'low':'focus');info(`${D.pvp?`<b>${pname(D.cur)}</b> · `:''}${pre||cue()}`);
  /* the timer is always on in boss duels (even when it is off in Settings), longer while a monster is out */
  clearInterval(tmr);const TL=(TLP[D.ph]||20)+(D.mon?3:0)-(D.G.fin?2:0);let t=TL;D.tmax=TL;D.tl=TL;$('#ndClock').textContent=t;$('#ndClock').classList.remove('low');
  tmr=setInterval(()=>{if(!D||D.lock||D.done)return;try{if(D.G.paused)return}catch(e){}t--;D.tl=t;$('#ndClock').textContent=t;try{monPulse(TL-t)}catch(e){}if(TL-t===10&&!D.poked)slowStrike();if(t<=4){$('#ndClock').classList.add('low');snd(880,.04,'square',.03)}if(t<=0){clearInterval(tmr);resolve(null)}},1000)}
-function worldMove(){const w=D.w,mv=MOVE[w]||MOVE.roman;if(D.AR.imm&&['ice','gold','atlantis','cyber','astral','elementa'].includes(w)){ann('RESISTED!',1000);return `❄️ <b>${mv[0]}</b> slides off your Frost Warden armour!`}ann(mv[0],1100);let h=`🌀 <b>${mv[0]}!</b> ${mv[1][0].toUpperCase()+mv[1].slice(1)}.`;
+function worldMove(){const w=D.w,mv=MOVE[w]||MOVE.roman;if(D.AR.imm&&['ice','gold','atlantis','cyber','astral','elementa'].includes(w)){ann('RESISTED!',1000);return `❄️ <b>${mv[0]}</b> slides off your Frost Warden armour!`}ann(mv[0],1100);let h=`🌀 <b>${mv[0]}</b> · ${mv[1]}`;
  switch(w){case'roman':D.volley=true;break;case'ice':D.frozen=Math.floor(Math.random()*10);break;case'gold':case'atlantis':D.hideT=1;break;case'cyber':D.scr=1;break;
   case'samurai':D.dbl=true;break;case'buganda':D.bhp=Math.min(D.bmax,D.bhp+12);break;case'astral':D.hideRange=true;break;
   case'jungle':D.hp[D.cur]-=8;try{hit($('#ndA'),1,8,false)}catch(e){}if(D.hp[D.cur]<=0){setTimeout(()=>knocked(D.cur),400)}break;case'elementa':D.burn[D.cur]=3;break}
@@ -250,7 +252,7 @@ function resolve(pg){if(pg==null&&D.first!=null){pg=D.first;D.first=null}D.lock=
  const fr=D.tmax?Math.max(0,D.tl)/D.tmax:.5,sp=pg==null?0:fr>=2/3?1.5:fr>=1/3?1:.7,spd=sp>1?'fast':sp<1?'slow':'';
  /* hint + history (a Dark Sprite or a world move can hide the temperature) */
  const blind=D.blind||(!D.AR.imm&&(D.hideT||(g('tkh')&&tkh('sand')&&D.ex%2===0)));let hint='';
- if(T&&!exact){hint=blind?`${s>pg?'↑ Higher':'↓ Lower'} <i>(hint hidden)</i>`:D.scr?`${s>pg?'↑ Higher':'↓ Lower'} · ${['▒▒▒','???','ERR'][Math.floor(Math.random()*3)]}`:`${T[2]} <b>${s>pg?'Higher':'Lower'}</b> (${T[1]})`;D.hideT=0;D.scr=0}
+ if(T&&!exact){hint=blind?`<b>${s>pg?'↑ Higher':'↓ Lower'}</b>`:D.scr?`<b>${s>pg?'↑':'↓'}</b> ${['▒▒▒','???','ERR'][Math.floor(Math.random()*3)]}`:`${T[2]} <b>${s>pg?'↑ Higher':'↓ Lower'}</b>`;D.hideT=0;D.scr=0}
  if(pg!=null){D.hist.push({g:pg,T:blind?null:T,up:s>pg});$('#ndHist').innerHTML=D.hist.slice(-6).map(h=>`<nf-chip style="--c:${h.T?h.T[3]:'#888'}">${h.g===s?'🎯':h.up?'↑':'↓'}${h.g}</nf-chip>`).join('')}
  D.frozen=-1;
  /* your strike */
@@ -265,11 +267,10 @@ function resolve(pg){if(pg==null&&D.first!=null){pg=D.first;D.first=null}D.lock=
  const two=bd>0&&D.dbl;D.dbl=false;if(two)bd*=2;
  if(pg==null)D.revenge=1;
  /* the line under the arena (the arena itself shows only animation) */
- const sTxt=spd==='fast'?'⚡ Fast!':spd==='slow'?'🐢 Slow.':'';
- const you=pg==null?'⏰ <b>Too slow!</b> He strikes with full force.':exact?'🎯 <b>PERFECT HIT!</b> Critical, and a new number.':dmg>0?`${sTxt} You strike.`:monRes?'':`${T[2]} Too far to hurt him.`;
- const mtx=monRes==='kill'?` You defeat the ${MONS[mon.id].n}!`:monRes==='chip'?` You smash at the ${MONS[mon.id].n}.`:'';
- const him=pg==null?'':dodge?' <b>You dodge his strike!</b>':bd>=STRK.cold?' He hits you hard.':' He hits back.';
- info(`${D.dsMsg?D.dsMsg+' · ':''}${you}${mtx}${him}${hint?' · '+hint:''}`);D.dsMsg='';
+ /* 2.0.13: one short line: what happened + the hint */
+ const you=pg==null?'⏰ <b>Time up!</b>':exact?'🎯 <b>CRITICAL!</b>':monRes==='kill'?'👹 Monster down!':dmg>0?(spd==='fast'?'⚡ Fast hit!':spd==='slow'?'🐢 Slow hit':'⚔️ Hit!'):'💨 Missed';
+ const him=pg==null||exact?'':dodge?' · 🌀 Dodged!':bd>=STRK.cold?' · 💥 Ouch!':'';
+ info(`${you}${him}${hint?' · '+hint:''}`);D.dsMsg='';
  const after=()=>{D.last=dmg>0?0:1;hud();if(D.bhp<=0)return bossDown();if(D.hp[D.cur]<=0)return knocked(D.cur);if(exact)newSecret(false);checkPhase();setTimeout(next,450)};
  const counter=()=>{if(D.done)return;if(!bd){if(dodge&&pg!=null)dodgeFx();setTimeout(after,dodge?650:150);return}
   if(bd>=14)setTimeout(()=>{vb(pg==null?[140,60,200]:bd>=20?[110,50,170]:[90,40,110])},420);
@@ -284,7 +285,7 @@ function resolve(pg){if(pg==null&&D.first!=null){pg=D.first;D.first=null}D.lock=
 /* 2.0.13: take more than 10 seconds to guess and the boss strikes (once per turn); the timer keeps running */
 function slowStrike(){if(!D||D.done||D.lock||D.preview)return;D.poked=1;let bd=Math.round(10*[1,1,1.1,1.2][D.ph]*(D.G.fin?1.2:1));
  if(D.guard[D.cur]){bd=Math.ceil(bd/2);D.guard[D.cur]=0}if(D.ward){bd=0;D.ward=0;try{$('#ndA').classList.remove('ndWard')}catch(e){}}
- const s=$('#ndInfo');if(s){const old=s.querySelector('nd-mline');if(old)old.remove();const l=doc.createElement('nd-mline');l.innerHTML=bd?'🐢 <b>Too slow!</b> 10 seconds passed, so he strikes.':'🛡️ He strikes, but your ward blocks it!';s.appendChild(l)}
+ const s=$('#ndInfo');if(s){const old=s.querySelector('nd-mline');if(old)old.remove();const l=doc.createElement('nd-mline');l.innerHTML=bd?'🐢 <b>Too slow!</b>':'🛡️ Blocked!';s.appendChild(l)}
  if(!bd)return;D.lock=true;vb([90,40,110]);
  attack(1,bd,false,()=>{D.hp[D.cur]-=bd;D.meter=Math.max(0,D.meter-1);hud();if(D.hp[D.cur]<=0){clearInterval(tmr);return knocked(D.cur)}D.lock=false})}
 /* ---------- arena effects (no numbers) ---------- */
@@ -314,8 +315,7 @@ function allyAct(){const A=D.ally,el=doc.querySelector('#nxD nd-ally');if(!A||!e
   el.animate([{translate:'0 0'},{translate:`${dx}px 0`,offset:.45},{translate:`${dx}px 0`,offset:.6},{translate:'0 0'}],{duration:1100,easing:'ease-in-out'});setTimeout(()=>{try{AL_SP&&AL_SP.play('attack',{rate:1.6})}catch(e){}const sl=doc.createElement('nd-slash');sl.className='heavy';tgt.appendChild(sl);setTimeout(()=>sl.remove(),500);land()},520);setTimeout(()=>{try{AL_SP&&AL_SP.play('idle')}catch(e){}},1150)}
  else if(A.fx==='arrows'){for(let i=0;i<3;i++)setTimeout(()=>shot('arrow2',el,tgt,320,i===2?land:null),i*110)}
  else shot(A.fx==='fire'?'fire':'aorb',el,tgt,520,land);
- const what=m?(strong?`and beats the <b>${M.n}</b>!`:M.kill==='hp'?`and smashes the <b>${M.n}</b>.`:`and stuns the <b>${M.n}</b> for a turn.`)+(A.splash?' The flames singe the boss too!':''):'and strikes the boss!';
- return `${A.e} <b>${A.n.replace('THE ','')}</b> attacks ${what}${A.heal?' Her magic heals you a little.':''}`}
+ return `${A.e} <b>${A.n.replace('THE ','')}</b> ${m?(strong?'beats the monster!':'hits the monster'):'strikes!'}`}
 /* ---------- MONSTERS: they come to help the boss ---------- */
 const MONS={
  bats:{k:'tw_m3',n:'BAT SWARM',fly:1,kill:'warm',tip:'It keeps biting you until you beat it. A <b>warm</b> guess or better swats it.'},
@@ -349,12 +349,11 @@ function monSpawn(why,force){const ids=Object.keys(MONS).filter(id=>id!==D.lastM
  try{D_SP&&D_SP.play('attack')}catch(e){}try{bmood('rage')}catch(e){}snd(90,.4,'sawtooth',.06);vb([40,30,40]);
  if(!RM())el.animate(M.fly?[{transform:'translate3d(60%,-70%,0)',opacity:0},{transform:'translate3d(0,0,0)',opacity:1}]:[{transform:'translate3d(70%,0,0)',opacity:0},{transform:'translate3d(0,0,0)',opacity:1}],{duration:700,easing:'cubic-bezier(.2,.8,.3,1)'});
  setTimeout(()=>{if(D.mon&&D.mon.el===el&&P)P.play(M.k.startsWith('minion_fairy')?'fly':'idle'in(NXSP.META[M.k].a)?'idle':'run',{loop:true})},720);
- const lead={revenge:'You were too slow, so he calls for help!',rage:'He is ENRAGED and calls for help!',desperate:'Desperate, he calls for help!',surprise:'Surprise! He calls for help!'}[why]||'';
- return `${lead} A <b>${M.n}</b> joins the fight. ${M.tip}`}
+ return `👹 <b>${M.n}!</b> ${M.kill==='hp'?'Break its shield':(KTAG[M.kill]||'')}`}
 /* what the monster does at the start of each of your turns (from the turn after it arrived) */
 /* 2.0.12: monsters keep attacking on their own while your timer runs (each at its own pace), until you beat them */
 const MPACE={bats:4,bug:5,sprite:6,chomper:7,zombie:6,troll:6,skel:4,crus:6,reaper:7,mino:8};
-function monPulse(sec){const m=D.mon;if(!m||D.lock||D.done||sec<=0)return;if(m.born===D.ex&&sec<2)return;if(sec%(MPACE[m.id]||6))return;const t=monAct();if(t){const s=$('#ndInfo');if(s){const old=s.querySelector('nd-mline');if(old)old.remove();const l=doc.createElement('nd-mline');l.innerHTML=t;s.appendChild(l)}}}
+function monPulse(sec){const m=D.mon;if(!m||D.lock||D.done||sec<=0)return;if(m.born===D.ex&&sec<2)return;if(sec%(MPACE[m.id]||6))return;const t=monAct();if(t&&/step|stolen|Reaped|Bite/.test(t)){const s=$('#ndInfo');if(s){const old=s.querySelector('nd-mline');if(old)old.remove();const l=doc.createElement('nd-mline');l.innerHTML=t;s.appendChild(l)}}}
 function monAct(){const m=D.mon;if(!m)return '';const M=MONS[m.id],A=$('#ndA');
  if(m.dazed){m.dazed=0;return `The <b>${M.n}</b> is stunned and does nothing.`}
  const pose=()=>{try{m.P&&m.P.play('attack')}catch(e){}};
@@ -363,14 +362,14 @@ function monAct(){const m=D.mon;if(!m)return '';const M=MONS[m.id],A=$('#ndA');
  if(m.id==='bug'){pose();shot('beam',A,$('#ndB'),600,()=>{ouch(4);D.bhp=Math.min(D.bmax,D.bhp+4);hud();$('#ndB').animate([{filter:'none'},{filter:'drop-shadow(0 0 14px #ff2a4a)'},{filter:'none'}],{duration:600})});return 'The blood bug drains your health into the boss.'}
  if(m.id==='chomper'){const p=D.G.pow[D.cur]||{},ks=Object.keys(p).filter(k=>p[k]>0&&k!=='SCAN');pose();if(!ks.length){shot('glob',m.el,A,520,()=>{});return 'Big-Mouth spits at you, but you have no powers left to lose.'}
   const k=ks[Math.floor(Math.random()*ks.length)];shot('glob',m.el,A,520,()=>{p[k]--;hud();const b=doc.querySelector(`#ndPw [data-pw="${k}"]`);if(b)b.animate([{transform:'scale(1)'},{transform:'scale(1.3) rotate(-10deg)',filter:'brightness(.4)'},{transform:'scale(1)'}],{duration:500})});
-  const nm=(POW.find(x=>x[0]===k)||[k,'',k])[2];return `Big-Mouth spits a glob and knocks out one of your <b>${nm}</b> powers!`}
+  const nm=(POW.find(x=>x[0]===k)||[k,'',k])[2];return `<b>${nm}</b> stolen!`}
  if(m.id==='sprite'){D.blind=1;pose();shot('dorb',m.el,A,560,()=>{ouch(2);try{A.animate([{filter:'none'},{filter:'brightness(.45) blur(1px)'},{filter:'none'}],{duration:700})}catch(e){}});return 'The dark sprite throws a shadow orb and clouds your hints.'}
  if(m.id==='zombie'){m.step++;if(!RM())m.el.style.translate=`${-m.step*14}% 0`;
-  if(m.step>=3){pose();setTimeout(()=>{ouch(18);monGone(false)},350);return 'The zombie reaches you and <b>bites hard</b>!'}
-  pose();shot('bone',m.el,A,520,()=>ouch(2));return m.step===2?'The zombie throws a bone. It is <b>one step away</b>!':'The zombie throws a bone and shambles closer.'}
+  if(m.step>=3){pose();setTimeout(()=>{ouch(18);monGone(false)},350);return '🧟 <b>Bite!</b>'}
+  pose();shot('bone',m.el,A,520,()=>ouch(2));return m.step===2?'🧟 <b>One step away!</b>':''}
  if(m.id==='skel'){pose();shot('bone',m.el,A,480,()=>ouch(3));return 'The skeleton hurls a bone at you.'}
  if(m.id==='crus'){pose();lungeTo(m,A,()=>ouch(5));return 'The crusader charges in and slashes!'}
- if(m.id==='reaper'){pose();shot('dorb',m.el,A,520,()=>{ouch(7);D.bhp=Math.min(D.bmax,D.bhp+7);hud();$('#ndB').animate([{filter:'none'},{filter:'drop-shadow(0 0 16px #9a5aff)'},{filter:'none'}],{duration:700})});return 'The Reaper swings its scythe and reaps your health for the boss!'}
+ if(m.id==='reaper'){pose();shot('dorb',m.el,A,520,()=>{ouch(7);D.bhp=Math.min(D.bmax,D.bhp+7);hud();$('#ndB').animate([{filter:'none'},{filter:'drop-shadow(0 0 16px #9a5aff)'},{filter:'none'}],{duration:700})});return '☠️ <b>Reaped!</b>'}
  if(m.id==='mino'){pose();lungeTo(m,A,()=>{ouch(9);try{$('#ndStage').animate([{transform:'translate(0,0)'},{transform:'translate(-10px,4px)'},{transform:'translate(8px,-4px)'},{transform:'translate(0,0)'}],{duration:380})}catch(e){}});return 'The Minotaur <b>charges</b> and slams into you!'}
  if(m.id==='troll'){pose();setTimeout(()=>{const w=doc.createElement('nd-quake');$('#ndStage').appendChild(w);setTimeout(()=>w.remove(),700);$('#ndStage').animate([{transform:'translate(0,0)'},{transform:'translate(0,6px)'},{transform:'translate(0,0)'}],{duration:300});setTimeout(()=>ouch(3),280)},260);return 'The troll slams its club. The ground shakes!'}
  return ''}
@@ -432,7 +431,7 @@ function gap(){const a=$('#ndA').getBoundingClientRect(),b=$('#ndB').getBounding
 const CUES=[0,['<b>Guess close and fast!</b> Exact = critical.','Read the hint. <b>Strike true.</b>','A <b>blazing</b> guess dodges his strike.','Far guesses get hit hard. <b>Narrow it down.</b>','Fast answers hit harder. <b>Don’t wait!</b>'],
  ['He is <b>ENRAGED</b>. Stay sharp.','Every miss feeds his fury.','He hits harder now. <b>Hit first.</b>','Watch his signature move.','Keep the pressure on!'],
  ['<b>LAST STAND</b>. Your criticals hit 30% harder.','One clean hit could end this.','He is desperate. <b>Finish it.</b>','Hold your nerve.','Now or never!']];
-function cue(){D.cueN=(D.cueN||0)+1;if(D.cueN===1){const ln=D.pvp?0:blGet(blKey(D.G,D.w));return '<b>Guess close and fast!</b> Close + fast = big hit · blazing = you dodge · far = he hits hard.'+(D.G.fin?'<br>👑 <b>Supreme general:</b> tougher, faster, and he calls monsters sooner.':'')+(ln?`<br>💪 After ${ln} tr${ln>1?'ies':'y'} he starts with ${Math.min(40,10*ln)}% less health.`:'')}const L=CUES[D.ph]||CUES[1];return L[(D.cueN+Math.floor(Math.random()*2))%L.length]}
+function cue(){D.cueN=(D.cueN||0)+1;if(D.cueN===1){const ln=D.pvp?0:blGet(blKey(D.G,D.w));return '<b>Guess close and fast!</b>'+(D.G.fin?' · 👑 <b>Supreme</b>':'')+(ln?` · 💪 Boss −${Math.min(40,10*ln)}%`:'')}const L=CUES[D.ph]||CUES[1];return L[(D.cueN+Math.floor(Math.random()*2))%L.length]}
 function surprise(k,dmg,crit,done){const B=$('#ndB'),A=$('#ndA'),px=gap();try{bmood('rage')}catch(e){}ann(surName(k),1100);snd(70,.5,'sawtooth',.07);vb([60,30,60]);
  const land=(heavy)=>{hit(A,1,dmg,crit||heavy);face('hurt',1100);if(heavy){$('#ndStage').animate([{transform:'translate(0,0)'},{transform:'translate(0,8px)'},{transform:'translate(-6px,-4px)'},{transform:'translate(0,0)'}],{duration:420});const r=doc.createElement('nd-dust');A.appendChild(r);setTimeout(()=>r.remove(),700)}};
  if(k==='charge'){D_SP.play('run',{loop:true});
