@@ -143,3 +143,7 @@ nx-twfy nd-sprite{transform:scaleX(-1)}
 nx-twa.lift{filter:drop-shadow(0 0 12px rgba(255,230,140,.9))}
 nx-twsp{display:block;position:absolute;width:7px;height:7px;translate:-50% 0;z-index:5;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff,#ffe58a 50%,transparent 70%);animation:nxTwSp .7s ease-out forwards}
 @keyframes nxTwSp{to{opacity:0;scale:.3;translate:calc(-50% + 8px) -14px}}
+/* 2.0.15: Envato treasure chest */
+nx-twch{font-size:0;width:64px}
+nx-twch img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.5))}
+@media (max-height:700px){nx-twch{width:48px}}

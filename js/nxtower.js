@@ -24,13 +24,13 @@ const CHEST=f=>20+Math.min(80,f);
 const hash=f=>{let h=Math.imul(f^0x5bd1e995,0x27d4eb2d);h^=h>>>15;h=Math.imul(h,0x85ebca6b);h^=h>>>13;return (h>>>0)%100};
 /* ---------- stage ---------- */
 const st=doc.createElement('nx-tws');
-st.innerHTML=`<nx-twfls></nx-twfls><nx-twtq></nx-twtq><nx-twa></nx-twa><nx-twg><nx-twhp><i></i></nx-twhp><nx-twgs></nx-twgs><nx-twgn></nx-twgn></nx-twg><nx-twch>🧰</nx-twch><nx-twtag></nx-twtag><nx-twdk></nx-twdk><nx-twtr></nx-twtr><nx-twahit></nx-twahit>`;
+st.innerHTML=`<nx-twfls></nx-twfls><nx-twtq></nx-twtq><nx-twa></nx-twa><nx-twg><nx-twhp><i></i></nx-twhp><nx-twgs></nx-twgs><nx-twgn></nx-twgn></nx-twg><nx-twch><img src="img/chests/chest1_closed.webp" alt=""></nx-twch><nx-twtag></nx-twtag><nx-twdk></nx-twdk><nx-twtr></nx-twtr><nx-twahit></nx-twahit>`;
 const anchor=$('#mgRange');(anchor||scr.firstChild).before(st);
 const TR=st.querySelector('nx-twtr'),FLS=st.querySelector('nx-twfls'),TQ=st.querySelector('nx-twtq'),A=st.querySelector('nx-twa'),GU=st.querySelector('nx-twg'),GS=st.querySelector('nx-twgs'),GN=st.querySelector('nx-twgn'),HP=st.querySelector('nx-twhp i'),CH=st.querySelector('nx-twch'),TAG=st.querySelector('nx-twtag');
 let SA=null,aKey='',SG=null,gKey='',shown=-1,busyAnim=0,pendingF=0;
 const zone=f=>{try{return twZi(f)}catch(e){return 0}};
 /* every 10 floors a new room (2.0.10): picture from img/arenas, name on the floor sign; the cycle repeats every 100 floors */
-const ROOMS=[['castle1','COURTYARD'],['castle2','GALLERY'],['castle4','GREAT HALL'],['elven3','OLD ARCHES'],['castle3','ROOFTOP'],['elven2','SKY ISLES'],['winterhol1','SNOW TERRACE'],['vamp1','NIGHT HALL'],['vamp3','MOON GATE'],['vamp2','THRONE ROOM']];
+const ROOMS=[['castle5','CASTLE GATE'],['castle2','GALLERY'],['castle4','GREAT HALL'],['castle1','COURTYARD'],['castle3','ROOFTOP'],['elven2','SKY ISLES'],['winterhol1','SNOW TERRACE'],['vamp1','NIGHT HALL'],['grave1','GRAVEYARD'],['vamp2','THRONE ROOM']];
 const room=f=>ROOMS[Math.floor((Math.max(1,f)-1)/10)%ROOMS.length];
 function floorEl(f){const e=doc.createElement('nx-twfl'),R=room(f);e.dataset.z=zone(f);e.dataset.r=R[0];e.style.backgroundImage=`url(img/arenas/${R[0]}_bg.webp)`;
  e.innerHTML=`<nx-twpl>FLOOR <b>${f}</b><small>${R[1]}</small></nx-twpl><nx-twledge></nx-twledge>`;return e}
@@ -49,7 +49,7 @@ function tag(x){const t=x.tw,s=x.sur,L=[];if(s==='dark')L.push('🌑 DARK FLOOR'
  if(t&&!big(x))L.push(t.e+' '+t.n);TAG.textContent=L.join(' · ');TAG.classList.toggle('on',!!L.length)}
 function render(f){const x=X_();if(!x)return;aris();torches();
  if(shown!==f){FLS.innerHTML='';FLS.appendChild(floorEl(f));shown=f}
- guard(x);tag(x);CH.classList.toggle('on',x.sur==='treasure'&&x.nwF);CH.classList.remove('open');st.dataset.sur=x.sur||'';
+ guard(x);tag(x);CH.classList.toggle('on',x.sur==='treasure'&&x.nwF);CH.classList.remove('open');{const ci=CH.querySelector('img');if(ci)ci.src='img/chests/chest1_closed.webp'}st.dataset.sur=x.sur||'';
  if(SA)SA.play('idle')}
 /* Aris's health = tries left: one segment per try, shown above her. Held while a hit is playing so the bar drops when the shot lands */
 let trKey='',hold=0;function tries(force){if(hold&&!force)return;const x=X_();if(!x||x.k!=='tower'||!x.maxA){TR.innerHTML='';trKey='';return}const left=Math.max(0,x.maxA-x.att),tot=x.maxA,k=left+'/'+tot;if(k===trKey)return;trKey=k;
@@ -61,7 +61,7 @@ setInterval(()=>{if(vis())tries()},200);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function climb(){const x=X_();if(!x)return;busyAnim=1;try{
  hold=0;st.classList.add('anim');if(GU.classList.contains('on')){SA&&SA.play('attack',{rate:1.5});const z=doc.createElement('nx-twzap');z.className='l2';st.appendChild(z);setTimeout(()=>z.remove(),480);await wait(300);bub('💥','hot');GU.classList.add('dead');SG&&SG.play('die',{hold:true})}
- if(CH.classList.contains('on'))CH.classList.add('open');
+ if(CH.classList.contains('on')){CH.classList.add('open');const ci=CH.querySelector('img');if(ci)ci.src='img/chests/chest1_full.webp'}
  await wait(GU.classList.contains('on')?380:120);
  /* 2.0.10: no stairs. A fairy flies down, lifts Aris out of the top of the room and sets her down on the next floor.
     In a fairy armour she flies up by herself. */
@@ -130,7 +130,7 @@ wrap('twFloor',null,(pre,args)=>{const x=X_();if(!x||x.k!=='tower')return;const 
  x.sur=surprise(x);x.shifted=0;x.gd=0;x.R0=Math.max(1,x.kHi-x.kLo+1);try{x.nwF=!x.ev&&x.f>(twc().hw||0)}catch(e){x.nwF=false}
  if(x.sur==='dark'||x.sur==='shift'||x.sur==='mirror'){x.maxA++;try{mgUpd()}catch(e){}}
  scr.classList.toggle('nxDark',x.sur==='dark'||x.sur==='mirror');scr.classList.toggle('nxMirror',x.sur==='mirror');
- const T={dark:'🌑 <b>DARK FLOOR</b>: the range is hidden · +1 try',shift:'🌀 <b>SHIFTING FLOOR</b>: the number moves once · +1 try',treasure:x.nwF?'💰 <b>TREASURE FLOOR</b>: clear it for a chest':'',mirror:'🪞 <b>MIRROR FLOOR</b>: every hint is backwards! · +1 try'}[x.sur];if(T)msgPre(T);
+ const T={dark:'🌑 <b>Dark floor</b> · +1 try',shift:'🌀 <b>Shifting floor</b> · +1 try',treasure:x.nwF?'💰 <b>Treasure floor!</b>':'',mirror:'🪞 <b>Mirror floor</b> · hints flipped · +1 try'}[x.sur];if(T)msgPre(T);
  vis();if(busyAnim)pendingF=x.f;else render(x.f);
  const R=x.rel||{},glo=['oracle','digit','prime','halve','head'].filter(id=>R[id]);if(R.combo&&x.cm>0)glo.push('combo');if(glo.length)setTimeout(()=>glow(glo),300)});
 wrap('twFire',function(gs){const x=X_();return x?{f:x.f,s:x.secret,att:x.att,net:x.net,hr:x.hr,g:+gs}:null},(pre)=>{const x=X_();if(!x||!pre||x.k!=='tower')return;

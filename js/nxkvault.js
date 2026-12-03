@@ -24,7 +24,7 @@ function build(){root=doc.createElement('div');root.id='nxKV';root.setAttribute(
  <kv-alarm><kv-al id="kvAl"></kv-al><small>🚨 ALARM</small></kv-alarm>
  <kv-stage id="kvStage"><kv-wall></kv-wall><kv-guard id="kvGuard"><kv-gs></kv-gs></kv-guard>
   <kv-door id="kvDoor"><kv-rim></kv-rim><kv-bolt class="a"></kv-bolt><kv-bolt class="b"></kv-bolt><kv-bolt class="c"></kv-bolt><kv-bolt class="d"></kv-bolt>
-   <kv-name id="kvName"></kv-name><kv-wheels id="kvWheels"></kv-wheels><kv-emb role="button" tabindex="0" aria-label="Try the code"><b>K</b><small>TRY</small></kv-emb></kv-door><kv-gold>💰💎💰</kv-gold></kv-stage>
+   <kv-name id="kvName"></kv-name><kv-wheels id="kvWheels"></kv-wheels><kv-emb role="button" tabindex="0" aria-label="Try the code"><b>K</b><small>TRY</small></kv-emb></kv-door><kv-gold><img src="img/chests/chest8_full.webp" alt=""></kv-gold></kv-stage>
  <kv-tools id="kvTools"></kv-tools><kv-hint id="kvHint" aria-live="polite"></kv-hint><kv-hist id="kvHist"></kv-hist>
  <button class="kvTry" id="kvTry">🔓 TRY THE CODE</button><kv-end id="kvEnd"></kv-end>`;
  (doc.getElementById('app')||doc.body).appendChild(root);
@@ -47,8 +47,8 @@ function start(){const V=VAULTS[S.r];S.V=V;S.code=secret(V);S.dig=V.t==='code'?A
  root.dataset.t=V.t;root.classList.remove('won','lost');{const d=$('#kvDoor');d.style.transition='none';d.classList.remove('open');void d.offsetWidth;d.style.transition=''}$('#kvName').textContent=V.e+' '+V.n;
  $('#kvWheels').innerHTML=Array.from({length:V.d},(_,i)=>`<kv-wheel data-i="${i}"><button data-up="${i}" aria-label="Wheel ${i+1} up">▲</button><kv-num data-i="${i}"></kv-num><button data-dn="${i}" aria-label="Wheel ${i+1} down">▼</button><kv-light></kv-light></kv-wheel>`).join('');
  S.dig.forEach((_,i)=>paint(i));hud();tools();$('#kvHist').innerHTML='';$('#kvTry').disabled=false;setTemp(null);guard();
- const R={num:`a number from <b>${V.lo}</b> to <b>${V.hi}</b>. Each try says Higher or Lower.`,code:`${V.d} different digits, 1 to 9. 🟢 right place · 🟡 wrong place · ⚫ not in the code.`,kira:`4 digits, 0 to 9. Each wheel says ✓, ↑ or ↓ for its own digit.`}[V.t];
- hint(`<b>${V.e} ${V.n}</b> (${S.r+1}/${VAULTS.length}): ${R}`);
+ const R={num:`${V.lo}–${V.hi} · ↑↓ hints`,code:`🟢 right · 🟡 moved · ⚫ not in it`,kira:`each wheel: ✓ ↑ ↓`}[V.t];
+ hint(`<b>${V.e} ${V.n}</b> · ${R}`);
  if(!RM())$('#kvDoor').animate([{translate:'-50% calc(-50% - 30px)',opacity:0},{translate:'-50% -50%',opacity:1}],{duration:500,easing:'cubic-bezier(.2,.9,.3,1.2)'})}
 function hud(){const V=S.V;$('#kvSub').textContent=`${V.e} ${V.n} · ${S.r+1}/${VAULTS.length}${V.t==='num'?` · ${S.lo}–${S.hi}`:''}`;$('#kvLoot').textContent='💰 '+S.score;
  $('#kvAl').innerHTML=Array.from({length:V.al},(_,i)=>`<i class="${i<S.alarm?'on':''}${i===S.alarm&&S.freeze?' fz':''}"></i>`).join('');root.classList.toggle('alert',S.alarm>=V.al-1)}
@@ -93,11 +93,11 @@ function tool(k){if(!S||S.lock||!S.tools[k])return;const V=S.V;
 function win(){S.lock=true;const V=S.V,left=V.al-S.alarm,pts=40*V.d+20*left+(S.hist.length===0?50:0)+(V.t==='kira'?60:0);S.score+=pts;
  S.dig.forEach((_,i)=>{S.lights[i]=V.t==='kira'?'ok':V.t==='code'?'g':'';paint(i)});tools();hud();$('#kvTry').disabled=true;setTemp(TEMP[0]);root.classList.add('won');
  fx('ding');[523,659,784,1047].forEach((f,i)=>setTimeout(()=>snd(f,.12,'triangle',.07),i*90));vb([30,40,60]);
- hint(`🔓 <b>CRACKED!</b> The code was <b>${S.code}</b> · +${pts}${left?` (🚨 ${left} quiet notch${left===1?'':'es'} = bonus loot)`:''}${S.hist.length===0?' · FIRST TRY!':''}`);
+ hint(`🔓 <b>CRACKED!</b> +${pts}${S.hist.length===0?' · First try!':''}`);
  setTimeout(()=>{$('#kvDoor').classList.add('open');coins()},420);
  setTimeout(()=>{if(!S)return;S.r++;if(S.r>=VAULTS.length)finish(true);else start()},2700)}
 function caught(){S.lock=true;tools();$('#kvTry').disabled=true;root.classList.add('lost');fx('buzz');snd(140,.5,'sawtooth',.06);vb([80,50,120]);
- const g=$('#kvGuard');g.classList.add('catch');if(GS)GS.play('attack',{rate:1.2});hint(`🚨 <b>CAUGHT!</b> The guard heard the alarm. The code was <b>${S.code}</b>.`);setTimeout(()=>{g.classList.remove('catch');finish(false)},2300)}
+ const g=$('#kvGuard');g.classList.add('catch');if(GS)GS.play('attack',{rate:1.2});hint(`🚨 <b>CAUGHT!</b> It was ${S.code}`);setTimeout(()=>{g.classList.remove('catch');finish(false)},2300)}
 function coins(){if(RM())return;const st=$('#kvStage').getBoundingClientRect(),cx=st.left+st.width/2,cy=st.top+st.height*.5;
  for(let i=0;i<14;i++){const c=doc.createElement('kv-coin');c.textContent=i%5?'🪙':'💎';c.style.cssText=`left:${cx}px;top:${cy}px`;doc.body.appendChild(c);const a=-Math.PI/2+(Math.random()-.5)*2.2,d=80+Math.random()*90;
   c.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:0},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d}px)) scale(1)`,opacity:1,offset:.5},{transform:`translate(calc(-50% + ${Math.cos(a)*d*1.2}px),calc(-50% + ${Math.sin(a)*d+160}px)) scale(.8)`,opacity:0}],{duration:1200+i*40,easing:'cubic-bezier(.3,.6,.4,1)'}).onfinish=()=>c.remove()}}

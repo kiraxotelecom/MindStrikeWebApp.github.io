@@ -102,3 +102,6 @@ kv-coin{position:fixed;z-index:9999;font-size:20px;pointer-events:none}
 @keyframes kvTurn{0%{rotate:0deg}70%{rotate:380deg}100%{rotate:360deg}}
 @media (prefers-reduced-motion:reduce){#nxKV kv-emb{animation:none}}
 #nxKV kv-bolt.b{display:none}
+/* 2.0.15: royal chest of loot behind the vault door */
+#nxKV kv-gold{font-size:0;width:44%;letter-spacing:0}
+#nxKV kv-gold img{display:block;width:100%;height:auto}

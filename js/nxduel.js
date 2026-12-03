@@ -17,11 +17,12 @@
    When the duel ends it calls the game's own finish(w), so rewards, quests and the cinematic ending run as before. */
 (function(){
  /* painted battlefields per world (CraftPix battle backgrounds, 2.0.3); ice and cyber reuse a scene with a colour grade until they get their own */
+ /* 2.0.15: Envato graveyard joins the dark Astral arenas */
  const ARENA={roman:['elven3','vamp1','vamp2','nsummer','elven1'],samurai:['nspring','forest2','nautumn','vamp4'],gold:['elven1','nautumn','vamp2','vamp1'],
   jungle:['forest4','nsummer','forest3','forest1','vamp4'],buganda:['forest3','nsummer','forest4','beach3','vamp4'],cyber:['city2','city3','city4','city1'],
-  ice:['winterhol1','winterhol2','winterhol3','nwinter','vamp3'],astral:['elven2','nspring','vamp3','nwinter'],elementa:['forest1','nautumn','elven2','vamp4'],
+  ice:['winterhol1','winterhol2','winterhol3','nwinter','vamp3'],astral:['elven2','nspring','vamp3','grave1','nwinter'],elementa:['forest1','nautumn','elven2','vamp4'],
   atlantis:['beach2','sea1','sea2','sea4','sea3']},
-  ADARK=/^(vamp|city1|sea3)/,AFRONT=/^(forest|elven)/,APIX=/^(war|city)/;
+  ADARK=/^(vamp|city1|sea3|grave)/,AFRONT=/^(forest|elven)/,APIX=/^(war|city)/;
  /* three different scenes per fight (one per phase), shuffled each time; never opens on last fight's scene; the darkest one is kept for LAST STAND */
  function pickScenes(w){const pool=(ARENA[w]||ARENA.roman).slice();for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
   let last='';try{last=localStorage.getItem('nx_arena_'+w)||''}catch(e){}
@@ -383,7 +384,7 @@ function monStrike(res,done){const m=D.mon;if(!m){done();return}const A=$('#ndA'
 function monGone(killed){const m=D.mon;if(!m)return;D.mon=null;monHud();D.monCd=1;if(m.id==='sprite')D.blind=0;const M=MONS[m.id];
  try{if(killed&&m.P&&m.P.meta.a.die)m.P.play('die',{hold:true})}catch(e){}
  m.el.animate(killed?[{opacity:1},{opacity:1,offset:.6},{opacity:0}]:[{opacity:1,transform:'translate3d(0,0,0)'},{opacity:0,transform:'translate3d(60%,0,0)'}],{duration:killed?900:600,fill:'forwards'}).onfinish=()=>m.el.remove();
- if(killed){snd(520,.12,'triangle',.06);try{D.G.mk=(D.G.mk||0)+1}catch(e){}setTimeout(()=>{if(D&&!D.done)heartDrop(m.el)},250)}}
+ if(killed){snd(520,.12,'triangle',.06);try{window.NXSFX&&NXSFX.play('poof')}catch(e){}try{D.G.mk=(D.G.mk||0)+1}catch(e){}setTimeout(()=>{if(D&&!D.done)heartDrop(m.el)},250)}}
 /* 2.0.11: big plain verdict after every exchange: who was closer, and how close each guess was */
 function verdict(who,exact,pg,bg,s,R){const st=$('#ndStage');if(!st)return;const old=st.querySelector('nd-verdict');if(old)old.remove();
  const tp=v=>{if(v==null)return '⏰ no guess';const d=Math.abs(v-s);if(!d)return '🎯 exact';const T=TEMP.find(t=>d/R<=t[0]);return T[2]+' '+T[1]};
@@ -470,7 +471,7 @@ function attack(who,dmg,crit,done){if(who===1&&D.sur){const k=D.sur;D.sur=null;D
  snd(who===0?330:180,.12,'sawtooth',.05);if(who===1&&D_SP)D_SP.play('attack');
  setTimeout(()=>{hit(B,who,dmg,crit);if(who===1)face('hurt',1100);else if(crit)face('win',1100);try{bmood(who===0?'hurt':'smug');setTimeout(()=>{try{if(D&&!D.done)bmood(D.ph>=2?'rage':'idle')}catch(e){}},900)}catch(e){}},dur*.55);
  leap.onfinish=()=>{root.classList.remove('nfSlow');done&&done()}}
-function hit(B,who,dmg,crit){const dir=who===0?1:-1,rm=RM();B.classList.remove('nfHurt');void B.offsetWidth;B.classList.add('nfHurt');
+function hit(B,who,dmg,crit){try{window.NXSFX&&NXSFX.play(who===0?'hit':'swing',crit?1:.8)}catch(e){}const dir=who===0?1:-1,rm=RM();B.classList.remove('nfHurt');void B.offsetWidth;B.classList.add('nfHurt');
  if(!rm){B.animate([{transform:'translate3d(0,0,0)'},{transform:`translate3d(${dir*(crit?40:20)}px,-8px,0) rotateZ(${dir*(crit?16:7)}deg)`,offset:.3},{transform:'translate3d(0,0,0)'}],{duration:crit?700:420,easing:'cubic-bezier(.2,.8,.3,1)'});
   $('#ndStage').animate([{transform:'translate(0,0)'},{transform:'translate(-6px,3px)'},{transform:'translate(5px,-3px)'},{transform:'translate(0,0)'}],{duration:crit?420:260})}
  fx(crit?'fanfare':'click');snd(crit?140:220,crit?.3:.12,'square',.06);vb(crit?[50,30,90]:[30]);
