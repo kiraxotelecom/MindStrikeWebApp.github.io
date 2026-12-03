@@ -213,3 +213,13 @@ html.noaris #arBrag .arWrap{display:block!important}
 @keyframes arCloud{50%{translate:-50% 3px}}
 @keyframes arRain{from{background-position:0 0}to{background-position:-4px 14px}}
 @media (prefers-reduced-motion:reduce){.arWrap.arLost .bod,.arWrap.arLost::before,.arWrap.arLost::after{animation:none}}
+/* 2.0.16 WORLD CONQUERED: a royal card: deep emerald and gold, a gold double frame, the world's name in gold */
+#arBrag[data-ms="wd"] .bgCard{background:radial-gradient(ellipse at 50% 30%,#123a2e 0%,#0a1f1a 55%,#060d0b 100%);border:3px solid #e8b94a;
+ box-shadow:0 0 0 2px #3a2400,0 0 0 7px #0b0a06,0 0 0 9px #b8862a,0 0 46px rgba(242,193,78,.45)}
+#arBrag[data-ms="wd"] .bgCard::before{content:'';position:absolute;inset:7px;border:1px solid rgba(255,220,140,.35);border-radius:15px;pointer-events:none}
+#arBrag[data-ms="wd"] .bgFloor small{color:#e8c46a}
+#arBrag[data-ms="wd"] .bgFloor b{font-size:30px!important;letter-spacing:.08em;line-height:1.1;padding:2px 6px;
+ background:linear-gradient(180deg,#fff6c8,#ffd453 45%,#c98a14);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #3a2400) drop-shadow(0 0 12px rgba(255,210,90,.5))}
+#arBrag[data-ms="wd"] .bgTitle{background:linear-gradient(180deg,#fff2c0,#e8b94a);color:#2a1800;box-shadow:0 0 0 2px #6a4200,0 4px 14px rgba(0,0,0,.5)}
+#arBrag[data-ms="wd"] .bgConf i{color:#ffd76a;text-shadow:0 0 8px #ffcf4a}
+#arBrag[data-ms="wd"] .bgBtns .go{background:linear-gradient(180deg,#ffe9a0,#d79a1e);color:#2a1800;border-color:#6a4200}
