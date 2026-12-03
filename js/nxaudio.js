@@ -26,10 +26,17 @@ const SFX={hit:['audio/sfx_hit1.m4a','audio/sfx_hit2.m4a'],swing:['audio/sfx_swi
  boss_laugh:['audio/vo_boss_laugh.m4a'],boss_hurt:['audio/vo_boss_hurt1.m4a','audio/vo_boss_hurt2.m4a','audio/vo_boss_hurt3.m4a'],boss_die:['audio/vo_boss_die1.m4a','audio/vo_boss_die2.m4a'],
  mon_growl:['audio/vo_mon_growl1.m4a','audio/vo_mon_growl2.m4a'],mon_bite:['audio/vo_mon_bite.m4a'],aris_atk:['audio/vo_aris_atk.m4a'],aris_grunt:['audio/vo_aris_grunt.m4a']};
 const pool={};
-function sfx(k,vol){const s=S();if(s.mute)return;const L=SFX[k];if(!L)return;const src=L[Math.floor(Math.random()*L.length)];pool[src]=pool[src]||[];
+const VOICE=new Set(['boss_laugh','boss_hurt','boss_die','mon_growl','mon_bite','aris_atk','aris_grunt']);
+function sfx(k,vol){const s=S();if(s.mute)return;if(s.vo===false&&VOICE.has(k))return;const L=SFX[k];if(!L)return;const src=L[Math.floor(Math.random()*L.length)];pool[src]=pool[src]||[];
  let a=pool[src].find(x=>x.paused||x.ended);if(!a){if(pool[src].length>=3)a=pool[src][0];else{a=new Audio(src);pool[src].push(a)}}
  try{a.currentTime=0;a.volume=Math.max(0,Math.min(1,(s.sfx==null?.7:s.sfx)*(vol||1)));a.play().catch(()=>{})}catch(e){}}
 /* voices never pile up: one voice at a time, at least 700 ms apart */
 let vT=0;function voice(k,vol){const n=Date.now();if(n-vT<700)return;vT=n;sfx(k,vol)}
 window.NXSFX={play:sfx,voice};
+/* Phase 6: VOICES switch in Settings (S.vo, default on). Off = no boss laughs/groans, monster growls or Aris shouts; music and
+   other sound effects stay. Added next to HAPTICS in the Gameplay toggles. */
+function voBtn(){const row=doc.getElementById('tVib');if(!row)return null;let b=doc.getElementById('tVo');if(!b){b=doc.createElement('button');b.className='bm-btn';b.id='tVo';row.after(b);
+ b.onclick=()=>{const s=S();s.vo=s.vo===false;try{Function('save()')()}catch(e){}lab();if(s.vo!==false)voice('boss_laugh',.8)}}return b}
+function lab(){const b=voBtn();if(b)b.textContent='VOICES: '+(S().vo===false?'OFF':'ON')}
+lab();{const o=window.setUI;if(typeof o==='function')window.setUI=function(){const r=o.apply(this,arguments);try{lab()}catch(e){}return r}}
 })();

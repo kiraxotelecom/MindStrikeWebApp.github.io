@@ -108,7 +108,7 @@ function finish(all){S.done=true;root.classList.add('ended');const m=rec(),nb=S.
  $('#kvEnd .kvAgain').onclick=()=>{fx('click');open()};$('#kvEnd .kvBack').onclick=()=>{fx('click');S=null;root.classList.remove('on');try{miniUI()}catch(e){}};if(all)try{burst(['💰','👑','✨','🪙'],30)}catch(e){}}
 /* ---------- Mini Games card (top of the list); old Code Breaker card hidden, Number Vault 3D removed ---------- */
 function card(){const L=doc.getElementById('miniList');if(!L||L.querySelector('#kvCard'))return;const m=rec();const b=doc.createElement('button');b.id='kvCard';b.className='mgc';b.type='button';
- b.innerHTML=`<span class="mge">🔐</span><div><b>KIRAVAULT <em class="kvNew">NEW</em></b><small>A 5-vault heist. Crack number locks and code locks before the alarm brings the guard.</small><div class="mgchips2"><span>🏆 Best ${m.b}</span><span>▶︎ ${m.p} ${m.p===1?'play':'plays'}</span></div></div>`;
+ b.innerHTML=`<span class="mge">🔐</span><div><b>KIRAVAULT <em class="kvNew">NEW</em></b><small>5 vaults · crack the codes · beat the alarm</small><div class="mgchips2"><span>🏆 Best ${m.b}</span><span>▶︎ ${m.p} ${m.p===1?'play':'plays'}</span></div></div>`;
  b.onclick=()=>open();L.prepend(b)}
 if(typeof window.miniUI==='function'){const _m=window.miniUI;window.miniUI=function(){const r=_m.apply(this,arguments);try{card()}catch(e){}return r}}
 const ml=doc.getElementById('miniList');if(ml)new MutationObserver(()=>{if(!ml.querySelector('#kvCard'))card()}).observe(ml,{childList:true});

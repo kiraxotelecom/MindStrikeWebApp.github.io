@@ -1,0 +1,64 @@
+/* MindStrike 2 Nexus — PICTURE CARDS (Phase 6). Styles for js/nxcards.js: Boss Rush intro card, compact quest rows, Frontier tidy-up. */
+nx-card,nx-ch,nx-ci,nx-ct,nx-cs,nx-cms-row,nx-cm,nx-cms,nx-ckit,nx-cg,nx-cst,nx-ck,nx-cb,nx-qi,nx-fmd,nx-frd{display:block}
+/* ---------- card shell (same family as the tower comeback card) ---------- */
+nx-card{width:min(94%,360px);border-radius:20px;overflow:hidden;text-align:center;color:#fbe9c6;font-family:Georgia,serif;padding-bottom:12px;
+ background:radial-gradient(ellipse at 50% 0,rgba(255,200,110,.14),transparent 55%),linear-gradient(180deg,#2c1a22,#140b10);
+ box-shadow:0 0 0 2px #c99a3a,0 0 0 5px #1a0c10,0 14px 34px rgba(0,0,0,.6)}
+nx-ch{padding:14px 12px 10px;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent);border-bottom:1px solid rgba(201,154,58,.35)}
+nx-ci{font-size:2rem;line-height:1;filter:drop-shadow(0 0 12px rgba(255,200,90,.6))}
+nx-ct{margin-top:4px;font-size:1.35rem;font-weight:900;letter-spacing:.12em;color:#ffd77a;text-shadow:0 2px 0 #000,0 0 14px rgba(255,190,90,.45)}
+nx-cs{margin-top:3px;font:800 .7rem/1 system-ui,sans-serif;letter-spacing:.18em;opacity:.75;text-transform:uppercase}
+/* boss medallions: 2 rows of 5 */
+nx-cms-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 6px;padding:14px 14px 6px;justify-items:center}
+nx-cm{position:relative;width:100%;max-width:54px;aspect-ratio:1;border-radius:50%;opacity:0;animation:ncPop .35s var(--d) cubic-bezier(.3,1.6,.5,1) forwards;
+ background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--ac) 45%,#2a1a0e),#120a06 75%);box-shadow:0 0 0 2px var(--ac),0 0 0 4px #0a0603,0 3px 8px rgba(0,0,0,.6)}
+@keyframes ncPop{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
+nx-cms{position:absolute;inset:3px;border-radius:50%;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+nx-cms nd-sprite{display:block;height:120%!important;width:auto;max-width:none;flex:none;margin-bottom:-16%;translate:none!important;background-repeat:no-repeat}
+nx-cm.won::after{content:'✓';position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:#3ab34a;color:#fff;font:900 .7rem/18px system-ui,sans-serif;box-shadow:0 0 0 2px #0a0603}
+nx-cm.next{box-shadow:0 0 0 2.5px #fff2c8,0 0 0 4.5px #0a0603,0 0 16px var(--ac);animation:ncPop .35s var(--d) cubic-bezier(.3,1.6,.5,1) forwards,ncNext 1.6s 1s ease-in-out infinite}
+@keyframes ncNext{50%{scale:1.08}}
+nx-cm.lock{background:#140c07;box-shadow:0 0 0 2px #4a3a2a,0 0 0 4px #0a0603}
+nx-cm.lock nx-cms{filter:brightness(0) opacity(.5)}
+/* kit + stats */
+nx-ckit{display:flex;gap:8px;padding:8px 14px 2px}
+nx-ckit span{flex:1;padding:8px 2px 6px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(201,154,58,.45)}
+nx-ckit b{display:block;font-size:1.5rem;line-height:1;color:#ffe2a0}
+nx-ckit small{display:block;margin-top:4px;font:800 .58rem/1 system-ui,sans-serif;letter-spacing:.12em;opacity:.8}
+nx-cg{padding:6px 14px 0;font:700 .72rem system-ui,sans-serif;color:#ffd77a;opacity:.9}
+nx-cst{display:flex;gap:8px;padding:8px 14px}
+nx-ck{flex:1;padding:6px 2px;border-radius:12px;background:rgba(0,0,0,.25)}
+nx-ck small{display:block;font:800 .55rem/1 system-ui,sans-serif;letter-spacing:.2em;opacity:.65}
+nx-ck b{display:block;margin-top:3px;font-size:1.15rem;color:#ffd77a}
+nx-cb{display:flex;gap:8px;padding:6px 14px 0}
+nx-cb button{margin:0!important;width:auto!important;min-width:0;padding:12px 6px;font-size:.95rem}
+nx-cb button.go{flex:2;font-size:1.05rem}nx-cb button:not(.go){flex:1}
+nx-card details{margin:10px 14px 0;font:600 .75rem/1.5 system-ui,sans-serif;text-align:left;opacity:.85}
+nx-card summary{cursor:pointer;text-align:center;font-weight:800;letter-spacing:.08em;color:#ffd77a;list-style:none}
+nx-card summary::before{content:'ⓘ '}
+nx-card details p{margin:6px 0 0}
+/* ---------- quests: compact rows ---------- */
+#s-quests .qr.nxq{position:relative;padding:9px 10px!important;gap:10px!important;min-height:0;border-radius:14px}
+#s-quests .qr.nxq>div{min-width:0}
+nx-qi{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.25rem;
+ background:radial-gradient(circle at 50% 35%,#4a3420,#170e07 75%);box-shadow:0 0 0 2px #c99a3a,0 0 0 3.5px #0a0603}
+#s-quests .qr.nxq b{display:block;padding-right:36px;font-size:.92rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-quests small.nxqrw{display:flex;align-items:center;gap:6px;margin-top:2px;font:800 .7rem/1.2 system-ui,sans-serif;color:#ffd77a;white-space:nowrap;overflow:hidden}
+#s-quests small.nxqrw i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5;flex:none}
+#s-quests .qr.nxq .qb{height:7px;margin:5px 0 0;border-radius:6px}
+#s-quests small.nxqn{position:absolute;right:12px;top:9px;font:800 .7rem system-ui,sans-serif;opacity:.75}
+#s-quests .qr.nxq button[disabled]{display:none}
+#s-quests .qr.nxq.qcl button{display:block;min-width:0!important;width:30px;height:30px;padding:0!important;border-radius:50%;background:#3ab34a;color:#fff;border:0}
+#s-quests .qr.nxq.qrdy button{min-width:74px!important;padding:9px 10px!important;border-radius:12px;animation:nqGlow 1.4s ease-in-out infinite}
+#s-quests .qr.nxq.qrdy small.nxqn,#s-quests .qr.nxq.qcl small.nxqn{display:none}
+@keyframes nqGlow{50%{box-shadow:0 0 16px #ffd34a}}
+#s-quests .qr.nxq.qcl{opacity:.6}
+/* ---------- frontier ---------- */
+nx-fmd{display:flex;align-items:center;gap:8px;margin-top:6px;font:800 .75rem system-ui,sans-serif}
+nx-fmd span{font-size:1.1rem}
+nx-fmd i{flex:1;height:8px;border-radius:6px;background:rgba(0,0,0,.45);box-shadow:inset 0 0 0 1px rgba(201,154,58,.5);overflow:hidden}
+nx-fmd i b{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#ffd77a,#e0902a)}
+nx-fmd em{font-style:normal;color:#ffd77a;white-space:nowrap}
+nx-frd{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:10px;background:rgba(0,0,0,.3);font:800 .68rem system-ui,sans-serif;letter-spacing:.1em}
+@media (prefers-reduced-motion:reduce){nx-cm,nx-cm.next,#s-quests .qr.nxq.qrdy button{animation:none;opacity:1}}
+#wmGen .wmHp>div{flex:1;min-width:0}

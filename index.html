@@ -37,7 +37,7 @@
 #vrow .arWrap.arEnd .arB::before{top:100%;bottom:auto;margin:-3px 0 0 -5px;border-top-color:#fff7e0;border-bottom-color:transparent}
 </style>
 <link rel="stylesheet" href="style5.css">
-<link rel="stylesheet" href="style6-ea-css.css" id="ea-css"></head><body><div id="spl" aria-hidden="true"><style>
+<link rel="stylesheet" href="style6-ea-css.css" id="ea-css"><script>try{if(sessionStorage.getItem('ms_spl'))document.documentElement.classList.add('nospl')}catch(e){}</script><style>html.nospl #spl{display:none!important}</style></head><body><div id="spl" aria-hidden="true"><style>
 /* 2.0 NEXUS launch animation "THE FORGE". Pure CSS first: it paints before the game loads and hides itself (failsafe) even if the
    script fails. Accent colour follows the current world (html.wd-*). Timeline: 0-0.4s embers + molten line, 0.35-0.7s a sword drops
    and slams into the ground, 0.7s flash + shockwave + cracks + shake, 0.75-1.3s the logo bursts out of the impact, 1.0-2.5s the forging
@@ -514,12 +514,13 @@ html:not(.noaris) #fcAlt{display:none!important}
 
 <script id="splJs">
 /* 2.0 NEXUS launch ("The Forge"). APP_VER is shown small at the bottom of the launch screen and at the bottom of Settings; bump it with V in
-   sw.js after every change. Plays on every load and again when the app returns after 10+ minutes in the background (never during a
-   match). Tap skips. Animation and colours are CSS at the top of #spl. */
+   sw.js after every change. Phase 6: plays only when the game is really opened (first open, or after the app/tab was closed).
+   Coming back from the background never replays it, even if the phone reloaded the page meanwhile (sessionStorage 'ms_spl'
+   lives until the app/tab is closed; world switches and other reloads skip it too). Tap skips. Animation and colours are CSS at the top of #spl. */
 (function(){
-window.APP_VER='2.0.19';
+window.APP_VER='2.0.20';
 const RMq=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let tpl='',tm=[];
+let tm=[];
 function setVer(){const t=document.getElementById('verTx');if(t)t.textContent='Version '+APP_VER;const v=document.getElementById('splV');if(v)v.textContent=APP_VER.toUpperCase()}
 function kill(){tm.forEach(clearTimeout);tm=[];const e=document.getElementById('spl');if(e){e.style.transition='opacity .25s';e.style.opacity=0;setTimeout(()=>e.remove(),260)}}
 const T=(f,d,ty,v)=>{try{tone(f,d,ty,v)}catch(x){}};
@@ -529,10 +530,8 @@ function play(){const e=document.getElementById('spl');if(!e)return;setVer();e.o
   tm.push(setTimeout(()=>{T(330,.12,'triangle',.06);T(495,.16,'triangle',.06)},760));
   tm.push(setTimeout(()=>T(990,.2,'triangle',.05),2450))}                                           /* forged */
  tm.push(setTimeout(kill,RMq?1000:3100))}
-function boot(){tpl=(document.getElementById('spl')||{}).outerHTML||'';play();setVer()}
-let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now();return}
- if(!hid||Date.now()-hid<6e5||!tpl||document.getElementById('spl'))return;hid=0;try{if(typeof G!=='undefined'&&G&&!G.done)return}catch(x){}
- const w=document.createElement('div');w.innerHTML=tpl;document.body.prepend(w.firstChild);play()});
+function boot(){let seen=0;try{seen=sessionStorage.getItem('ms_spl');sessionStorage.setItem('ms_spl','1')}catch(x){}
+ if(seen){const e=document.getElementById('spl');if(e)e.remove();setVer();return}play();setVer()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
@@ -574,6 +573,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <link rel="stylesheet" href="nxallies.css">
 <link rel="stylesheet" href="nxtower.css">
 <link rel="stylesheet" href="nxkeys.css">
+<link rel="stylesheet" href="nxcards.css">
 <script src="js/nxcomp.js"></script>
 <script src="js/nxallies.js"></script>
 <link rel="stylesheet" href="nxduel.css">
@@ -588,5 +588,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="js/nxmenus.js"></script>
 <script src="js/nxtower.js"></script>
 <script src="js/nxkeys.js"></script>
+<script src="js/nxcards.js"></script>
 <script src="js/nxaudio.js"></script>
 </body></html>
