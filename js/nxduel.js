@@ -719,7 +719,7 @@ function rushStage(){const i=RU.stage,w=RU.list[i];RUSHW=w;let pn='YOU';try{pn=(
   D.bhp=D.bmax=130+35*i;if(RU.hp!=null){D.hp[0]=RU.hp;D.mhp[0]=RU.mhp}D.potions=1;hud()};
  it.addEventListener('click',()=>{if(Date.now()-it._t0>700)go()});setTimeout(go,RM()?1200:2400)}
 function rushCard(){const w=RUSHW,it=doc.createElement('nd-intro');it._t0=Date.now();it.style.setProperty('--ac',AC[w]||'#ffb347');
- it.innerHTML=`<nd-ib></nd-ib><nd-ik>THE GAUNTLET · STAGE ${RU.stage+1} OF ${RU.list.length}</nd-ik><nd-it>⚔️ THE GAUNTLET ⚔️</nd-it><nd-vs><nd-iv class="a"></nd-iv><nd-ix>VS</nd-ix><nd-iv class="b"></nd-iv></nd-vs>
+ it.innerHTML=`<nd-ib></nd-ib><nd-ik>BOSS BLITZ · BOSS ${RU.stage+1} OF ${RU.list.length}</nd-ik><nd-it>⚡ BOSS BLITZ ⚡</nd-it><nd-vs><nd-iv class="a"></nd-iv><nd-ix>VS</nd-ix><nd-iv class="b"></nd-iv></nd-vs>
  <nd-in>${bossName()}</nd-in><nd-ig>${(TAG[w]||'')}</nd-ig><nd-ir>${RU.hp!=null?`❤️ ${Math.round(RU.hp)}/${RU.mhp} carried over`:'Five bosses. One life bar.'}</nd-ir><nd-iskip>tap to start</nd-iskip>`;doc.body.appendChild(it);
  try{const ak='aris_'+((window.NXARM&&NXARM.eq().id)||'tunic');NXSP.mount(it.querySelector('nd-iv.a'),ak);centreBody(it.querySelector('nd-iv.a'),ak,false);NXSP.mount(it.querySelector('nd-iv.b'),w);centreBody(it.querySelector('nd-iv.b'),w,true)}catch(e){}
  try{play('boss')}catch(e){}try{sfx('glitch')}catch(e){}return it}
@@ -729,14 +729,20 @@ function rushEnd(w){const hp=D.hp[0],mhp=D.mhp[0];D.done=true;clearInterval(tmr)
   rushResult()},700)}
 function rushResult(){const k=RU.kills,t=Math.round((Date.now()-RU.t0)/1000),st=rushSt(),clear=k>=RU.list.length;RUSHW=null;
  const better=k>st.best.k||(k===st.best.k&&k>0&&(!st.best.t||t<st.best.t));if(better)st.best={k,t};
- let coins=0,gm=0;if(RU.paid&&k){try{coins=cx(80*k+(clear?400:0))}catch(e){coins=80*k}try{const P=g('PRO');P.gold+=coins}catch(e){}if(clear){gm=2;try{gems(2,'The Gauntlet')}catch(e){}}}
+ let coins=0,gm=0;if(RU.paid&&k){try{coins=cx(80*k+(clear?400:0))}catch(e){coins=80*k}try{const P=g('PRO');P.gold+=coins}catch(e){}if(clear){gm=2;try{gems(2,'Boss Blitz')}catch(e){}}}
  try{LS.set('ms_pro',g('PRO'));profUI()}catch(e){}
  const mm=Math.floor(t/60),ss=String(t%60).padStart(2,'0'),el=doc.createElement('nd-rres');
- el.innerHTML=`<nd-rc><nd-rt>${clear?'👑 GAUNTLET CONQUERED!':'💀 GAUNTLET OVER'}</nd-rt><nd-rk>${'⚔️'.repeat(k)}${'·'.repeat(RU.list.length-k)}</nd-rk>
-  <nd-rl>Bosses defeated <b>${k}/${RU.list.length}</b></nd-rl><nd-rl>Time <b>${mm}:${ss}</b>${better?' · <em>NEW BEST!</em>':''}</nd-rl>
-  <nd-rl>${RU.paid?(coins?`Reward <b>💰 ${coins}</b>${gm?` · <b>💎 ${gm}</b>`:''}`:'No reward this time'):'Daily rewards used (3 runs). Playing for glory!'}</nd-rl>
-  <nd-rl class="sm">Best: ${st.best.k}/5${st.best.t?` · ${Math.floor(st.best.t/60)}:${String(st.best.t%60).padStart(2,'0')}`:''}</nd-rl>
-  <nd-rb><button type="button" data-r="again">🔁 RUN IT AGAIN</button><button type="button" data-r="close">CLOSE</button></nd-rb></nd-rc>`;
+ /* Phase 6: picture result card: the five bosses as medallions (beaten ✓ / the one that stopped you 💀 / not reached = silhouette),
+    three stat chips, one short reward line and two short buttons */
+ const L=RU.list,bt=t2=>`${Math.floor(t2/60)}:${String(t2%60).padStart(2,'0')}`;el.className=clear?'win':'lose';
+ const med=L.map((w,i)=>`<nd-gm class="${i<k?'won':i===k&&!clear?'lost':'next'}" style="--d:${(.15+i*.12).toFixed(2)}s;--ac:${AC[w]||'#ffb347'}"><nd-gs data-w="${w}"></nd-gs><nd-gb>${i<k?'✓':i===k&&!clear?'💀':'?'}</nd-gb></nd-gm>`).join('');
+ const rew=RU.paid?(coins?`<nd-gr class="pay">💰 <b>${coins}</b>${gm?` · 💎 <b>${gm}</b>`:''}</nd-gr>`:'<nd-gr>No reward · beat a boss to earn coins</nd-gr>'):'<nd-gr>⭐ Glory run · rewards back tomorrow</nd-gr>';
+ el.innerHTML=`<nd-gx><nd-gh><nd-gi>${clear?'👑':'💀'}</nd-gi><nd-gt>${clear?'BLITZ CONQUERED':'BLITZ OVER'}</nd-gt></nd-gh>
+  <nd-gms>${med}</nd-gms>
+  <nd-gc><nd-gk><small>BOSSES</small><b>${k}/${L.length}</b></nd-gk><nd-gk><small>TIME</small><b>${bt(t)}</b></nd-gk><nd-gk class="${better?'nb':''}"><small>${better?'NEW BEST':'BEST'}</small><b>${st.best.k}/5</b></nd-gk></nd-gc>
+  ${rew}
+  <nd-gbt><button type="button" data-r="again">🔁 AGAIN</button><button type="button" data-r="close">CLOSE</button></nd-gbt></nd-gx>`;
+ el.querySelectorAll('nd-gs').forEach(s2=>{try{const w=s2.dataset.w,P=NXSP.mount(s2,w);const sp=s2.querySelector('nd-sprite');if(sp)sp.style.transform='scaleX(-1)';if(P){P.play('idle',{loop:s2.parentElement.classList.contains('won')})}}catch(e){}});
  doc.body.appendChild(el);try{sfx(clear?'fanfare':'buzz')}catch(e){}if(clear)try{burst(['👑','⚔️','✨','🪙'],40)}catch(e){}
  el.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;el.remove();try{play('theme')}catch(x){}if(b.dataset.r==='again')rush()});RU=null}
 doc.addEventListener('click',e=>{const b=e.target.closest('#nxD [data-cpw]');if(b){e.stopPropagation();compUse(b.dataset.cpw)}},true);
@@ -754,5 +760,5 @@ doc.addEventListener('click',e=>{const b=e.target.closest('#nxD #ndPauseB,#nxD [
  if(b.dataset.pz==='quit'){if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='TAP AGAIN: COUNTS AS A LOSS';return}
   duelPause(false);if(D&&!D.done){if(D.preview)return end(0);D.hp[D.cur]=0;D.lock=true;clearInterval(tmr);hud();bossWins()}}},true);
 doc.addEventListener('visibilitychange',()=>{if(doc.hidden&&D&&!D.done&&!D.preview&&root&&root.classList.contains('on'))duelPause(true)});
-window.NXDUEL={_state:()=>D,_mon:(id)=>{if(D&&!D.mon){const t=monSpawn('surprise',id);info(t||'')}},pause:duelPause,rush,rushBest:()=>rushSt().best,_sur:k=>{if(D)D.forceSur=k},preview,scene:w=>{const a=(ARENA[w]||ARENA.roman)[0];return{bg:`img/arenas/${a}_bg.webp`,fr:AFRONT.test(a)?`img/arenas/${a}_fr.webp`:'',px:APIX.test(a)}},world:()=>W()};
+window.NXDUEL={_state:()=>D,_rres:k=>{if(!RU)return;RU.kills=k;rushResult()},_mon:(id)=>{if(D&&!D.mon){const t=monSpawn('surprise',id);info(t||'')}},pause:duelPause,rush,rushBest:()=>rushSt().best,_sur:k=>{if(D)D.forceSur=k},preview,scene:w=>{const a=(ARENA[w]||ARENA.roman)[0];return{bg:`img/arenas/${a}_bg.webp`,fr:AFRONT.test(a)?`img/arenas/${a}_fr.webp`:'',px:APIX.test(a)}},world:()=>W()};
 })();

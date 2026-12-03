@@ -662,3 +662,42 @@ nd-rb button[data-r=close]{background:linear-gradient(#3a2a1a,#1c140e);color:#ff
 #nxD nf-hist{margin-top:2px;position:relative;z-index:1}
 /* Phase 6: new duel monsters */
 #nxD nd-mon.mage,#nxD nd-mon.brewer{height:52%}
+/* ---------- Phase 6: Gauntlet result card ---------- */
+nd-gx,nd-gh,nd-gi,nd-gt,nd-gms,nd-gm,nd-gs,nd-gb,nd-gc,nd-gk,nd-gr,nd-gbt{display:block}
+nd-gx{position:relative;width:min(100%,360px);padding:0 0 16px;border-radius:22px;overflow:hidden;text-align:center;color:#f6ead0;font-family:Georgia,serif;
+ background:radial-gradient(ellipse at 50% 0,rgba(255,200,110,.16),transparent 60%),linear-gradient(180deg,#2a1c10,#120a06);
+ box-shadow:0 0 0 2px #d8a84a,0 0 0 6px #1a0f06,0 20px 60px rgba(0,0,0,.7);animation:gxIn .45s cubic-bezier(.3,1.4,.5,1)}
+nd-rres.lose nd-gx{background:radial-gradient(ellipse at 50% 0,rgba(255,80,60,.14),transparent 60%),linear-gradient(180deg,#24120e,#0e0706)}
+@keyframes gxIn{from{scale:.7;opacity:0}}
+nd-gh{padding:16px 12px 12px;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent);border-bottom:1px solid rgba(216,168,74,.35)}
+nd-gi{font-size:2.2rem;line-height:1;filter:drop-shadow(0 0 12px rgba(255,200,90,.6));animation:gxBob 2s ease-in-out infinite}
+@keyframes gxBob{50%{translate:0 -4px}}
+nd-gt{margin-top:6px;font-size:1.3rem;font-weight:900;letter-spacing:.1em;color:#ffd47a;text-shadow:0 2px 0 #000,0 0 14px rgba(255,190,90,.45)}
+nd-rres.lose nd-gt{color:#ffb4a0}
+nd-gms{display:flex;justify-content:center;gap:6px;padding:16px 10px 8px}
+nd-gm{position:relative;width:58px;aspect-ratio:1;border-radius:50%;opacity:0;animation:gxPop .4s var(--d) cubic-bezier(.3,1.6,.5,1) forwards;
+ background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--ac) 45%,#2a1a0e),#120a06 75%);box-shadow:0 0 0 2.5px var(--ac),0 0 0 4.5px #0a0603,0 4px 10px rgba(0,0,0,.6)}
+@keyframes gxPop{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
+nd-gs{position:absolute;inset:4px;border-radius:50%;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+nd-gs nd-sprite{display:block;height:118%!important;width:auto;max-width:none;flex:none;margin-bottom:-14%;translate:none!important;background-repeat:no-repeat}
+nd-gm.next{box-shadow:0 0 0 2.5px #4a3a2a,0 0 0 4.5px #0a0603;background:#140c07}
+nd-gm.next nd-gs{filter:brightness(0) opacity(.55)}
+nd-gm.lost{box-shadow:0 0 0 2.5px #ff4a3a,0 0 0 4.5px #0a0603,0 0 16px rgba(255,60,40,.6)}
+nd-gm.lost nd-gs{filter:saturate(.5) brightness(.8)}
+nd-gb{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;font:900 .8rem/22px system-ui,sans-serif;color:#fff;background:#3a2a1a;box-shadow:0 0 0 2px #0a0603}
+nd-gm.won nd-gb{background:#3ab34a;animation:gxStamp .35s calc(var(--d) + .35s) cubic-bezier(.3,1.8,.5,1) both}
+nd-gm.lost nd-gb{background:#d8341f;font-size:.7rem}
+nd-gm.next nd-gb{color:#aa9a80}
+@keyframes gxStamp{from{scale:2.2;opacity:0}to{scale:1;opacity:1}}
+nd-gc{display:flex;gap:8px;padding:8px 14px}
+nd-gk{flex:1;padding:8px 4px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(216,168,74,.4)}
+nd-gk small{display:block;font:800 .58rem/1 system-ui,sans-serif;letter-spacing:.2em;opacity:.7}
+nd-gk b{display:block;margin-top:3px;font-size:1.35rem;color:#ffe2a0}
+nd-gk.nb{border-color:#7be04a;box-shadow:0 0 12px rgba(123,224,74,.35)}nd-gk.nb small{color:#7be04a;opacity:1}
+nd-gr{margin:6px 14px 0;padding:7px 10px;border-radius:12px;font:700 .78rem/1.3 system-ui,sans-serif;background:rgba(255,255,255,.05);opacity:.85}
+nd-gr.pay{font-size:1rem;opacity:1;background:rgba(255,200,90,.12);box-shadow:inset 0 0 0 1px rgba(255,200,90,.45)}nd-gr b{color:#ffe2a0}
+nd-gbt{display:flex;gap:8px;padding:14px 14px 0}
+nd-gbt button{min-width:0;width:auto;margin:0;padding:13px 6px;border-radius:14px;font:900 .95rem/1 Georgia,serif;letter-spacing:.1em;white-space:nowrap}
+nd-gbt button[data-r=again]{flex:1.6;color:#2a1604;background:linear-gradient(180deg,#fff0b8,#f0c25a 45%,#c98a1e);border:2px solid #fff2c8;box-shadow:0 4px 0 #4a2a04,0 6px 14px rgba(0,0,0,.5)}
+nd-gbt button[data-r=close]{flex:1;color:#ffe2a0;background:linear-gradient(180deg,#3a2a1a,#1c140e);border:2px solid #6a5238;box-shadow:0 4px 0 #0a0603}
+@media (prefers-reduced-motion:reduce){nd-gx,nd-gm,nd-gi,nd-gm.won nd-gb{animation:none;opacity:1}}

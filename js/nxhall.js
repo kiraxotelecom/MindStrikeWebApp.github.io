@@ -1,5 +1,5 @@
 /* MindStrike 2 Nexus — Hall of Glory with a high-score table per game (2.0.8).
-   Tabs: each match type (top 5 from ms_lbm, old ms_lb entries sorted in by their label once), The Gauntlet (PRO.rush.best)
+   Tabs: each match type (top 5 from ms_lbm, old ms_lb entries sorted in by their label once), Boss Blitz (PRO.rush.best)
    and every mini game's own best (PRO.mg[key].b). Wraps the game's lbShow(). */
 (function(){
 const doc=document,$=s=>doc.querySelector(s);
@@ -18,13 +18,13 @@ const medal=i=>['🥇','🥈','🥉','IV','V'][i]||'';
 function rows(list,empty){return list.length?list.map((e,i)=>`<nx-hr class="${i<3?'top':''}"><nx-hm>${medal(i)}</nx-hm><nx-hn><b>${esc(e.n||'UNKNOWN')}</b><small>${esc(e.d||'')}</small></nx-hn><nx-hs>${esc(e.s)}<small>${esc(e.u||'pts')}</small></nx-hs></nx-hr>`).join(''):`<nx-he>${empty}</nx-he>`}
 function body(){const P=g('PRO')||{};
  if(MODES.some(m=>m[0]===tab)){const L=LSg('ms_lbm',{}),m=MODES.find(x=>x[0]===tab);return rows(L[tab]||[],`No ${m[2].toLowerCase()} champions yet. Win one to claim the top spot!`)}
- if(tab==='gaunt'){const b=(P.rush&&P.rush.best)||{k:0,t:0};if(!b.k)return `<nx-he>No Gauntlet run yet. Find it in Mini Games.</nx-he>`;
+ if(tab==='gaunt'){const b=(P.rush&&P.rush.best)||{k:0,t:0};if(!b.k)return `<nx-he>No Boss Blitz run yet. Find it in Mini Games.</nx-he>`;
   const t=b.t?`${Math.floor(b.t/60)}:${String(b.t%60).padStart(2,'0')}`:'';return rows([{n:(g('S')&&g('S').n1)||'YOU',d:t?'Best time '+t:'',s:b.k+'/5',u:'bosses'}],'')}
- const MI=g('MINI')||[],mg=P.mg||{},list=MI.filter(x=>mg[x.k]&&mg[x.k].b>0).map(x=>({n:(x.e?x.e+' ':'')+String(x.n||x.k).replace(/^★\s*/,''),d:(mg[x.k].p||0)+' plays',s:mg[x.k].b,u:'best'}));
+ const MI=g('MINI')||[],mg=P.mg||{},list=MI.filter(x=>!x.hid&&mg[x.k]&&mg[x.k].b>0).map(x=>({n:(x.e?x.e+' ':'')+String(x.n||x.k).replace(/^★\s*/,''),d:(mg[x.k].p||0)+' plays',s:mg[x.k].b,u:'best'}));
  if(mg.kiravault&&mg.kiravault.b>0)list.unshift({n:'🔐 KIRAVAULT',d:(mg.kiravault.p||0)+' plays',s:mg.kiravault.b,u:'best'});
  list.sort((a,b)=>b.s-a.s);return rows(list,'Play a mini game to set your first record.')}
 function show(){migrate();const lb=$('#lb');if(!lb)return;
- const tabs=MODES.map(m=>`<button type="button" data-ht="${m[0]}" class="${tab===m[0]?'on':''}">${m[1]} ${m[2]}</button>`).join('')+`<button type="button" data-ht="gaunt" class="${tab==='gaunt'?'on':''}">⚔️ GAUNTLET</button><button type="button" data-ht="mini" class="${tab==='mini'?'on':''}">🎮 MINI GAMES</button>`;
+ const tabs=MODES.map(m=>`<button type="button" data-ht="${m[0]}" class="${tab===m[0]?'on':''}">${m[1]} ${m[2]}</button>`).join('')+`<button type="button" data-ht="gaunt" class="${tab==='gaunt'?'on':''}">⚔️ BOSS BLITZ</button><button type="button" data-ht="mini" class="${tab==='mini'?'on':''}">🎮 MINI GAMES</button>`;
  lb.innerHTML=`<nx-htabs>${tabs}</nx-htabs><nx-hbody>${body()}</nx-hbody>`;
  const sub=doc.querySelector('#s-hall .bm-sub');if(sub)sub.textContent='Your best in every game.'}
 doc.addEventListener('click',e=>{const b=e.target.closest('#lb [data-ht]');if(!b)return;tab=b.dataset.ht;try{localStorage.setItem('nx_hall_tab',tab)}catch(_){}try{sfx('click')}catch(_){}show()});
