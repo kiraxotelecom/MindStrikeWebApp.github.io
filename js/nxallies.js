@@ -7,9 +7,9 @@ const doc=document,P=()=>Function('return typeof PRO!=="undefined"?PRO:null')();
 const ALLY=[
  {id:'nordic',e:'🪓',n:'THE NORDIC WARRIOR',gold:3000,key:'ally_nordic',fx:'blade',boss:12,strong:['zombie','troll','chomper','crus'],d:'A fearless warrior from the frozen north. Charges in and cuts down ground monsters.',vs:'Strong against: Zombie, Troll Guard, Big-Mouth, Crusader'},
  {id:'elf',e:'🏹',n:'THE ELF ARCHER',gold:3500,key:'ally_elf',fx:'arrows',boss:11,strong:['bats','bug','skel'],d:'A sharp-eyed archer. Shoots flying monsters out of the air.',vs:'Strong against: Bat Swarm, Blood Bug, Skeleton'},
- {id:'fairy',e:'🧚',n:'THE FAIRY',gold:4000,key:'minion_fairy1',fx:'magic',boss:8,heal:6,strong:['sprite','reaper'],d:'A bright fairy. Her magic orb also heals Aris a little.',vs:'Strong against: Dark Sprite, Reaper · heals Aris every attack'},
+ {id:'fairy',e:'🧚',n:'THE FAIRY',gold:4000,key:'minion_fairy1',fx:'magic',boss:8,heal:6,strong:['sprite','reaper','mage'],d:'A bright fairy. Her magic orb also heals Aris a little.',vs:'Strong against: Dark Sprite, Reaper · heals Aris every attack'},
  {id:'ranger',e:'🌿',n:'THE JUNGLE RANGER',gold:4500,key:'ally_ranger',fx:'arrows',boss:11,strong:['mino','zombie','reaper'],d:'A camouflaged hunter. Her trap-arrows stop charging beasts.',vs:'Strong against: Minotaur, Zombie, Reaper'},
- {id:'mage',e:'⚡',n:'THE STORM MAGE',gold:6000,key:'ally_mage',fx:'fire',boss:10,splash:1,strong:['bats','bug','sprite','chomper'],d:'A storm mage. Her blast hits the monster AND the boss.',vs:'Strong against: most monsters · always hits the boss too'}];
+ {id:'mage',e:'⚡',n:'THE STORM MAGE',gold:6000,key:'ally_mage',fx:'fire',boss:10,splash:1,strong:['bats','bug','sprite','chomper','brewer'],d:'A storm mage. Her blast hits the monster AND the boss.',vs:'Strong against: most monsters · always hits the boss too'}];
 const byId=id=>ALLY.find(a=>a.id===id)||ALLY[0];
 function st(){const p=P();if(!p)return{own:{},eq:''};const a=p.ally||(p.ally={own:{},eq:''});a.own=a.own||{};return a}
 const save=()=>{try{Function('LS.set("ms_pro",PRO)')()}catch(e){}};

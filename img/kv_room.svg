@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 328" preserveAspectRatio="xMidYMid slice">
+<!-- KiraVault room (Phase 6): steel treasury wall with deposit lockers, round vault opening full of gold, marble floor, warm spotlights -->
+<defs>
+ <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a3a"/><stop offset=".55" stop-color="#22374b"/><stop offset="1" stop-color="#132131"/></linearGradient>
+ <linearGradient id="pan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a5168"/><stop offset=".5" stop-color="#2a3d52"/><stop offset="1" stop-color="#1c2b3b"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".45" stop-color="#e2a92a"/><stop offset="1" stop-color="#8a5a0c"/></linearGradient>
+ <linearGradient id="lock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9c4cf"/><stop offset=".5" stop-color="#7d8b99"/><stop offset="1" stop-color="#4b5866"/></linearGradient>
+ <radialGradient id="hole" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#ffd76a"/><stop offset=".35" stop-color="#b9761a"/><stop offset=".75" stop-color="#3a2208"/><stop offset="1" stop-color="#120a03"/></radialGradient>
+ <radialGradient id="spot" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff2c0" stop-opacity=".55"/><stop offset=".6" stop-color="#ffd27a" stop-opacity=".08"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e2d2"/><stop offset="1" stop-color="#9c907a"/></linearGradient>
+ <linearGradient id="refl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <radialGradient id="coin" cx=".35" cy=".3"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#f0b830"/><stop offset="1" stop-color="#9a6410"/></radialGradient>
+ <pattern id="boxes" width="22" height="20" patternUnits="userSpaceOnUse">
+  <rect x="1" y="1" width="20" height="18" rx="1.5" fill="url(#lock)" stroke="#2a3644" stroke-width="1"/>
+  <rect x="7" y="4" width="8" height="3" rx=".8" fill="url(#gold)"/>
+  <circle cx="11" cy="12.5" r="2.2" fill="#2a3644"/><rect x="10.4" y="12.5" width="1.2" height="3" fill="#2a3644"/>
+ </pattern>
+ <pattern id="tiles" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="scale(1 .45)">
+  <rect width="40" height="40" fill="url(#floor)"/><rect width="20" height="20" fill="#3a2d22" opacity=".55"/><rect x="20" y="20" width="20" height="20" fill="#3a2d22" opacity=".55"/>
+ </pattern>
+</defs>
+<rect width="400" height="328" fill="url(#wall)"/>
+<!-- back wall panels with gold trim -->
+<g stroke="#c99a3a" stroke-width="1.4" fill="url(#pan)" opacity=".95">
+ <rect x="8" y="10" width="384" height="244" rx="6" fill="none" stroke-width="2"/>
+</g>
+<!-- deposit locker walls left/right -->
+<rect x="12" y="16" width="88" height="234" fill="url(#boxes)"/>
+<rect x="300" y="16" width="88" height="234" fill="url(#boxes)"/>
+<rect x="12" y="16" width="88" height="234" fill="none" stroke="#c99a3a" stroke-width="2"/>
+<rect x="300" y="16" width="88" height="234" fill="none" stroke="#c99a3a" stroke-width="2"/>
+<!-- locker shine -->
+<rect x="12" y="16" width="88" height="234" fill="url(#refl)" opacity=".25"/>
+<rect x="300" y="16" width="88" height="234" fill="url(#refl)" opacity=".25"/>
+<!-- open locker with gems on each side -->
+<rect x="35" y="116" width="20" height="18" fill="#140c04"/><circle cx="41" cy="128" r="3.4" fill="#e04a6a"/><circle cx="48" cy="129" r="3" fill="#4ad0ff"/><circle cx="45" cy="124" r="2.6" fill="#7aff8a"/>
+<rect x="345" y="76" width="20" height="18" fill="#140c04"/><circle cx="351" cy="88" r="3.2" fill="url(#coin)"/><circle cx="358" cy="88" r="3.2" fill="url(#coin)"/><circle cx="355" cy="83" r="3" fill="#b06aff"/>
+<!-- central vault opening: deep rings and gold inside (shows when the door swings open) -->
+<circle cx="200" cy="164" r="158" fill="#0d1620"/>
+<circle cx="200" cy="164" r="150" fill="none" stroke="#5d6a78" stroke-width="10"/>
+<circle cx="200" cy="164" r="150" fill="none" stroke="#c99a3a" stroke-width="2"/>
+<circle cx="200" cy="164" r="138" fill="url(#hole)"/>
+<circle cx="200" cy="164" r="112" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="8"/>
+<circle cx="200" cy="164" r="84" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="6"/>
+<!-- gold piles inside the vault -->
+<g>
+ <path d="M110 250 Q150 196 200 204 Q252 196 292 250 Z" fill="url(#gold)"/>
+ <g fill="url(#coin)" stroke="#7a4a06" stroke-width=".8">
+  <ellipse cx="150" cy="232" rx="9" ry="5"/><ellipse cx="170" cy="220" rx="9" ry="5"/><ellipse cx="200" cy="212" rx="9" ry="5"/><ellipse cx="228" cy="221" rx="9" ry="5"/><ellipse cx="252" cy="234" rx="9" ry="5"/>
+  <ellipse cx="186" cy="236" rx="9" ry="5"/><ellipse cx="216" cy="238" rx="9" ry="5"/><ellipse cx="135" cy="246" rx="9" ry="5"/><ellipse cx="266" cy="246" rx="9" ry="5"/>
+ </g>
+ <g stroke="#7a4a06" stroke-width=".8"><path d="M150 200 h26 l6 10 h-38 z" fill="url(#gold)"/><path d="M220 196 h26 l6 10 h-38 z" fill="url(#gold)"/><path d="M186 186 h26 l6 10 h-38 z" fill="url(#gold)"/></g>
+ <path d="M172 170 l8 -10 h14 l8 10 l-15 16 z" fill="#4ad0ff" stroke="#fff" stroke-width=".8" opacity=".9"/>
+ <path d="M216 176 l6 -8 h10 l6 8 l-11 12 z" fill="#e04a6a" stroke="#fff" stroke-width=".8" opacity=".9"/>
+</g>
+<!-- sparkles -->
+<g fill="#fff8d0"><path d="M150 150 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z"/><path d="M252 128 l1.5 4.5 l4.5 1.5 l-4.5 1.5 l-1.5 4.5 l-1.5 -4.5 l-4.5 -1.5 l4.5 -1.5z"/><path d="M232 200 l1.5 4.5 l4.5 1.5 l-4.5 1.5 l-1.5 4.5 l-1.5 -4.5 l-4.5 -1.5 l4.5 -1.5z"/></g>
+<!-- marble floor -->
+<rect x="0" y="254" width="400" height="74" fill="url(#tiles)"/>
+<rect x="0" y="254" width="400" height="74" fill="url(#refl)" opacity=".35"/>
+<rect x="0" y="252" width="400" height="5" fill="url(#gold)"/>
+<!-- velvet rope stanchions -->
+<g>
+ <path d="M30 278 Q60 296 90 278" fill="none" stroke="#b0123a" stroke-width="5" stroke-linecap="round"/>
+ <path d="M310 278 Q340 296 370 278" fill="none" stroke="#b0123a" stroke-width="5" stroke-linecap="round"/>
+ <g fill="url(#gold)" stroke="#6a4206" stroke-width="1"><rect x="26" y="272" width="8" height="40" rx="3"/><rect x="86" y="272" width="8" height="40" rx="3"/><rect x="306" y="272" width="8" height="40" rx="3"/><rect x="366" y="272" width="8" height="40" rx="3"/>
+  <circle cx="30" cy="271" r="6"/><circle cx="90" cy="271" r="6"/><circle cx="310" cy="271" r="6"/><circle cx="370" cy="271" r="6"/>
+  <ellipse cx="30" cy="313" rx="11" ry="4"/><ellipse cx="90" cy="313" rx="11" ry="4"/><ellipse cx="310" cy="313" rx="11" ry="4"/><ellipse cx="370" cy="313" rx="11" ry="4"/></g>
+</g>
+<!-- coin heaps on the floor -->
+<g fill="url(#coin)" stroke="#7a4a06" stroke-width=".8">
+ <ellipse cx="54" cy="318" rx="10" ry="4"/><ellipse cx="66" cy="314" rx="10" ry="4"/><ellipse cx="60" cy="309" rx="10" ry="4"/>
+ <ellipse cx="336" cy="318" rx="10" ry="4"/><ellipse cx="348" cy="314" rx="10" ry="4"/><ellipse cx="342" cy="309" rx="10" ry="4"/>
+</g>
+<!-- spotlights -->
+<g><rect x="44" y="4" width="24" height="8" rx="3" fill="url(#gold)"/><rect x="332" y="4" width="24" height="8" rx="3" fill="url(#gold)"/></g>
+<path d="M44 12 L0 328 L130 328 L68 12 Z" fill="url(#spot)"/>
+<path d="M332 12 L270 328 L400 328 L356 12 Z" fill="url(#spot)"/>
+<!-- soft vignette -->
+<radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+<rect width="400" height="328" fill="url(#vig)"/>
+</svg>

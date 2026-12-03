@@ -21,10 +21,15 @@ function pick(){const on=id=>{const e=doc.getElementById(id);return !!(e&&e.clas
  if(want){if(cur()!==M[want]){play(want);mine=want}}else if(mine){if(cur()===M[mine])play('theme');mine=''}}
 setInterval(pick,700);
 /* sound effects: small pools so quick hits can overlap */
-const SFX={hit:['audio/sfx_hit1.m4a','audio/sfx_hit2.m4a'],swing:['audio/sfx_swing1.m4a','audio/sfx_swing2.m4a'],poof:['audio/sfx_poof.m4a']};
+const SFX={hit:['audio/sfx_hit1.m4a','audio/sfx_hit2.m4a'],swing:['audio/sfx_swing1.m4a','audio/sfx_swing2.m4a'],poof:['audio/sfx_poof.m4a'],
+ /* Phase 6 voices (Envato): boss laugh/hurt/defeat, monster growl/bite, Aris attack shouts */
+ boss_laugh:['audio/vo_boss_laugh.m4a'],boss_hurt:['audio/vo_boss_hurt1.m4a','audio/vo_boss_hurt2.m4a','audio/vo_boss_hurt3.m4a'],boss_die:['audio/vo_boss_die1.m4a','audio/vo_boss_die2.m4a'],
+ mon_growl:['audio/vo_mon_growl1.m4a','audio/vo_mon_growl2.m4a'],mon_bite:['audio/vo_mon_bite.m4a'],aris_atk:['audio/vo_aris_atk.m4a'],aris_grunt:['audio/vo_aris_grunt.m4a']};
 const pool={};
 function sfx(k,vol){const s=S();if(s.mute)return;const L=SFX[k];if(!L)return;const src=L[Math.floor(Math.random()*L.length)];pool[src]=pool[src]||[];
  let a=pool[src].find(x=>x.paused||x.ended);if(!a){if(pool[src].length>=3)a=pool[src][0];else{a=new Audio(src);pool[src].push(a)}}
  try{a.currentTime=0;a.volume=Math.max(0,Math.min(1,(s.sfx==null?.7:s.sfx)*(vol||1)));a.play().catch(()=>{})}catch(e){}}
-window.NXSFX={play:sfx};
+/* voices never pile up: one voice at a time, at least 700 ms apart */
+let vT=0;function voice(k,vol){const n=Date.now();if(n-vT<700)return;vT=n;sfx(k,vol)}
+window.NXSFX={play:sfx,voice};
 })();

@@ -19,14 +19,16 @@ const X_=()=>g('X');
 const scr=$('#s-mg');if(!scr||!window.NXSP)return;
 const WORLD=['roman','samurai','gold','jungle','cyber','buganda','ice','astral','elementa','atlantis'];
 const BOSS=['tw_p3','tw_p2'].concat(WORLD);
-const SUR=[['dark',7],['shift',7],['treasure',7],['mirror',5]];
+const SUR=[['dark',7],['shift',7],['treasure',7],['mirror',5],['double',6],['armory',4]];
 const CHEST=f=>20+Math.min(80,f);
 const hash=f=>{let h=Math.imul(f^0x5bd1e995,0x27d4eb2d);h^=h>>>15;h=Math.imul(h,0x85ebca6b);h^=h>>>13;return (h>>>0)%100};
 /* ---------- stage ---------- */
 const st=doc.createElement('nx-tws');
 st.innerHTML=`<nx-twfls></nx-twfls><nx-twtq></nx-twtq><nx-twa></nx-twa><nx-twg><nx-twhp><i></i></nx-twhp><nx-twgs></nx-twgs><nx-twgn></nx-twgn></nx-twg><nx-twch><img src="img/chests/chest1_closed.webp" alt=""></nx-twch><nx-twtag></nx-twtag><nx-twdk></nx-twdk><nx-twtr></nx-twtr><nx-twahit></nx-twahit>`;
+st.insertAdjacentHTML('beforeend','<nx-twg2><nx-twgs></nx-twgs></nx-twg2><nx-twsw><img src="img/col/col_sword7.webp" alt=""></nx-twsw>');
 const anchor=$('#mgRange');(anchor||scr.firstChild).before(st);
 const TR=st.querySelector('nx-twtr'),FLS=st.querySelector('nx-twfls'),TQ=st.querySelector('nx-twtq'),A=st.querySelector('nx-twa'),GU=st.querySelector('nx-twg'),GS=st.querySelector('nx-twgs'),GN=st.querySelector('nx-twgn'),HP=st.querySelector('nx-twhp i'),CH=st.querySelector('nx-twch'),TAG=st.querySelector('nx-twtag');
+const G2=st.querySelector('nx-twg2'),GS2=G2.querySelector('nx-twgs'),SWS=st.querySelector('nx-twsw');let SG2=null;
 let SA=null,aKey='',SG=null,gKey='',shown=-1,busyAnim=0,pendingF=0;
 const zone=f=>{try{return twZi(f)}catch(e){return 0}};
 /* every 10 floors a new room (2.0.10): picture from img/arenas, name on the floor sign; the cycle repeats every 100 floors */
@@ -41,8 +43,9 @@ function torches(){const x=X_();if(!x||x.ev){TQ.innerHTML='';return}let n=5,N=5;
 const big=x=>{const t=x&&x.tw;return !!(t&&!x.ev&&(t.b||t.n==='TITAN'||t.n==='GUARDIAN'))};
 /* 2.0.17: more monsters in the tower: the chibi monsters join normal floors, and guardians (every 10th floor) use the big
    saved characters (trolls, retired wizards, crusader, minotaur) as well as the tower monsters */
-const MINI_POOL=['tw_m1','tw_m2','tw_m3','tw_m4','tw_m5','tw_m6','tw_m7','tw_m8','tw_m9','tw_m10','mon_zombie','mon_skel','mon_crus','mon_reaper','mon_mino'];
-const GUARD_POOL=['troll_green','tw_m6','wiz_ice','mon_crus','troll_brown','tw_m9','wiz_astral','mon_mino','troll_grey','tw_m3'];
+const MINI_POOL=['tw_m1','tw_m2','tw_m3','tw_m4','tw_m5','tw_m6','tw_m7','tw_m8','tw_m9','tw_m10','mon_zombie','mon_skel','mon_crus','mon_reaper','mon_mino',
+ 'mon_zombie2','mon_zombie3','mon_skel2','mon_skel3','mon_necro2','mon_necro3','mon_oracle1','mon_oracle2','mon_alch2','mon_alch3','mon_reaper2','mon_reaper3'];
+const GUARD_POOL=['troll_green','tw_m6','wiz_ice','mon_crus','troll_brown','tw_m9','wiz_astral','mon_mino','troll_grey','tw_m3','mon_crus1','mon_mino3','mon_crus3','mon_oracle2','mon_reaper3'];
 const has=k=>window.NXSP&&NXSP.has(k);
 function guardKey(x){if(!x)return'';const t=x.tw,f=x.f;if(big(x)){if(t.b)return BOSS[(Math.round(f/100)-1)%BOSS.length];if(t.n==='TITAN')return WORLD[(Math.round(f/50)-1)%WORLD.length];
   const gk=GUARD_POOL[(Math.round(f/10)-1)%GUARD_POOL.length];return has(gk)?gk:'tw_m'+((Math.round(f/10)-1)%10+1)}
@@ -52,12 +55,15 @@ function guard(x){const k=guardKey(x);GU.classList.toggle('on',!!k);GU.classList
  if(k!==gKey||!GS.firstChild){gKey=k;SG=NXSP.has(k)?NXSP.mount(GS,k):null}else if(SG)SG.play('idle');
  GN.textContent=!big(x)?'':x.tw.b?x.tw.n:x.tw.n==='TITAN'?'🗿 TITAN':'👹 GUARDIAN';hp(x)}
 function hp(x){if(!GU.classList.contains('on'))return;const r=Math.max(1,(x.kHi-x.kLo+1)||1),r0=Math.max(2,x.R0||r),v=Math.max(.06,Math.min(1,Math.log2(r)/Math.log2(r0),1-(x.gd||0)));HP.style.width=(v*100).toFixed(0)+'%'}
-function tag(x){const t=x.tw,s=x.sur,L=[];if(s==='dark')L.push('🌑 DARK FLOOR');if(s==='shift')L.push('🌀 SHIFTING FLOOR');if(s==='treasure')L.push('💰 TREASURE FLOOR');if(s==='mirror')L.push('🪞 MIRROR FLOOR');
+function tag(x){const t=x.tw,s=x.sur,L=[];if(s==='dark')L.push('🌑 DARK FLOOR');if(s==='shift')L.push('🌀 SHIFTING FLOOR');if(s==='treasure')L.push('💰 TREASURE FLOOR');if(s==='mirror')L.push('🪞 MIRROR FLOOR');if(s==='double')L.push('👹👹 DOUBLE TROUBLE');if(s==='armory')L.push('⚔️ ARMORY');
  if(t&&!big(x))L.push(t.e+' '+t.n);TAG.textContent=L.join(' · ');TAG.classList.toggle('on',!!L.length)}
 function render(f){const x=X_();if(!x)return;aris();torches();
  if(shown!==f){FLS.innerHTML='';FLS.appendChild(floorEl(f));shown=f}
  guard(x);tag(x);CH.classList.toggle('on',x.sur==='treasure'&&x.nwF);CH.classList.remove('open');{const ci=CH.querySelector('img');if(ci)ci.src='img/chests/chest1_closed.webp'}st.dataset.sur=x.sur||'';
+ twin(x);SWS.classList.toggle('on',x.sur==='armory'&&!!x.nwF);
  if(SA)SA.play('idle')}
+function twin(x){const on=x.sur==='double'&&GU.classList.contains('on');G2.classList.toggle('on',on);G2.classList.remove('dead');if(!on)return;
+ const pool=MINI_POOL.filter(k=>has(k)&&k!==gKey),k=pool[hash(x.f*11+5)%pool.length]||'tw_m2';SG2=NXSP.mount(GS2,k);SG2&&SG2.play('idle',{loop:true})}
 /* Aris's health = tries left: one segment per try, shown above her. Held while a hit is playing so the bar drops when the shot lands */
 let trKey='',hold=0;function tries(force){if(hold&&!force)return;const x=X_();if(!x||x.k!=='tower'||!x.maxA){TR.innerHTML='';trKey='';return}const left=Math.max(0,x.maxA-x.att),tot=x.maxA,k=left+'/'+tot;if(k===trKey)return;trKey=k;
  TR.classList.toggle('low',left<=1);TR.innerHTML=`<nx-trb>${tot>12?`<i class="on" style="flex:${left}"></i><i style="flex:${tot-left}"></i>`:Array.from({length:tot},(_,i)=>`<i class="${i<left?'on':''}"></i>`).join('')}</nx-trb><b>${left}</b>`}
@@ -66,8 +72,16 @@ function vis(){const x=X_(),on=!!(x&&x.k==='tower'&&!x.intro&&!x.rest&&scr.class
 setInterval(()=>{if(vis())tries()},200);
 /* ---------- animations ---------- */
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* Phase 6: FINAL BLOWS. Clearing a guarded floor plays one of four finishers (picked by floor number):
+   spin slash · sky leap with a shockwave · triple slash · star burst */
+const FIN=['spin','leap','triple','star'];
+async function finisher(x){const k=FIN[hash(x.f*5+1)%FIN.length];if(RM()){await wait(200);return}const f=doc.createElement('nx-twfin');f.className=k;
+ f.innerHTML=k==='triple'?'<i></i><i></i><i></i>':k==='star'?'<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>':'<i></i>';st.appendChild(f);setTimeout(()=>f.remove(),1100);
+ if(k==='leap')A.animate([{translate:'-50% 0'},{translate:'-30% -70%',offset:.45},{translate:'-50% 0'}],{duration:620,easing:'ease-in-out'});
+ if(k==='spin')A.animate([{rotate:'0deg'},{rotate:'360deg'}],{duration:480,easing:'ease-out'});
+ await wait(k==='leap'?560:340);st.animate([{translate:'0 0'},{translate:'0 5px'},{translate:'0 0'}],{duration:260});try{NXSFX.play('hit',1)}catch(e){}}
 async function climb(){const x=X_();if(!x)return;busyAnim=1;try{
- hold=0;st.classList.add('anim');if(GU.classList.contains('on')){SA&&SA.play('attack',{rate:1.5});const z=doc.createElement('nx-twzap');z.className='l2';st.appendChild(z);setTimeout(()=>z.remove(),480);await wait(300);bub('💥','hot');GU.classList.add('dead');SG&&SG.play('die',{hold:true})}
+ hold=0;st.classList.add('anim');if(GU.classList.contains('on')){SA&&SA.play('attack',{rate:1.5});try{NXSFX.voice('aris_atk',.9)}catch(e){}await finisher(x);bub('💥','hot');GU.classList.add('dead');if(G2.classList.contains('on')){G2.classList.add('dead');SG2&&SG2.play('die',{hold:true})}try{if(GU.classList.contains('boss')||GU.classList.contains('titan'))NXSFX.play('boss_die');else NXSFX.play('poof')}catch(e){}SG&&SG.play('die',{hold:true})}
  if(CH.classList.contains('on')){CH.classList.add('open');const ci=CH.querySelector('img');if(ci)ci.src='img/chests/chest1_full.webp'}
  await wait(GU.classList.contains('on')?380:120);
  /* 2.0.10: no stairs. A fairy flies down, lifts Aris out of the top of the room and sets her down on the next floor.
@@ -87,7 +101,7 @@ async function climb(){const x=X_();if(!x)return;busyAnim=1;try{
  if(F){F.getAnimations().forEach(a=>a.commitStyles&&a.commitStyles());F.getAnimations().forEach(a=>a.cancel());F.animate([{left:F.style.left,bottom:fb+'px',opacity:1},{left:'-10%',bottom:(h+10)+'px',opacity:.6}],{duration:600,easing:'ease-in',fill:'forwards'}).onfinish=()=>F.remove()}
  A.getAnimations().forEach(a=>a.cancel());A.style.opacity='';SA&&SA.play('idle');
  }catch(e){}st.classList.remove('anim');busyAnim=0;trKey='';if(pendingF){const f=pendingF;pendingF=0;render(f)}}
-async function fall(){const x=X_();if(!x)return;busyAnim=1;hold=1;try{
+async function fall(){const x=X_();if(!x)return;busyAnim=1;hold=1;try{try{if(GU.classList.contains('on'))setTimeout(()=>NXSFX.voice(GU.classList.contains('minion')?'mon_growl':'boss_laugh',.85),250)}catch(e){}
  await wait(250);await shoot();ouch(1);trKey='';tries(true);await wait(250);st.classList.add('anim');
  SA&&SA.play('hurt',{rate:1.2});const lit=TQ.querySelectorAll('i.on'),last=lit[lit.length-1];
  await wait(300);
@@ -115,7 +129,17 @@ function hit(g,free){const x=X_();if(!x)return;SA&&SA.play('attack',{rate:1.5});
   if(SG&&SG.meta.a.hurt)SG.play('hurt');if(bg){bub('OUCH!','hot');try{st.animate([{translate:'0 0'},{translate:'-4px 2px'},{translate:'3px -2px'},{translate:'0 0'}],{duration:260})}catch(e){}}hp(x)},lvl===0?300:230);
  setTimeout(async()=>{const y=X_();if(!y||y.k!=='tower'||y.f!==x.f){hold=0;return}
   if(free){bub('🎁 FREE!','free',AH);hold=0;tries(true);return}
-  await shoot();ouch(1);hold=0;tries(true)},lvl===0?820:700)}
+  if(lvl===0)await heavy();else await shoot();ouch(1);hold=0;tries(true)},lvl===0?820:700)}
+/* Phase 6: a far-off guess (more than a quarter of the range away) earns a HEAVY attack: the monster charges and slams Aris,
+   the floor shakes. Twin monster on Double Trouble joins in. Same cost (1 try), just a scarier hit. */
+async function heavy(){if(!GU.classList.contains('on'))return;const bigG=!GU.classList.contains('minion');try{NXSFX.voice(bigG?'boss_laugh':'mon_growl',.85)}catch(e){}
+ if(RM()){await shoot();return}SG&&SG.play('run',{loop:true});const dx=-(st.clientWidth*(bigG?.42:.48));
+ const go=GU.animate([{translate:'50% 0'},{translate:`calc(50% + ${dx}px) -4px`,offset:.5},{translate:`calc(50% + ${dx}px) 0`,offset:.62},{translate:'50% 0'}],{duration:900,easing:'ease-in-out'});
+ if(G2.classList.contains('on'))G2.animate([{translate:'0 0'},{translate:`${dx*.8}px -18px`,offset:.55},{translate:'0 0'}],{duration:900,easing:'ease-in-out'});
+ await wait(430);SG&&SG.play('attack',{rate:1.6});const sl=doc.createElement('nx-twslam');st.appendChild(sl);setTimeout(()=>sl.remove(),700);
+ st.animate([{translate:'0 0'},{translate:'-7px 4px'},{translate:'6px -3px'},{translate:'-3px 2px'},{translate:'0 0'}],{duration:380});try{navigator.vibrate&&navigator.vibrate([50,30,50])}catch(e){}
+ A.animate([{translate:'-50% 0'},{translate:'calc(-50% - 22px) -10px'},{translate:'-50% 0'}],{duration:420,easing:'ease-out'});
+ await go.finished.catch(()=>{});SG&&SG.play('idle',{loop:true})}
 /* ---------- relics: glow, shelf, cards ---------- */
 function glow(ids){ids.forEach(id=>{const e=st.querySelector(`nx-twshelf [data-ri="${id}"]`);if(e){e.classList.remove('glow');void e.offsetWidth;e.classList.add('glow')}})}
 function shelf(){const B=$('#mgBoard'),items=[...B.querySelectorAll('[data-ri]')];let s=st.querySelector('nx-twshelf');
@@ -136,8 +160,9 @@ function wrap(name,before,after){const o=window[name];if(typeof o!=='function')r
 wrap('twFloor',null,(pre,args)=>{const x=X_();if(!x||x.k!=='tower')return;const retry=!!args[0];
  x.sur=surprise(x);x.shifted=0;x.gd=0;x.R0=Math.max(1,x.kHi-x.kLo+1);try{x.nwF=!x.ev&&x.f>(twc().hw||0)}catch(e){x.nwF=false}
  if(x.sur==='dark'||x.sur==='shift'||x.sur==='mirror'){x.maxA++;try{mgUpd()}catch(e){}}
+ if(x.sur==='double'&&x.maxA>3){x.maxA--;try{mgUpd()}catch(e){}}
  scr.classList.toggle('nxDark',x.sur==='dark'||x.sur==='mirror');scr.classList.toggle('nxMirror',x.sur==='mirror');
- const T={dark:'🌑 <b>Dark floor</b> · +1 try',shift:'🌀 <b>Shifting floor</b> · +1 try',treasure:x.nwF?'💰 <b>Treasure floor!</b>':'',mirror:'🪞 <b>Mirror floor</b> · hints flipped · +1 try'}[x.sur];if(T)msgPre(T);
+ const T={dark:'🌑 <b>Dark floor</b> · +1 try',shift:'🌀 <b>Shifting floor</b> · +1 try',treasure:x.nwF?'💰 <b>Treasure floor!</b>':'',mirror:'🪞 <b>Mirror floor</b> · hints flipped · +1 try',double:'👹👹 <b>Double trouble!</b> · −1 try · double loot',armory:x.nwF?'⚔️ <b>Armory!</b> A sword waits here':''}[x.sur];if(T)msgPre(T);
  vis();if(busyAnim)pendingF=x.f;else render(x.f);
  const R=x.rel||{},glo=['oracle','digit','prime','halve','head'].filter(id=>R[id]);if(R.combo&&x.cm>0)glo.push('combo');if(glo.length)setTimeout(()=>glow(glo),300)});
 wrap('twFire',function(gs){const x=X_();return x?{f:x.f,s:x.secret,att:x.att,net:x.net,hr:x.hr,g:+gs}:null},(pre)=>{const x=X_();if(!x||!pre||x.k!=='tower')return;
@@ -162,12 +187,64 @@ wrap('twNext',function(){const x=X_();if(!x||x.k!=='tower')return;let nw=false;t
  if(R.combo&&!x.ev&&x.cm>0&&x.cmLit!==x.cm){const need=R.combo>=2?3:5;if(x.cm%need===0){x.cmLit=x.cm;try{const q=twTq(),N=g('TQ_N')||5;if(q.n<N){q.n++;if(q.n>=N)q.t=Date.now();LS.set('ms_pro',PRO);torches();
    const i=TQ.children[q.n-1];if(i){i.classList.add('relit');setTimeout(()=>i.classList.remove('relit'),1200)}glow(['combo']);toast(`🔥 <b>Streak Fire!</b><br><small>${x.cm} floors in a row · a torch relights (${q.n}/${N})</small>`)}}catch(e){}}}
  if(R.lucky&&x.gc===1){x.leap=1;glow(['lucky'])}
+ /* 2.0.18: beaten guardians drop power-ups (first clear only): guardian +1 SCAN or FOCUS (taking turns), Titan +1 of each, named boss +2 of each */
+ if(nw&&big(x)){const t=x.tw;let sc=0,fo=0;if(t.b){sc=2;fo=2}else if(t.n==='TITAN'){sc=1;fo=1}else if(Math.round(x.f/10)%2)sc=1;else fo=1;
+  x.sc=(x.sc||0)+sc;x.fo=(x.fo||0)+fo;try{twSave();twPw()}catch(e){}lootFx(sc,fo)}
+ if(nw&&!x.ev&&x.sur==='double'){x.sc=(x.sc||0)+1;x.fo=(x.fo||0)+1;try{twSave();twPw()}catch(e){}lootFx(1,1)}
+ if(nw&&!x.ev&&(x.sur==='armory'||hash(x.f*13+7)<12)){const id=swDrop();if(id)setTimeout(()=>swReveal(id),1700)}
  climb()},null);
+function lootFx(sc,fo){const items=[];for(let i=0;i<sc;i++)items.push('scan');for(let i=0;i<fo;i++)items.push('focus');
+ items.forEach((k,i)=>setTimeout(()=>{const l=doc.createElement('nx-twloot');l.className=k;l.innerHTML=k==='scan'?'<b>🔍</b><small>+1 SCAN</small>':'<b>🎯</b><small>+1 FOCUS</small>';st.appendChild(l);setTimeout(()=>l.remove(),1300);try{window.NXSFX&&NXSFX.play('poof',.6)}catch(e){}},200+i*260));
+ const m=doc.getElementById('mgMsg');if(m)m.innerHTML=`🎁 <b>Loot!</b> ${sc?`🔍 +${sc} `:''}${fo?`🎯 +${fo}`:''}`}
 /* Lucky Leap: once the next floor is ready, clear it straight away and climb again */
 wrap('twFloor',null,(pre,args)=>{const x=X_();if(!x||x.k!=='tower'||!x.leap)return;x.leap=0;if(args[0]||x.tw||x.drafting)return;
  x.busy=true;try{twPw()}catch(e){}const f=x.f;msgPre(`⚡ <b>LUCKY LEAP!</b> Aris jumps past floor ${f}`);try{burst(['⚡','✨'],16)}catch(e){}
  setTimeout(()=>{const y=X_();if(!y||y.k!=='tower'||y.done||y.f!==f||y.drafting)return;y.lp=0;y.gc=0;try{twNext()}catch(e){}},1500)});
 wrap('twFall',null,()=>{fall()});
+/* Phase 6: COMEBACK CARD. The saved-climb intro becomes a picture card: the room you return to with Aris in it, a big floor number,
+   flame torches, a bar to the next gem floor and short buttons. The long rules sit behind "How it works". Buttons keep data-tw. */
+wrap('twIntro',null,()=>{const x=X_();if(!x||x.k!=='tower'||!x.intro||x.ev)return;const B=$('#mgBoard');if(!B)return;
+ let c,m,q,N=5,w='',ti=null,zi=0,zn='',gem=[10,1];try{c=twc();m=mgm('tower');q=twTq();N=g('TQ_N')||5;w=twTqTxt();ti=twTitle(m.f||0);zi=twZi(c.f);zn=twZn(c.f);gem=twNextGem()}catch(e){return}
+ const f=c.f,fresh=f<=1&&!(m.f>1),R=room(f),ze=(g('TWZ')||[])[zi]||{e:'🗼'},lo=gem[0]-10,pct=Math.max(4,Math.min(100,(f-lo)/10*100));
+ const fl=Array.from({length:N},(_,i)=>`<i class="${i<q.n?'on':''}"></i>`).join('');
+ B.innerHTML=`<nx-twcb>
+  <nx-twcbh style="background-image:url(img/arenas/${R[0]}_bg.webp)"><nx-twcbz>${ze.e} ${zn}</nx-twcbz><nx-twcba></nx-twcba>
+   <nx-twcbf><small>${fresh?'START':'FLOOR'}</small><b>${f}</b><em>${R[1]}</em></nx-twcbf></nx-twcbh>
+  <nx-twcbg><span>💎 +${gem[1]}</span><nx-twcbbar><i style="width:${pct.toFixed(0)}%"></i></nx-twcbbar><span>${gem[0]}</span></nx-twcbg>
+  <nx-twcbs><nx-twcbt title="Torches">${fl}${w&&q.n<N?`<small>+1 in ${w}</small>`:''}</nx-twcbt>
+   <nx-twcbk><small>BEST</small><b>${m.f||0}</b></nx-twcbk><nx-twcbk><small>RANK</small><b id="twRank">${m.f?'…':'—'}</b></nx-twcbk></nx-twcbs>
+  ${ti?`<nx-twcbr>${ti[1]} ${ti[2]}${c.sd>1?` · 📅 ${c.sd} days`:''}</nx-twcbr>`:''}
+  <button data-tw="go" class="nxGo">▶ ${fresh?'START CLIMB':'CONTINUE'}</button>
+  <nx-twcbb><button data-tw="board">🏆 Top</button><button data-tw="swords">⚔️ ${owned().length}/12</button><button data-tw="brag">📤 Brag</button></nx-twcbb>
+  <details><summary>How it works</summary><p>🔥 A fall drops you 1 floor and burns a torch.<br>🏺 A relic every 5 floors. Relics last 60 min, boosts 30.<br>⚠️ Away 3+ min: you keep half (⚓ Anchor protects).</p></details>
+ </nx-twcb>`;
+ try{const P=NXSP.mount(B.querySelector('nx-twcba'),aKey||(()=>{const id=(()=>{try{return NXARM.eq().id}catch(e){return 'tunic'}})();return NXSP.has('aris_'+id)?'aris_'+id:'aris_tunic'})());P&&P.play('idle',{loop:true})}catch(e){}
+ if(m.f)try{evTop('tower').then(a=>{const el=doc.getElementById('twRank');if(el){const t=String(evRtxt(a,m.f)||''),r=t.match(/#\d+/);el.textContent=r?r[0]:'—'}}).catch(()=>{})}catch(e){}
+ if(!RM())B.querySelector('nx-twcbf b').animate([{transform:'scale(.6)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.7},{transform:'scale(1)'}],{duration:600,easing:'ease-out'})});
+
+
+/* ---------- Phase 6: SWORD COLLECTION (PRO.twsw = owned sword numbers 1..12, art img/col/col_swordN.webp, Envato) ----------
+   Drops on NEW floors only: 12% (seeded by floor), always on an ⚔️ Armory floor. Rarer swords drop less often.
+   Collect 4 / 8 / 12 for +1 / +2 / +3 gems. With all 12, a drop gives coins instead. */
+const SW={1:['Sky Blade','c'],2:['Leaf Blade','r'],3:['Shadow Fang','e'],4:['Bone Cleaver','r'],5:['Frost Crystal','l'],6:["Knight's Edge",'r'],7:['Iron Sword','c'],8:['Squire Sword','c'],9:['Ranger Blade','c'],10:['Royal Blade','e'],11:['Trident Blade','r'],12:['Desert Moon','e']};
+const RAR={c:['COMMON',10,'#b9c4cf'],r:['RARE',6,'#4ad0ff'],e:['EPIC',3,'#c07aff'],l:['LEGENDARY',1,'#ffd34a']},SWM=[[4,1],[8,2],[12,3]];
+const owned=()=>{try{return Array.isArray(PRO.twsw)?PRO.twsw:(PRO.twsw=[])}catch(e){return[]}};
+function swDrop(){const o=owned(),left=Object.keys(SW).map(Number).filter(i=>!o.includes(i));
+ if(!left.length){let c=40;try{c=cx(c);PRO.gold+=c;LS.set('ms_pro',PRO);ft('+'+c+' 💰')}catch(e){}return 0}
+ const tot=left.reduce((a,i)=>a+RAR[SW[i][1]][1],0);let r=Math.random()*tot,id=left[0];for(const i of left){r-=RAR[SW[i][1]][1];if(r<=0){id=i;break}}
+ o.push(id);let gem=0;const m=SWM.find(v=>v[0]===o.length);if(m){gem=m[1];try{PRO.gems=(PRO.gems||0)+gem}catch(e){}}try{LS.set('ms_pro',PRO)}catch(e){}swDrop.gem=gem;return id}
+function swReveal(id){const x=X_();if(!x||x.k!=='tower')return;const [n,r]=SW[id],R=RAR[r],c=owned().length,gem=swDrop.gem||0;
+ const ov=doc.createElement('nx-swrev');ov.style.setProperty('--rc',R[2]);ov.className='r'+r;
+ ov.innerHTML=`<nx-swc><nx-swray></nx-swray><img src="img/col/col_sword${id}.webp" alt=""><em>${R[0]}</em><b>${n}</b><small>⚔️ ${c}/12</small>${gem?`<nx-swg>💎 +${gem}</nx-swg>`:''}</nx-swc>`;
+ ov.addEventListener('click',()=>ov.remove());doc.body.appendChild(ov);setTimeout(()=>{if(ov.isConnected)ov.remove()},3600);
+ try{NXSFX.play('poof',.8)}catch(e){}try{burst(r==='l'||r==='e'?['✨','⭐','💎']:['✨','⭐'],r==='l'?30:16)}catch(e){}}
+function swBook(){let ov=doc.getElementById('swBook');if(ov)ov.remove();const o=owned();ov=doc.createElement('nx-swbook');ov.id='swBook';
+ const cells=Object.keys(SW).map(Number).map(i=>{const [n,r]=SW[i],h=o.includes(i);return `<nx-swi class="${h?'has':''}" style="--rc:${RAR[r][2]}"><img src="img/col/col_sword${i}.webp" alt=""><small>${h?n:'?'}</small></nx-swi>`}).join('');
+ const ms=SWM.map(([k,g])=>`<span class="${o.length>=k?'ok':''}">${o.length>=k?'✅':'⚔️'} ${k} → 💎${g}</span>`).join('');
+ ov.innerHTML=`<nx-swbc><b>⚔️ SWORDS ${o.length}/12</b><nx-swgrid>${cells}</nx-swgrid><nx-swms>${ms}</nx-swms><p>New floors · ⚔️ Armory = sure drop</p><button type="button" data-swx="1">CLOSE</button></nx-swbc>`;
+ ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-swx]'))ov.remove()});doc.body.appendChild(ov)}
+window.NXSWORDS={book:swBook,drop:swDrop,reveal:swReveal,owned};
+doc.addEventListener('click',e=>{if(e.target.closest('[data-tw="swords"]')){e.stopPropagation();swBook()}},true);
 wrap('twRelBar',null,()=>{const x=X_();if(x&&x.k==='tower')shelf()});
 wrap('twOffer',null,()=>{const x=X_();if(x&&x.k==='tower')cards()});
 wrap('twBegin',null,()=>{shown=-1;vis()});

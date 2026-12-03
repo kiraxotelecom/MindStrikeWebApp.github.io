@@ -169,7 +169,7 @@ function hud(){const c=D.cur,pa=Math.max(0,D.hp[c]/D.mhp[c]*100),pb=Math.max(0,D
   `<button data-pw="FIN" class="fin ${D.meter>=4?'ready':''}" ${D.meter<4||D.lock?'disabled':''}>⚡<small>FINISHER</small></button>`;
  $('#ndNum').textContent=D.first!=null?`⚡${D.first} · ${D.in||'?'}`:(D.in||'?');
  $('#ndRange').textContent=(D.lo>=D.hi?'ALMOST THERE!':D.hideRange?'??? — ???':`${D.lo} — ${D.hi}`);
- root.querySelectorAll('#ndKeys [data-k]').forEach(b=>b.classList.toggle('frz',b.dataset.k===String(D.frozen)))}
+ root.querySelectorAll('#ndKeys [data-k]').forEach(b=>{b.classList.toggle('frz',b.dataset.k===String(D.frozen));if(/^\d$/.test(b.dataset.k))b.classList.toggle('kx',!kFits(D.in||'',b.dataset.k))})}
 function info(h){$('#ndInfo').innerHTML=h}
 function ann(t,ms){const a=$('#ndAnn');a.textContent=t;a.style.fontSize=t.length>11?'clamp(1.5rem,7.6vw,2.3rem)':t.length>8?'clamp(1.8rem,9vw,2.7rem)':'';a.classList.remove('on');void a.offsetWidth;a.classList.add('on');clearTimeout(a._t);a._t=setTimeout(()=>a.classList.remove('on'),ms)}
 function setPhase(p,quiet){D.ph=p;root.classList.toggle('p2',p>=2);root.classList.toggle('p3',p>=3);try{sceneTo(p-1)}catch(e){}$('#ndPh').textContent=p===1?'PHASE 1':p===2?'PHASE 2 · ENRAGED':'PHASE 3 · LAST STAND';
@@ -213,9 +213,14 @@ function worldMove(){const w=D.w,mv=MOVE[w]||MOVE.roman;if(D.AR.imm&&['ice','gol
   case'jungle':D.hp[D.cur]-=8;try{hit($('#ndA'),1,8,false)}catch(e){}if(D.hp[D.cur]<=0){setTimeout(()=>knocked(D.cur),400)}break;case'elementa':D.burn[D.cur]=3;break}
  try{bmood('smug')}catch(e){}return h}
 function key(k){if(!D||D.lock||D.done)return;if(k==='del')D.in=D.in.slice(0,-1);
- else if(k==='go'){const v=parseInt(D.in,10);if(isNaN(v)||v<D.rlo||v>D.rhi){info(`Enter a number from ${D.rlo} to ${D.rhi}.`);fx('buzz');return}if(D.ds&&D.first==null){D.first=v;D.in='';info(`⚡ <b>DOUBLE STRIKE:</b> <b>${v}</b> is locked in. Now enter your second number.`);try{snd(760,.08,'triangle',.06)}catch(e){}hud();return}
+ else if(k==='go'){const v=parseInt(D.in,10);if(isNaN(v)||v<D.rlo||v>D.rhi){D.in='';hud();kNo(null,true);return}if(D.ds&&D.first==null){D.first=v;D.in='';info(`⚡ <b>DOUBLE STRIKE:</b> <b>${v}</b> is locked in. Now enter your second number.`);try{snd(760,.08,'triangle',.06)}catch(e){}hud();return}
  clearInterval(tmr);if(D.first!=null){const a=D.first,b=v,pick=Math.abs(a-D.sec)<=Math.abs(b-D.sec)?a:b;D.first=null;learn(pick===a?b:a,'p');D.dsMsg=`⚡ ${a} & ${b} → <b>${pick}</b> counts`;resolve(pick);return}resolve(v);return}
- else{if(String(D.frozen)===k){info('❄️ That key is frozen this turn!');fx('buzz');return}if(D.in.length<String(D.rhi).length){D.in+=k;snd(520+(+k)*40,.04)}}hud()}
+ else{if(String(D.frozen)===k){info('❄️ That key is frozen this turn!');fx('buzz');return}if(!kFits(D.in,k)){D.in='';hud();kNo(k);return}D.in+=k;snd(520+(+k)*40,.04)}hud()}
+/* Phase 6: a digit that would pass the range (222 when it is 1–100) is refused on the spot: the key flashes red, the number shakes */
+const kFits=(v,d)=>{const lo=D.rlo||1,hi=D.rhi||0;if(!hi)return v.length<3;if(v===''&&d==='0'&&lo>=1)return false;const t=v+d;return t.length<=String(hi).length&&+t<=hi};
+function kNo(k,range){const b=k?doc.querySelector(`#ndKeys [data-k="${k}"]`):null,n=$('#ndNum');if(b){b.classList.remove('kno');void b.offsetWidth;b.classList.add('kno');setTimeout(()=>b.classList.remove('kno'),450)}
+ if(n){n.animate([{translate:'0 0'},{translate:'-8px 0'},{translate:'7px 0'},{translate:'-4px 0'},{translate:'0 0'}],{duration:320});let t=n.querySelector('nx-kpmax');if(!t){t=doc.createElement('nx-kpmax');n.appendChild(t)}t.textContent=range?D.rlo+'–'+D.rhi:'max '+D.rhi;t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}
+ fx('buzz');vb(30)}
 function power(k){if(!D||D.lock||D.done)return;const p=D.G.pow[D.cur];
  if(k==='COMP'){const op=!doc.querySelector('#nxD nd-cbar');compMenu(op);if(op)compIn();else compOut(1200);try{snd(880,.08,'sine',.05)}catch(e){}hud();return}
  /* 2.0.8: healing potion replaces JAM: instant, does not use a power slot */
@@ -320,14 +325,16 @@ function allyAct(){const A=D.ally,el=doc.querySelector('#nxD nd-ally');if(!A||!e
 /* ---------- MONSTERS: they come to help the boss ---------- */
 const MONS={
  bats:{k:'tw_m3',n:'BAT SWARM',fly:1,kill:'warm',tip:'It keeps biting you until you beat it. A <b>warm</b> guess or better swats it.'},
- zombie:{k:'mon_zombie',n:'ZOMBIE',kill:'hot',tip:'It throws bones as it shambles closer, then bites hard. Stop it with a <b>hot</b> guess.'},
+ zombie:{k:'mon_zombie',sk:['mon_zombie','mon_zombie2','mon_zombie3'],n:'ZOMBIE',kill:'hot',tip:'It throws bones as it shambles closer, then bites hard. Stop it with a <b>hot</b> guess.'},
  bug:{k:'tw_m1',n:'BLOOD BUG',fly:1,kill:'warm',tip:'It drinks your health to heal the boss. A <b>warm</b> guess squashes it.'},
  chomper:{k:'tw_m6',n:'BIG-MOUTH',kill:'hot',tip:'It keeps spitting away your powers. A <b>hot</b> guess chases it off.'},
  troll:{k:'tw_troll2',n:'TROLL GUARD',kill:'hp',hp:34,tip:'It blocks your strikes and slams the ground. Break through its health first.'},
- skel:{k:'mon_skel',n:'SKELETON WARRIOR',kill:'warm',tip:'It hurls bones at you nonstop. A <b>warm</b> guess shatters it.'},
- crus:{k:'mon_crus',n:'SKELETON CRUSADER',kill:'hp',hp:30,tip:'An armoured guard: it blocks your strikes and slashes hard. Break through its health first.'},
- reaper:{k:'mon_reaper',n:'REAPER',kill:'hot',tip:'It reaps a big chunk of your health and gives it to the boss. Only a <b>hot</b> guess banishes it!'},
- mino:{k:'mon_mino',n:'MINOTAUR',kill:'hot',tip:'It charges you again and again with heavy blows. A <b>hot</b> guess stops the charge.'},
+ skel:{k:'mon_skel',sk:['mon_skel','mon_skel2','mon_skel3'],n:'SKELETON WARRIOR',kill:'warm',tip:'It hurls bones at you nonstop. A <b>warm</b> guess shatters it.'},
+ crus:{k:'mon_crus',sk:['mon_crus','mon_crus1','mon_crus3'],n:'SKELETON CRUSADER',kill:'hp',hp:30,tip:'An armoured guard: it blocks your strikes and slashes hard. Break through its health first.'},
+ reaper:{k:'mon_reaper',sk:['mon_reaper','mon_reaper2','mon_reaper3'],n:'REAPER',kill:'hot',tip:'It reaps a big chunk of your health and gives it to the boss. Only a <b>hot</b> guess banishes it!'},
+ mino:{k:'mon_mino',sk:['mon_mino','mon_mino3'],n:'MINOTAUR',kill:'hot',tip:'It charges you again and again with heavy blows. A <b>hot</b> guess stops the charge.'},
+ mage:{k:'mon_necro2',sk:['mon_necro2','mon_necro3','mon_oracle1','mon_oracle2'],n:'DARK MAGE',kill:'hot',tip:'It fires magic bolts at you. A <b>hot</b> guess breaks its spell.'},
+ brewer:{k:'mon_alch2',sk:['mon_alch2','mon_alch3'],n:'POTION BREWER',kill:'warm',tip:'It throws potions at you and feeds the boss. A <b>warm</b> guess stops it.'},
  sprite:{k:'minion_fairy2',n:'DARK SPRITE',fly:1,kill:'warm',tip:'It hides your hot/cold hints. A <b>warm</b> guess banishes it.'}};
 /* when they come: one surprise in turns 3–5 · one when he enrages, then a small chance · always one in his last stand · a revenge one after a timeout. One at a time. */
 function monPlan(){if(D.mon||D.preview||!window.NXSP)return null;if(D.monCd>0){D.monCd--;return null}
@@ -343,22 +350,22 @@ function monHud(){let h=doc.querySelector('#nxD nd-mhud');const m=D&&D.mon;if(!m
  h.classList.remove('out');const pct=M.kill==='hp'?Math.max(0,m.hp/M.hp*100):100;
  h.innerHTML=`<nd-mhn><b>${M.n}</b>${M.kill==='hp'?'':`<em>${KTAG[M.kill]||''}</em>`}</nd-mhn><nd-mhb><i style="width:${pct.toFixed(0)}%"></i></nd-mhb>`;
  h.animate([{scale:'1 1'},{scale:'1.04 1.15'},{scale:'1 1'}],{duration:260})}
-function monSpawn(why,force){const ids=Object.keys(MONS).filter(id=>id!==D.lastMon&&NXSP.has(MONS[id].k));if(!ids.length)return;const id=force&&MONS[force]?force:ids[Math.floor(Math.random()*ids.length)],M=MONS[id];
+function monSpawn(why,force){const ids=Object.keys(MONS).filter(id=>id!==D.lastMon&&NXSP.has(MONS[id].k));if(!ids.length)return;const id=force&&MONS[force]?force:ids[Math.floor(Math.random()*ids.length)],M=MONS[id];const sks=(M.sk||[M.k]).filter(k=>NXSP.has(k)),K=sks[Math.floor(Math.random()*sks.length)]||M.k;
  const el=doc.createElement('nd-mon');el.className=(M.fly?'fly ':'')+id;el.innerHTML='<nd-mbar><i></i></nd-mbar><nd-mspr></nd-mspr>';$('#ndB').before(el);
- const P=NXSP.mount(el.querySelector('nd-mspr'),M.k);if(id==='bats')for(let i=2;i<=3;i++){const x=doc.createElement('nd-mspr');x.className='b'+i;el.appendChild(x);const Q=NXSP.mount(x,M.k);Q&&Q.play('run',{loop:true,rate:.8+i*.15})}P&&P.play(M.k.startsWith('minion_fairy')?'fly':'run',{loop:true});
- D.mon={id,el,P,hp:M.hp||0,step:0,born:D.ex};setTimeout(monHud,0);D.lastMon=id;el.classList.toggle('hpbar',M.kill==='hp');if(id==='sprite')D.blind=1;
+ const P=NXSP.mount(el.querySelector('nd-mspr'),K);if(id==='bats')for(let i=2;i<=3;i++){const x=doc.createElement('nd-mspr');x.className='b'+i;el.appendChild(x);const Q=NXSP.mount(x,M.k);Q&&Q.play('run',{loop:true,rate:.8+i*.15})}P&&P.play(K.startsWith('minion_fairy')?'fly':'run',{loop:true});
+ D.mon={id,el,P,hp:M.hp||0,step:0,born:D.ex};try{window.NXSFX&&NXSFX.play('mon_growl',.8)}catch(e){}setTimeout(monHud,0);D.lastMon=id;el.classList.toggle('hpbar',M.kill==='hp');if(id==='sprite')D.blind=1;
  try{D_SP&&D_SP.play('attack')}catch(e){}try{bmood('rage')}catch(e){}snd(90,.4,'sawtooth',.06);vb([40,30,40]);
  if(!RM())el.animate(M.fly?[{transform:'translate3d(60%,-70%,0)',opacity:0},{transform:'translate3d(0,0,0)',opacity:1}]:[{transform:'translate3d(70%,0,0)',opacity:0},{transform:'translate3d(0,0,0)',opacity:1}],{duration:700,easing:'cubic-bezier(.2,.8,.3,1)'});
- setTimeout(()=>{if(D.mon&&D.mon.el===el&&P)P.play(M.k.startsWith('minion_fairy')?'fly':'idle'in(NXSP.META[M.k].a)?'idle':'run',{loop:true})},720);
+ setTimeout(()=>{if(D.mon&&D.mon.el===el&&P)P.play(K.startsWith('minion_fairy')?'fly':'idle'in(NXSP.META[K].a)?'idle':'run',{loop:true})},720);
  return `👹 <b>${M.n}!</b> ${M.kill==='hp'?'Break its shield':(KTAG[M.kill]||'')}`}
 /* what the monster does at the start of each of your turns (from the turn after it arrived) */
 /* 2.0.12: monsters keep attacking on their own while your timer runs (each at its own pace), until you beat them */
-const MPACE={bats:4,bug:5,sprite:6,chomper:7,zombie:6,troll:6,skel:4,crus:6,reaper:7,mino:8};
-function monPulse(sec){const m=D.mon;if(!m||D.lock||D.done||sec<=0)return;if(m.born===D.ex&&sec<2)return;if(sec%(MPACE[m.id]||6))return;const t=monAct();if(t&&/step|stolen|Reaped|Bite/.test(t)){const s=$('#ndInfo');if(s){const old=s.querySelector('nd-mline');if(old)old.remove();const l=doc.createElement('nd-mline');l.innerHTML=t;s.appendChild(l)}}}
+const MPACE={mage:5,brewer:6,bats:4,bug:5,sprite:6,chomper:7,zombie:6,troll:6,skel:4,crus:6,reaper:7,mino:8};
+function monPulse(sec){const m=D.mon;if(!m||D.lock||D.done||sec<=0)return;if(m.born===D.ex&&sec<2)return;if(sec%(MPACE[m.id]||6))return;const t=monAct();if(t&&/step|stolen|Reaped|Bite|Magic|Potion/.test(t)){const s=$('#ndInfo');if(s){const old=s.querySelector('nd-mline');if(old)old.remove();const l=doc.createElement('nd-mline');l.innerHTML=t;s.appendChild(l)}}}
 function monAct(){const m=D.mon;if(!m)return '';const M=MONS[m.id],A=$('#ndA');
  if(m.dazed){m.dazed=0;return `The <b>${M.n}</b> is stunned and does nothing.`}
  const pose=()=>{try{m.P&&m.P.play('attack')}catch(e){}};
- const ouch=(n)=>{D.hp[D.cur]-=n;hit(A,1,n,false);face('hurt',700);hud();if(D.hp[D.cur]<=0&&!D.done){clearInterval(tmr);D.lock=true;setTimeout(()=>knocked(D.cur),300)}};
+ const ouch=(n)=>{D.hp[D.cur]-=n;hit(A,1,n,false,'mon');face('hurt',700);hud();if(D.hp[D.cur]<=0&&!D.done){clearInterval(tmr);D.lock=true;setTimeout(()=>knocked(D.cur),300)}};
  if(m.id==='bats'){pose();if(!RM()){const ar=A.getBoundingClientRect(),mr=m.el.getBoundingClientRect(),dx=ar.left+ar.width*.6-(mr.left+mr.width*.5),dy=ar.top+ar.height*.3-(mr.top+mr.height*.5);m.el.animate([{translate:'0 0'},{translate:`${dx*.5}px ${dy*.2-30}px`,offset:.35},{translate:`${dx}px ${dy}px`,offset:.55},{translate:`${dx*.4}px ${dy*.3-40}px`,offset:.8},{translate:'0 0'}],{duration:1100,easing:'ease-in-out'})}setTimeout(()=>{shot('rings',m.el,A,300,()=>{});ouch(3)},560);return 'The bats swoop and bite!'}
  if(m.id==='bug'){pose();shot('beam',A,$('#ndB'),600,()=>{ouch(4);D.bhp=Math.min(D.bmax,D.bhp+4);hud();$('#ndB').animate([{filter:'none'},{filter:'drop-shadow(0 0 14px #ff2a4a)'},{filter:'none'}],{duration:600})});return 'The blood bug drains your health into the boss.'}
  if(m.id==='chomper'){const p=D.G.pow[D.cur]||{},ks=Object.keys(p).filter(k=>p[k]>0&&k!=='SCAN');pose();if(!ks.length){shot('glob',m.el,A,520,()=>{});return 'Big-Mouth spits at you, but you have no powers left to lose.'}
@@ -366,12 +373,14 @@ function monAct(){const m=D.mon;if(!m)return '';const M=MONS[m.id],A=$('#ndA');
   const nm=(POW.find(x=>x[0]===k)||[k,'',k])[2];return `<b>${nm}</b> stolen!`}
  if(m.id==='sprite'){D.blind=1;pose();shot('dorb',m.el,A,560,()=>{ouch(2);try{A.animate([{filter:'none'},{filter:'brightness(.45) blur(1px)'},{filter:'none'}],{duration:700})}catch(e){}});return 'The dark sprite throws a shadow orb and clouds your hints.'}
  if(m.id==='zombie'){m.step++;if(!RM())m.el.style.translate=`${-m.step*14}% 0`;
-  if(m.step>=3){pose();setTimeout(()=>{ouch(18);monGone(false)},350);return '🧟 <b>Bite!</b>'}
+  if(m.step>=3){pose();setTimeout(()=>{try{NXSFX.play('mon_bite')}catch(e){}ouch(18);monGone(false)},350);return '🧟 <b>Bite!</b>'}
   pose();shot('bone',m.el,A,520,()=>ouch(2));return m.step===2?'🧟 <b>One step away!</b>':''}
  if(m.id==='skel'){pose();shot('bone',m.el,A,480,()=>ouch(3));return 'The skeleton hurls a bone at you.'}
  if(m.id==='crus'){pose();lungeTo(m,A,()=>ouch(5));return 'The crusader charges in and slashes!'}
  if(m.id==='reaper'){pose();shot('dorb',m.el,A,520,()=>{ouch(7);D.bhp=Math.min(D.bmax,D.bhp+7);hud();$('#ndB').animate([{filter:'none'},{filter:'drop-shadow(0 0 16px #9a5aff)'},{filter:'none'}],{duration:700})});return '☠️ <b>Reaped!</b>'}
  if(m.id==='mino'){pose();lungeTo(m,A,()=>{ouch(9);try{$('#ndStage').animate([{transform:'translate(0,0)'},{transform:'translate(-10px,4px)'},{transform:'translate(8px,-4px)'},{transform:'translate(0,0)'}],{duration:380})}catch(e){}});return 'The Minotaur <b>charges</b> and slams into you!'}
+ if(m.id==='mage'){pose();shot('dorb',m.el,A,560,()=>{ouch(6);try{A.animate([{filter:'none'},{filter:'hue-rotate(220deg) brightness(1.4)'},{filter:'none'}],{duration:600})}catch(e){}});return '🔮 <b>Magic bolt!</b>'}
+ if(m.id==='brewer'){pose();shot('glob',m.el,A,520,()=>{ouch(4);D.bhp=Math.min(D.bmax,D.bhp+3);hud();$('#ndB').animate([{filter:'none'},{filter:'drop-shadow(0 0 14px #5aff7a)'},{filter:'none'}],{duration:600})});return '🧪 <b>Potion!</b>'}
  if(m.id==='troll'){pose();setTimeout(()=>{const w=doc.createElement('nd-quake');$('#ndStage').appendChild(w);setTimeout(()=>w.remove(),700);$('#ndStage').animate([{transform:'translate(0,0)'},{transform:'translate(0,6px)'},{transform:'translate(0,0)'}],{duration:300});setTimeout(()=>ouch(3),280)},260);return 'The troll slams its club. The ground shakes!'}
  return ''}
 /* a monster rushes at Aris, hits, and goes back */
@@ -471,7 +480,8 @@ function attack(who,dmg,crit,done){if(who===1&&D.sur){const k=D.sur;D.sur=null;D
  snd(who===0?330:180,.12,'sawtooth',.05);if(who===1&&D_SP)D_SP.play('attack');
  setTimeout(()=>{hit(B,who,dmg,crit);if(who===1)face('hurt',1100);else if(crit)face('win',1100);try{bmood(who===0?'hurt':'smug');setTimeout(()=>{try{if(D&&!D.done)bmood(D.ph>=2?'rage':'idle')}catch(e){}},900)}catch(e){}},dur*.55);
  leap.onfinish=()=>{root.classList.remove('nfSlow');done&&done()}}
-function hit(B,who,dmg,crit){try{window.NXSFX&&NXSFX.play(who===0?'hit':'swing',crit?1:.8)}catch(e){}const dir=who===0?1:-1,rm=RM();B.classList.remove('nfHurt');void B.offsetWidth;B.classList.add('nfHurt');
+function hit(B,who,dmg,crit,src){try{window.NXSFX&&NXSFX.play(who===0?'hit':'swing',crit?1:.8)}catch(e){}
+ try{const V=window.NXSFX&&NXSFX.voice;if(V){if(who===0){if(crit||Math.random()<.6)V(crit?'aris_atk':'aris_grunt',.9);if(B&&B.id==='ndB')setTimeout(()=>V('boss_hurt',.9),320)}else if(src!=='mon'&&(crit||Math.random()<.5))setTimeout(()=>V('boss_laugh',.85),380)}}catch(e){}const dir=who===0?1:-1,rm=RM();B.classList.remove('nfHurt');void B.offsetWidth;B.classList.add('nfHurt');
  if(!rm){B.animate([{transform:'translate3d(0,0,0)'},{transform:`translate3d(${dir*(crit?40:20)}px,-8px,0) rotateZ(${dir*(crit?16:7)}deg)`,offset:.3},{transform:'translate3d(0,0,0)'}],{duration:crit?700:420,easing:'cubic-bezier(.2,.8,.3,1)'});
   $('#ndStage').animate([{transform:'translate(0,0)'},{transform:'translate(-6px,3px)'},{transform:'translate(5px,-3px)'},{transform:'translate(0,0)'}],{duration:crit?420:260})}
  fx(crit?'fanfare':'click');snd(crit?140:220,crit?.3:.12,'square',.06);vb(crit?[50,30,90]:[30]);
@@ -489,7 +499,7 @@ function clash(){face('attack',900);if(RM())return;$('#ndA').animate([{transform
 function knocked(i){if(!D.pvp&&D.AR.revive&&!D.revived){D.revived=true;D.hp[0]=D.AR.revive;hud();ann('PHOENIX RISES!',1500);try{sfx('fanfare')}catch(e){}info('🦅 <b>Phoenix Aegis!</b> You rise again with '+D.AR.revive+' HP.');face('attack',1500);const A=$('#ndA');A.classList.add('ndRise');setTimeout(()=>A.classList.remove('ndRise'),1500);D.lock=false;setTimeout(startTurn,1500);return}if(!D.pvp){return bossWins()}D.knock[i]=true;ann(pname(i)+' DOWN!',1300);
  if(D.knock[0]&&D.knock[1]){const w=D.dealt[0]===D.dealt[1]?(D.last===0?D.cur:1-D.cur):(D.dealt[0]>D.dealt[1]?0:1);return end(w)}
  info(`💀 <b>${pname(i)}</b> is out! ${pname(1-i)} fights on alone.`);D.cur=1-i;setTimeout(startTurn,1400)}
-function bossDown(){try{if(!D.pvp&&!D.preview)blSet(blKey(D.G,D.w),0)}catch(e){}D.done=true;D.lock=true;clearInterval(tmr);hud();const w=D.pvp?(D.dealt[0]===D.dealt[1]?D.cur:(D.dealt[0]>D.dealt[1]?0:1)):0;
+function bossDown(){try{if(!D.pvp)NXSFX.play('boss_die')}catch(e){}try{if(!D.pvp&&!D.preview)blSet(blKey(D.G,D.w),0)}catch(e){}D.done=true;D.lock=true;clearInterval(tmr);hud();const w=D.pvp?(D.dealt[0]===D.dealt[1]?D.cur:(D.dealt[0]>D.dealt[1]?0:1)):0;
  if(D.pvp)$('#ndPn').textContent=pname(w);
  const B=$('#ndB');B.classList.add('ndDazed');try{bmood('hurt')}catch(e){}try{if(D_SP)D_SP.play('hurt',{loop:true,rate:.55})}catch(e){}
  const st=doc.createElement('nd-stars');st.innerHTML='<i>⭐</i><i>✨</i><i>⭐</i>';B.appendChild(st);

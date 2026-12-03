@@ -21,7 +21,7 @@
 @keyframes kvBlink{50%{opacity:.25}}
 /* stage + flat vault door */
 #nxKV kv-stage{position:relative;width:min(100%,400px);aspect-ratio:1/0.82;border-radius:18px;overflow:hidden;box-shadow:0 0 0 2px #7a5a2a,0 0 0 5px #1a0f06,0 10px 30px rgba(0,0,0,.6)}
-#nxKV kv-wall{position:absolute;inset:0;background:repeating-linear-gradient(0deg,#2b2117 0 2px,transparent 2px 30px),repeating-linear-gradient(90deg,#2b2117 0 2px,transparent 2px 60px),linear-gradient(180deg,#5a4630,#3b2d1e)}
+#nxKV kv-wall{position:absolute;inset:0;background:#132131 url(img/kv_room.svg) center/cover no-repeat}
 #nxKV.alert kv-wall{animation:kvRed .9s ease-in-out infinite alternate}
 @keyframes kvRed{to{box-shadow:inset 0 0 80px rgba(255,30,20,.5)}}
 #nxKV kv-door{position:absolute;left:50%;top:50%;width:78%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;z-index:2;transition:translate .9s cubic-bezier(.5,0,.3,1),rotate .9s;
@@ -105,3 +105,46 @@ kv-coin{position:fixed;z-index:9999;font-size:20px;pointer-events:none}
 /* 2.0.15: royal chest of loot behind the vault door */
 #nxKV kv-gold{font-size:0;width:44%;letter-spacing:0}
 #nxKV kv-gold img{display:block;width:100%;height:auto}
+/* 2.0.18 PHASE 5: a realistic, luxurious vault door (flat): riveted steel frame, brushed face, hinges, locking bolts,
+   an engraved gold plate and a spoke wheel handle that is the TRY button */
+#nxKV kv-frame,#nxKV kv-riv,#nxKV kv-face,#nxKV kv-hinge,#nxKV kv-lk,#nxKV kv-plate{display:block}
+#nxKV kv-door{background:none;box-shadow:0 18px 30px rgba(0,0,0,.65);transition:translate 1s cubic-bezier(.5,0,.3,1) .5s,rotate 1s .5s,scale 1s .5s}
+#nxKV.glow kv-door{box-shadow:0 0 34px var(--kt),0 18px 30px rgba(0,0,0,.65)}
+#nxKV kv-rim,#nxKV kv-bolt{display:none!important}
+#nxKV kv-frame{position:absolute;inset:-4%;border-radius:50%;
+ background:radial-gradient(circle,transparent 58%,#2a2f36 58.5%,#5d6670 62%,#c9ced6 66%,#8b939d 70%,#3b4148 74%,#1a1d22 75%);box-shadow:inset 0 0 0 2px #0d0f12}
+#nxKV kv-riv i{position:absolute;left:50%;top:50%;width:4.2%;aspect-ratio:1;margin:-2.1% 0 0 -2.1%;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#ffffff,#b9c0c9 45%,#4a525c);box-shadow:0 1px 1px #000;transform:rotate(var(--a)) translateY(-1060%)}
+#nxKV kv-face{position:absolute;inset:6%;border-radius:50%;
+ background:radial-gradient(circle at 36% 28%,rgba(255,255,255,.55),transparent 42%),repeating-conic-gradient(from 0deg,#9aa3ad 0deg 2deg,#b6bdc6 2deg 4deg,#a3abb5 4deg 6deg),radial-gradient(circle,#c9ced6,#6d7680);
+ box-shadow:inset 0 0 0 3px #e8b94a,inset 0 0 0 6px #4a3410,inset 0 0 22px rgba(0,0,0,.55)}
+#nxKV kv-hinge{position:absolute;left:-7%;width:13%;height:16%;border-radius:4px;z-index:1;background:linear-gradient(90deg,#3b4148,#c9ced6 45%,#6d7680);box-shadow:0 2px 4px #000,inset 0 0 0 1.5px #1a1d22}
+#nxKV kv-hinge.h1{top:20%}#nxKV kv-hinge.h2{bottom:20%}
+#nxKV kv-lk{position:absolute;left:50%;top:50%;width:6%;height:12%;margin:-6% 0 0 -3%;z-index:0;border-radius:3px;
+ background:linear-gradient(90deg,#8a6a20,#ffe9a0 50%,#8a6a20);box-shadow:0 0 0 1.5px #3a2400;transform:rotate(var(--a)) translateY(-445%);transition:transform .45s cubic-bezier(.5,0,.3,1)}
+#nxKV kv-door.open kv-lk{transform:rotate(var(--a)) translateY(-330%)}
+#nxKV kv-plate{position:absolute;left:50%;top:13%;translate:-50% 0;z-index:2;padding:3px 12px;border-radius:5px;white-space:nowrap;
+ font:900 .66rem/1.2 Georgia,serif;letter-spacing:.32em;color:#4a2c00;text-shadow:0 1px 0 rgba(255,255,255,.55);
+ background:linear-gradient(180deg,#fff2c0,#e8b94a 55%,#a8740f);box-shadow:0 0 0 1.5px #5a3600,0 3px 6px rgba(0,0,0,.45)}
+#nxKV kv-name{top:22.5%;background:rgba(20,24,30,.65);color:#e9eef5;font-size:.56rem}
+#nxKV kv-wheels{top:47%;z-index:2;box-shadow:inset 0 3px 8px rgba(0,0,0,.7),0 0 0 3px #e8b94a,0 0 0 5px #4a3410}
+/* the spoke wheel handle */
+#nxKV kv-emb{width:31%;bottom:3%;aspect-ratio:1;background:none!important;box-shadow:none!important;animation:none;z-index:3;filter:drop-shadow(0 4px 4px rgba(0,0,0,.6))}
+#nxKV kv-emb svg{width:100%;height:100%;display:block;transition:transform .2s}
+#nxKV kv-emb small{position:absolute;left:50%;bottom:-2%;translate:-50% 100%;padding:1px 7px;border-radius:6px;background:rgba(10,8,4,.75);color:#ffe2a0;font:900 .5rem/1.4 system-ui,sans-serif;letter-spacing:.16em}
+#nxKV kv-emb:not(.turn) svg{animation:kvWobble 2.4s ease-in-out infinite}
+@keyframes kvWobble{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+#nxKV kv-emb.turn svg{animation:kvSpin .7s cubic-bezier(.3,1.2,.5,1)}
+@keyframes kvSpin{to{transform:rotate(300deg)}}
+#nxKV.won kv-emb svg,#nxKV.lost kv-emb svg,#nxKV.ended kv-emb svg{animation:none}
+#nxKV.won kv-emb svg{transform:rotate(720deg);transition:transform 1s ease-in-out}
+#nxKV kv-door.open{translate:44% -50%;rotate:18deg;scale:.96}
+@media (prefers-reduced-motion:reduce){#nxKV kv-emb svg{animation:none!important}}
+#nxKV kv-emb{width:35%;bottom:1%}
+/* small phones: the whole door fits, the wheel sits clear of the number panel */
+@media (max-height:720px){#nxKV kv-door{width:58%}#nxKV kv-wheels{top:45%;gap:4px;padding:6px 7px}#nxKV kv-wheel{width:36px}#nxKV kv-num{font-size:1.3rem;padding:4px 0}#nxKV kv-wheel button{height:18px}
+ #nxKV kv-emb{width:30%;bottom:0}#nxKV kv-emb small{display:none}#nxKV kv-plate{top:10%;font-size:.55rem;padding:2px 9px}#nxKV kv-name{top:19%}}
+/* Phase 6: the vault room fills the whole KiraVault screen (dimmed), and the door is a bit smaller so the room shows around it */
+#nxKV{background:radial-gradient(ellipse at 50% 42%,rgba(255,200,110,.18),rgba(0,0,0,0) 45%),radial-gradient(ellipse at 50% 45%,rgba(8,10,14,.35) 30%,rgba(5,6,9,.92) 100%),url(img/kv_lockers.svg) center top/66px 60px repeat,#0a0d12}
+#nxKV kv-door{width:70%}
+@media (max-height:720px){#nxKV kv-door{width:58%}}

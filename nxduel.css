@@ -660,3 +660,5 @@ nd-rb button[data-r=close]{background:linear-gradient(#3a2a1a,#1c140e);color:#ff
 #nxD nd-mline{display:inline;margin:0 0 0 6px;font-size:.92em}
 #nxD nd-mline::before{content:'· ';opacity:.6}
 #nxD nf-hist{margin-top:2px;position:relative;z-index:1}
+/* Phase 6: new duel monsters */
+#nxD nd-mon.mage,#nxD nd-mon.brewer{height:52%}
