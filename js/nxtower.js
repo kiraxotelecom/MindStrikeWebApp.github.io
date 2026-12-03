@@ -39,7 +39,14 @@ function torches(){const x=X_();if(!x||x.ev){TQ.innerHTML='';return}let n=5,N=5;
  TQ.innerHTML=Array.from({length:N},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}
 /* 2.0.10: every floor has a monster. Normal floors: a small one (picked by floor number); 10th: Guardian; 50th: Titan; 100th: named boss */
 const big=x=>{const t=x&&x.tw;return !!(t&&!x.ev&&(t.b||t.n==='TITAN'||t.n==='GUARDIAN'))};
-function guardKey(x){if(!x)return'';const t=x.tw,f=x.f;if(big(x)){if(t.b)return BOSS[(Math.round(f/100)-1)%BOSS.length];if(t.n==='TITAN')return WORLD[(Math.round(f/50)-1)%WORLD.length];return 'tw_m'+((Math.round(f/10)-1)%10+1)}return 'tw_m'+(hash(f*7+3)%10+1)}
+/* 2.0.17: more monsters in the tower: the chibi monsters join normal floors, and guardians (every 10th floor) use the big
+   saved characters (trolls, retired wizards, crusader, minotaur) as well as the tower monsters */
+const MINI_POOL=['tw_m1','tw_m2','tw_m3','tw_m4','tw_m5','tw_m6','tw_m7','tw_m8','tw_m9','tw_m10','mon_zombie','mon_skel','mon_crus','mon_reaper','mon_mino'];
+const GUARD_POOL=['troll_green','tw_m6','wiz_ice','mon_crus','troll_brown','tw_m9','wiz_astral','mon_mino','troll_grey','tw_m3'];
+const has=k=>window.NXSP&&NXSP.has(k);
+function guardKey(x){if(!x)return'';const t=x.tw,f=x.f;if(big(x)){if(t.b)return BOSS[(Math.round(f/100)-1)%BOSS.length];if(t.n==='TITAN')return WORLD[(Math.round(f/50)-1)%WORLD.length];
+  const gk=GUARD_POOL[(Math.round(f/10)-1)%GUARD_POOL.length];return has(gk)?gk:'tw_m'+((Math.round(f/10)-1)%10+1)}
+ const pool=MINI_POOL.filter(has);return pool[hash(f*7+3)%pool.length]||'tw_m1'}
 function guard(x){const k=guardKey(x);GU.classList.toggle('on',!!k);GU.classList.remove('dead');GU.className=GU.className.replace(/\b(boss|titan|minion)\b/g,'').trim();
  if(!k){gKey='';return}if(!big(x))GU.classList.add('minion');else if(x.tw.b)GU.classList.add('boss');else if(x.tw.n==='TITAN')GU.classList.add('titan');
  if(k!==gKey||!GS.firstChild){gKey=k;SG=NXSP.has(k)?NXSP.mount(GS,k):null}else if(SG)SG.play('idle');
@@ -164,5 +171,28 @@ wrap('twFall',null,()=>{fall()});
 wrap('twRelBar',null,()=>{const x=X_();if(x&&x.k==='tower')shelf()});
 wrap('twOffer',null,()=>{const x=X_();if(x&&x.k==='tower')cards()});
 wrap('twBegin',null,()=>{shown=-1;vis()});
+
+/* ---------- 2.0.17: TOWER RANKINGS: a podium for the top 3, styled rows below, your place pinned ---------- */
+const esc=t=>String(t==null?'':t).replace(/[<>&"]/g,'');
+window.twBoard=async function(){let ov=doc.getElementById('twOv');
+ if(!ov){ov=doc.createElement('nx-twrk');ov.id='twOv';ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-rkx]'))ov.remove()});doc.body.appendChild(ov)}
+ const paint=h=>{ov.innerHTML=`<nx-rkc><nx-rkh><img src="img/ico/tower.webp" alt=""><b>TOWER RANKINGS</b></nx-rkh>${h}<button type="button" data-rkx="1">CLOSE</button></nx-rkc>`};
+ paint('<nx-rkl><nx-rke>Loading…</nx-rke></nx-rkl>');
+ try{try{await twSync(true)}catch(e){}const a=await evTop('tower'),nm=v=>esc(evName(v.n)),rk=v=>1+a.filter(y=>y.s>v.s).length,ti=v=>{try{const t=twTitle(v.s);return t?t[1]:''}catch(e){return ''}};
+  if(!a.length){paint('<nx-rkl><nx-rke>No climbers yet. Be the first!</nx-rke></nx-rkl>');return}
+  const top=a.slice(0,3),pod=[top[1],top[0],top[2]].map((v,i)=>{if(!v)return '<nx-rkp class="empty"></nx-rkp>';const place=[2,1,3][i];
+   return `<nx-rkp class="p${place}${v.me?' me':''}"><nx-rkm>${['','🥇','🥈','🥉'][place]}</nx-rkm><nx-rkn>${nm(v)}</nx-rkn><nx-rkf><small>FLOOR</small>${v.s}</nx-rkf><nx-rkb>${place}</nx-rkb></nx-rkp>`}).join('');
+  const row=v=>`<nx-rkr class="${v.me?'me':''}"><nx-rkk>${rk(v)}</nx-rkk><nx-rkn>${nm(v)}${v.me?' <em>YOU</em>':''}</nx-rkn><nx-rki>${ti(v)}${v.d>1?` <span>🔥${v.d}</span>`:''}</nx-rki><nx-rkf>${v.s}</nx-rkf></nx-rkr>`;
+  const mi=a.findIndex(x=>x.me);let list=a.slice(3,20).map(row).join('');if(mi>=20)list+='<nx-rkd>⋯</nx-rkd>'+row(a[mi]);
+  paint(`<nx-rkpod>${pod}</nx-rkpod><nx-rkl>${list||''}</nx-rkl>${mi<0?'<nx-rke>Climb a floor to join the rankings!</nx-rke>':''}`)}
+ catch(e){paint('<nx-rkl><nx-rke>Rankings need an internet connection.</nx-rke></nx-rkl>')}};
+/* ---------- 2.0.17: SCAN and FOCUS power up Aris ---------- */
+const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+function powerFx(kind){if(RM())return;const fx=doc.createElement('nx-twpow');fx.className=kind;fx.innerHTML='<i></i><i></i><i></i>';st.appendChild(fx);setTimeout(()=>fx.remove(),1400);
+ A.classList.remove('pw-scan','pw-focus');void A.offsetWidth;A.classList.add('pw-'+kind);setTimeout(()=>A.classList.remove('pw-'+kind),1400);
+ try{SA&&SA.play('attack',{rate:1.2})}catch(e){}
+ if(kind==='focus'&&GU.classList.contains('on')){const r=doc.createElement('nx-twlock');GU.appendChild(r);setTimeout(()=>r.remove(),1400)}
+ if(kind==='scan'){const rg=doc.getElementById('mgRange');if(rg)rg.animate([{filter:'none'},{filter:'drop-shadow(0 0 12px #6fd3ff) brightness(1.5)'},{filter:'none'}],{duration:900})}}
+wrap('twPow',function(){const x=X_();return x?{sc:x.sc,fo:x.fo}:null},(pre)=>{const x=X_();if(!x||!pre||x.k!=='tower')return;if(x.sc<pre.sc)powerFx('scan');else if(x.fo<pre.fo)powerFx('focus')});
 window.NXTOWER={render,surprise,stage:st};
 })();

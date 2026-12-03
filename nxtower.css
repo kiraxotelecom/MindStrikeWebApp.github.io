@@ -147,3 +147,52 @@ nx-twsp{display:block;position:absolute;width:7px;height:7px;translate:-50% 0;z-
 nx-twch{font-size:0;width:64px}
 nx-twch img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.5))}
 @media (max-height:700px){nx-twch{width:48px}}
+/* 2.0.17 TOWER RANKINGS: podium + rows */
+nx-twrk,nx-rkc,nx-rkh,nx-rkpod,nx-rkp,nx-rkm,nx-rkn,nx-rkf,nx-rkb,nx-rkl,nx-rkr,nx-rkk,nx-rki,nx-rke,nx-rkd{display:block}
+nx-twrk{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(4,3,10,.82)}
+nx-rkc{width:min(94vw,380px);max-height:86vh;overflow:auto;padding:16px 14px 14px;border-radius:20px;background:radial-gradient(ellipse at 50% 0%,#3a2a5a,#16102a 60%,#0b0716);
+ box-shadow:0 0 0 2px #c9a24a,0 0 0 6px #0b0716,0 0 0 8px #6a5020,0 16px 40px rgba(0,0,0,.6);color:#f5ead2;font-family:system-ui,sans-serif;text-align:center}
+nx-rkh{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px}
+nx-rkh img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 3px #000)}
+nx-rkh b{font:900 1.15rem/1 Georgia,serif;letter-spacing:.12em;color:#ffd77a;text-shadow:0 2px 0 #3a2400}
+nx-rkpod{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:6px;margin-bottom:12px}
+nx-rkp{position:relative;padding:8px 4px 0;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03))}
+nx-rkp.empty{background:none}
+nx-rkm{font-size:1.7rem;line-height:1}
+nx-rkp.p1 nx-rkm{font-size:2.2rem;filter:drop-shadow(0 0 10px #ffd34a)}
+nx-rkp nx-rkn{margin-top:4px;font:800 .72rem/1.15 system-ui,sans-serif;word-break:break-word}
+nx-rkp nx-rkf{margin:3px 0 6px;font:900 1.2rem/1 Georgia,serif;color:#fff}
+nx-rkp nx-rkf small{display:block;font:800 .45rem/1 system-ui,sans-serif;letter-spacing:.18em;color:#d9c08a}
+nx-rkb{height:36px;margin:0 -4px;border-radius:6px 6px 0 0;font:900 1.1rem/36px Georgia,serif;color:#2a1800;background:linear-gradient(180deg,#e9e9ee,#9aa0ad)}
+nx-rkp.p1 nx-rkb{height:56px;line-height:56px;background:linear-gradient(180deg,#ffe9a0,#d79a1e)}
+nx-rkp.p3 nx-rkb{height:26px;line-height:26px;background:linear-gradient(180deg,#f2c39a,#a8682e)}
+nx-rkp.me{box-shadow:0 0 0 2px #7fe08a}
+nx-rkl{display:flex;flex-direction:column;gap:5px}
+nx-rkr{display:grid;grid-template-columns:28px 1fr auto 52px;align-items:center;gap:6px;padding:7px 8px;border-radius:10px;background:rgba(255,255,255,.06);text-align:left}
+nx-rkr.me{background:rgba(127,224,138,.16);box-shadow:inset 0 0 0 1.5px #7fe08a}
+nx-rkk{font:900 .85rem/1 Georgia,serif;color:#d9c08a;text-align:center}
+nx-rkr nx-rkn{font:800 .78rem/1.2 system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nx-rkr nx-rkn em{font-style:normal;font-size:.55rem;padding:1px 5px;border-radius:5px;background:#7fe08a;color:#0a2a10;vertical-align:middle}
+nx-rki{font-size:.8rem;white-space:nowrap}
+nx-rki span{font-size:.65rem;opacity:.85}
+nx-rkr nx-rkf{font:900 .95rem/1 Georgia,serif;color:#fff;text-align:right}
+nx-rkr nx-rkf::before{content:'🗼';font-size:.7rem;margin-right:3px}
+nx-rkd{opacity:.6}
+nx-rke{padding:14px 6px;font-size:.85rem;opacity:.85}
+nx-rkc button{display:block;width:100%;margin-top:12px;padding:12px;border:0;border-radius:12px;background:linear-gradient(180deg,#ffe9a0,#c48a2a);color:#3a2306;font:900 .9rem/1 Georgia,serif;letter-spacing:.08em}
+/* 2.0.17 SCAN (blue radar sweep) and FOCUS (gold aura + lock-on) power up Aris */
+nx-twpow{position:absolute;left:16%;bottom:28%;width:0;height:0;z-index:7;pointer-events:none;display:block}
+nx-twpow i{position:absolute;left:0;top:0;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;display:block}
+nx-twpow.scan i{border:3px solid #6fd3ff;box-shadow:0 0 14px #6fd3ff,inset 0 0 10px #6fd3ff;animation:nxScan 1.2s ease-out forwards}
+nx-twpow.scan i:nth-child(2){animation-delay:.2s}nx-twpow.scan i:nth-child(3){animation-delay:.4s}
+@keyframes nxScan{from{transform:scale(.2);opacity:1}to{transform:scale(7);opacity:0}}
+nx-twpow.focus i{border:3px dashed #ffd453;box-shadow:0 0 12px #ffd453;animation:nxFocus 1.2s ease-in-out forwards}
+nx-twpow.focus i:nth-child(2){width:90px;height:90px;margin:-45px 0 0 -45px;border-style:solid;animation-direction:reverse}
+nx-twpow.focus i:nth-child(3){display:none}
+@keyframes nxFocus{from{transform:scale(1.6) rotate(0);opacity:0}30%{opacity:1}to{transform:scale(.6) rotate(180deg);opacity:0}}
+nx-twa.pw-scan{filter:drop-shadow(0 0 12px #6fd3ff) brightness(1.2)}
+nx-twa.pw-focus{filter:drop-shadow(0 0 12px #ffd453) brightness(1.2)}
+nx-twlock{position:absolute;left:50%;bottom:40%;width:70px;height:70px;margin-left:-35px;display:block;pointer-events:none;z-index:4;
+ background:radial-gradient(circle,transparent 46%,#ffd453 48%,transparent 52%),linear-gradient(#ffd453,#ffd453) center/2px 100% no-repeat,linear-gradient(#ffd453,#ffd453) center/100% 2px no-repeat;
+ filter:drop-shadow(0 0 6px #ffd453);animation:nxLock 1.3s ease-out forwards}
+@keyframes nxLock{from{transform:scale(2) rotate(-60deg);opacity:0}40%{transform:scale(1) rotate(0);opacity:1}100%{opacity:0}}
