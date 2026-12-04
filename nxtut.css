@@ -1,0 +1,51 @@
+/* nxtut: playable tutorial overlay (js/nxtut.js) */
+#nxTut{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;overflow:hidden;
+ color:var(--sand);background:linear-gradient(rgb(var(--k) / .78),rgb(var(--k) / .92)),url(img/game_bg.webp) center/cover}
+#nxTut.on{display:flex}
+#nxTut .ntTop{width:100%;max-width:420px;display:flex;align-items:center;justify-content:space-between}
+#nxTut .ntTop b{font:800 1.05rem Cinzel,Georgia,serif;letter-spacing:.12em;color:var(--gold)}
+#nxTut .ntSkip{min-width:0;min-height:44px;padding:8px 16px;font-size:.8rem;letter-spacing:.1em;background:rgb(var(--k) / .6)!important;border-width:1px!important}
+#nxTut .ntAr{width:100%;max-width:420px;display:flex;align-items:center;gap:10px;min-height:96px}
+#nxTut .ntAs{flex:0 0 auto;width:84px}
+#nxTut .ntAs .arWrap{--arW:84px;margin:0;cursor:default}
+#nxTut .ntAs .arB{display:none}
+#nxTut .ntBub{position:relative;flex:1;padding:12px 16px;border-radius:18px;border:2px solid var(--gold);background:rgb(var(--k) / .85);font:800 1.25rem/1.25 Cinzel,Georgia,serif;letter-spacing:.03em;color:var(--sand);text-align:center}
+#nxTut .ntBub::before{content:"";position:absolute;left:-11px;top:50%;margin-top:-9px;border:9px solid transparent;border-right-color:var(--gold);border-left:0}
+#nxTut .ntBub.ntPopA{animation:ntPop .35s ease-out}
+#nxTut .ntRange{width:100%;max-width:420px;display:flex;align-items:center;gap:8px;font-weight:800;color:var(--gold)}
+#nxTut .ntBar{position:relative;flex:1;height:14px;border-radius:99px;background:rgb(var(--k) / .7);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent)}
+#nxTut .ntZone{position:absolute;top:0;bottom:0;left:0;right:0;border-radius:99px;background:color-mix(in srgb,var(--gold) 45%,transparent);transition:left .5s ease}
+#nxTut .ntDot{position:absolute;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;font:800 .7rem/24px system-ui,sans-serif;text-align:center;color:#111;box-shadow:0 0 0 2px rgb(var(--k)),0 0 10px currentColor;animation:ntPop .35s ease-out}
+#nxTut .ntHints{width:100%;max-width:420px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#nxTut .ntChip{--c:color-mix(in srgb,var(--sand) 35%,transparent);display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:16px;border:2px solid var(--c);background:rgb(var(--k) / .75);opacity:.55;transition:opacity .25s}
+#nxTut .ntChip em{font-style:normal;font-size:2rem;line-height:1.1}
+#nxTut .ntChip b{font-size:.78rem;letter-spacing:.08em;color:var(--c)}
+#nxTut .ntChip.on{opacity:1;box-shadow:0 0 16px color-mix(in srgb,var(--c) 45%,transparent)}
+#nxTut .ntChip.on b{font-size:1rem}
+#nxTut .ntChip.ntPopA{animation:ntChip .5s ease-out}
+#nxTut .ntGrid{width:100%;max-width:420px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:auto}
+#nxTut .ntN{min-width:0;min-height:52px;padding:0;font:800 1.3rem system-ui,sans-serif;border-radius:14px;transition:opacity .2s,transform .15s}
+#nxTut .ntN:disabled{cursor:default}
+#nxTut .ntN.dim{opacity:.28}
+#nxTut .ntN.used{opacity:1;background:var(--c)!important;color:#111!important;border-color:var(--c)!important}
+#nxTut .ntGlow{position:relative;z-index:1;outline:3px solid var(--gold);outline-offset:2px;animation:ntGlow 1s ease-in-out infinite}
+#nxTut .ntChip.ntGlow{outline-offset:3px}
+#nxTut .ntBar.ntGlow{outline-offset:6px;border-radius:99px}
+#nxTut .ntHand{position:absolute;z-index:3;left:0;top:0;font-size:2.4rem;line-height:1;pointer-events:none;opacity:0;transform:translate(-50%,-100%);transition:left .35s ease,top .35s ease,opacity .2s;filter:drop-shadow(0 2px 4px #000a)}
+#nxTut .ntHand.up{transform:translate(-50%,0)}
+#nxTut .ntHand{animation:ntBobD .8s ease-in-out infinite}
+#nxTut .ntHand.up{animation:ntBobU .8s ease-in-out infinite}
+#nxTut .ntWin{position:absolute;inset:0;z-index:4;display:none;align-items:center;justify-content:center;background:rgb(var(--k) / .7)}
+#nxTut.won .ntWin{display:flex}
+#nxTut .ntWinC{width:min(80%,280px);padding:20px 16px;border-radius:22px;border:2px solid var(--gold);background:rgb(var(--k) / .95);text-align:center;animation:ntChip .5s ease-out}
+#nxTut .ntWinE{font-size:3rem;line-height:1}
+#nxTut .ntWinN{font:900 3.4rem/1.1 Cinzel,Georgia,serif;color:#7ee08a}
+#nxTut .ntWinC p{margin:2px 0 14px;font-weight:800;letter-spacing:.06em}
+#nxTut .ntGo{width:100%;min-height:52px;font-size:1.1rem;letter-spacing:.12em}
+@keyframes ntPop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes ntChip{0%{transform:scale(.6);opacity:.2}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+@keyframes ntGlow{50%{outline-color:transparent;transform:scale(1.04)}}
+@keyframes ntBobD{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,calc(-100% - 10px))}}
+@keyframes ntBobU{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}
+@media (prefers-reduced-motion:reduce){#nxTut *{animation:none!important;transition:none!important}}
+@media (max-height:640px){#nxTut{gap:8px}#nxTut .ntAr{min-height:80px}#nxTut .ntAs{width:70px}#nxTut .ntAs .arWrap{--arW:70px}#nxTut .ntN{min-height:46px}#nxTut .ntChip em{font-size:1.6rem}}

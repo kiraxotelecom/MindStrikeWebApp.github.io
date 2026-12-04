@@ -1,0 +1,7 @@
+/* Frontier generals: character head on each general chip (js/nxgen.js) */
+#s-wmap nx-gens nx-gi.nxgPic{position:relative;width:46px;height:46px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--wa,#ffd47a) 35%,#2a2230),#120e16 75%);border:2px solid color-mix(in srgb,var(--wa,#ffd47a) 60%,transparent);box-shadow:0 2px 6px rgba(0,0,0,.45)}
+#s-wmap nx-gens nx-gi.nxgPic canvas{display:block;width:100%;height:100%}
+#s-wmap nx-gens nx-gi.nxgPic nx-gb{position:absolute;right:-1px;bottom:-2px;font-size:.8rem;line-height:1;filter:drop-shadow(0 1px 1px #000)}
+#s-wmap nx-gens nx-gc.sup nx-gi.nxgPic{border-color:#ffd47a;box-shadow:0 0 8px rgba(255,212,122,.55)}
+@media (prefers-reduced-motion:no-preference){#s-wmap nx-gens nx-gc:not(.dn) nx-gi.nxgPic canvas{animation:nxgBob 2.6s ease-in-out infinite}}
+@keyframes nxgBob{50%{transform:translateY(-2px)}}

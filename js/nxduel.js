@@ -350,7 +350,7 @@ function monHud(){let h=doc.querySelector('#nxD nd-mhud');const m=D&&D.mon;if(!m
  h.classList.remove('out');const pct=M.kill==='hp'?Math.max(0,m.hp/M.hp*100):100;
  h.innerHTML=`<nd-mhn><b>${M.n}</b>${M.kill==='hp'?'':`<em>${KTAG[M.kill]||''}</em>`}</nd-mhn><nd-mhb><i style="width:${pct.toFixed(0)}%"></i></nd-mhb>`;
  h.animate([{scale:'1 1'},{scale:'1.04 1.15'},{scale:'1 1'}],{duration:260})}
-function monSpawn(why,force){const ids=Object.keys(MONS).filter(id=>id!==D.lastMon&&NXSP.has(MONS[id].k));if(!ids.length)return;const id=force&&MONS[force]?force:ids[Math.floor(Math.random()*ids.length)],M=MONS[id];const sks=(M.sk||[M.k]).filter(k=>NXSP.has(k)),K=sks[Math.floor(Math.random()*sks.length)]||M.k;
+function monSpawn(why,force){const rdy=k=>!window.NXLOAD||NXLOAD.ok(k);let ids=Object.keys(MONS).filter(id=>id!==D.lastMon&&NXSP.has(MONS[id].k));{const r=ids.filter(id=>rdy(MONS[id].k));if(r.length)ids=r}if(!ids.length)return;const id=force&&MONS[force]?force:ids[Math.floor(Math.random()*ids.length)],M=MONS[id];let sks=(M.sk||[M.k]).filter(k=>NXSP.has(k));{const r=sks.filter(rdy);if(r.length)sks=r}const K=sks[Math.floor(Math.random()*sks.length)]||M.k;
  const el=doc.createElement('nd-mon');el.className=(M.fly?'fly ':'')+id;el.innerHTML='<nd-mbar><i></i></nd-mbar><nd-mspr></nd-mspr>';$('#ndB').before(el);
  const P=NXSP.mount(el.querySelector('nd-mspr'),K);if(id==='bats')for(let i=2;i<=3;i++){const x=doc.createElement('nd-mspr');x.className='b'+i;el.appendChild(x);const Q=NXSP.mount(x,M.k);Q&&Q.play('run',{loop:true,rate:.8+i*.15})}P&&P.play(K.startsWith('minion_fairy')?'fly':'run',{loop:true});
  D.mon={id,el,P,hp:M.hp||0,step:0,born:D.ex};try{window.NXSFX&&NXSFX.play('mon_growl',.8)}catch(e){}setTimeout(monHud,0);D.lastMon=id;el.classList.toggle('hpbar',M.kill==='hp');if(id==='sprite')D.blind=1;
@@ -663,7 +663,9 @@ window.enterBoss=function(trig){const G=g('G');if(!G)return _enter.apply(this,ar
  G.busy=true;try{play('boss')}catch(e){}
  /* 2.0.3: a full-screen duel title card covers the game straight away, so the old shield-phase screen never shows */
  let gone=0;const it=intro(trig),go=()=>{if(gone)return;gone=1;if(g('G')===G&&!G.done)open(G,trig);it.classList.add('out');setTimeout(()=>it.remove(),600)};
- it.addEventListener('click',()=>{if(Date.now()-it._t0>700)go()});setTimeout(go,RM()?1400:2600)};
+ /* 2.0.21: the card also waits until the duel's sprites and music are cached (js/nxload.js; instant when they already are) */
+ const rd=window.NXLOAD?NXLOAD.duel(it,trig):Promise.resolve();
+ it.addEventListener('click',()=>{if(Date.now()-it._t0>700)rd.then(go)});setTimeout(()=>rd.then(go),RM()?1400:2600)};
 /* fighter portrait for the HUD: crops the head (topmost opaque part) out of frame 0 of the idle sheet */
 const PFC={};
 function portrait(el,key,flip){if(!el||!window.NXSP||!NXSP.has(key))return;const M=NXSP.META[key];el.innerHTML='';const c=doc.createElement('canvas');c.width=c.height=96;el.appendChild(c);
@@ -712,12 +714,14 @@ function preview(style){if(D&&!D.preview)return;if(!root)build();['#ndA','#ndB']
 let RU=null;
 const rushSt=()=>{const p=g('PRO');if(!p)return{best:{k:0,t:0},d:'',runs:0};const r=p.rush||(p.rush={best:{k:0,t:0},d:'',runs:0});let td='';try{td=today()}catch(e){}if(r.d!==td){r.d=td;r.runs=0}return r};
 function rush(){if(D)return false;const all=Object.keys(RUSHN).filter(w=>window.NXSP&&NXSP.has(w));for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
+ /* 2.0.21: offline, worlds whose fighters are downloaded go first (js/nxload.js) */
+ if(navigator.onLine===false&&window.NXLOAD){const r=w=>NXLOAD.ok(w)?0:1;all.sort((a,b)=>r(a)-r(b))}
  const st=rushSt();RU={list:all.slice(0,5),stage:0,kills:0,hp:null,mhp:null,t0:Date.now(),paid:st.runs<3};st.runs++;try{LS.set('ms_pro',g('PRO'))}catch(e){}rushStage();return true}
 function rushStage(){const i=RU.stage,w=RU.list[i];RUSHW=w;let pn='YOU';try{pn=(g('PRO')&&g('S')&&g('S').n1)||'YOU'}catch(e){}
  const G={rush:1,d:i<2?'Medium':'Hard',mode:'AI',D:{boss:[1,60+30*i],acc:Math.min(.85,.55+.07*i),name:bossName()},pow:[{SCAN:2,FOCUS:1,SHIELD:2,RISK:1,STEAL:1,JAM:1},{}],dmg:[0,0],mut:'',cf:null,bane:0,special:'',pers:(()=>{try{return Object.keys(PERS)[0]}catch(e){return ''}})(),names:[pn,bossName()],score:[0,0]};
- RU.G=G;let gone=0;const it=rushCard(),go=()=>{if(gone)return;gone=1;it.classList.add('out');setTimeout(()=>it.remove(),600);open(G,0);
+ RU.G=G;let gone=0;const it=rushCard(),rd=window.NXLOAD?NXLOAD.duel(it,0,w):Promise.resolve(),go=()=>{if(gone)return;gone=1;it.classList.add('out');setTimeout(()=>it.remove(),600);open(G,0);
   D.bhp=D.bmax=130+35*i;if(RU.hp!=null){D.hp[0]=RU.hp;D.mhp[0]=RU.mhp}D.potions=1;hud()};
- it.addEventListener('click',()=>{if(Date.now()-it._t0>700)go()});setTimeout(go,RM()?1200:2400)}
+ it.addEventListener('click',()=>{if(Date.now()-it._t0>700)rd.then(go)});setTimeout(()=>rd.then(go),RM()?1200:2400)}
 function rushCard(){const w=RUSHW,it=doc.createElement('nd-intro');it._t0=Date.now();it.style.setProperty('--ac',AC[w]||'#ffb347');
  it.innerHTML=`<nd-ib></nd-ib><nd-ik>BOSS BLITZ · BOSS ${RU.stage+1} OF ${RU.list.length}</nd-ik><nd-it>⚡ BOSS BLITZ ⚡</nd-it><nd-vs><nd-iv class="a"></nd-iv><nd-ix>VS</nd-ix><nd-iv class="b"></nd-iv></nd-vs>
  <nd-in>${bossName()}</nd-in><nd-ig>${(TAG[w]||'')}</nd-ig><nd-ir>${RU.hp!=null?`❤️ ${Math.round(RU.hp)}/${RU.mhp} carried over`:'Five bosses. One life bar.'}</nd-ir><nd-iskip>tap to start</nd-iskip>`;doc.body.appendChild(it);
@@ -760,5 +764,5 @@ doc.addEventListener('click',e=>{const b=e.target.closest('#nxD #ndPauseB,#nxD [
  if(b.dataset.pz==='quit'){if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='TAP AGAIN: COUNTS AS A LOSS';return}
   duelPause(false);if(D&&!D.done){if(D.preview)return end(0);D.hp[D.cur]=0;D.lock=true;clearInterval(tmr);hud();bossWins()}}},true);
 doc.addEventListener('visibilitychange',()=>{if(doc.hidden&&D&&!D.done&&!D.preview&&root&&root.classList.contains('on'))duelPause(true)});
-window.NXDUEL={_state:()=>D,_rres:k=>{if(!RU)return;RU.kills=k;rushResult()},_mon:(id)=>{if(D&&!D.mon){const t=monSpawn('surprise',id);info(t||'')}},pause:duelPause,rush,rushBest:()=>rushSt().best,_sur:k=>{if(D)D.forceSur=k},preview,scene:w=>{const a=(ARENA[w]||ARENA.roman)[0];return{bg:`img/arenas/${a}_bg.webp`,fr:AFRONT.test(a)?`img/arenas/${a}_fr.webp`:'',px:APIX.test(a)}},world:()=>W()};
+window.NXDUEL={arenas:w=>(ARENA[w]||ARENA.roman).slice(),afront:a=>AFRONT.test(a),mons:()=>MONS,minion:w=>'minion_'+(MIN[w]||'zombie'),_state:()=>D,_rres:k=>{if(!RU)return;RU.kills=k;rushResult()},_mon:(id)=>{if(D&&!D.mon){const t=monSpawn('surprise',id);info(t||'')}},pause:duelPause,rush,rushBest:()=>rushSt().best,_sur:k=>{if(D)D.forceSur=k},preview,scene:w=>{const a=(ARENA[w]||ARENA.roman)[0];return{bg:`img/arenas/${a}_bg.webp`,fr:AFRONT.test(a)?`img/arenas/${a}_fr.webp`:'',px:APIX.test(a)}},world:()=>W()};
 })();

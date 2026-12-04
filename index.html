@@ -518,7 +518,7 @@ html:not(.noaris) #fcAlt{display:none!important}
    Coming back from the background never replays it, even if the phone reloaded the page meanwhile (sessionStorage 'ms_spl'
    lives until the app/tab is closed; world switches and other reloads skip it too). Tap skips. Animation and colours are CSS at the top of #spl. */
 (function(){
-window.APP_VER='2.0.20';
+window.APP_VER='2.0.21';
 const RMq=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let tm=[];
 function setVer(){const t=document.getElementById('verTx');if(t)t.textContent='Version '+APP_VER;const v=document.getElementById('splV');if(v)v.textContent=APP_VER.toUpperCase()}
@@ -572,8 +572,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <link rel="stylesheet" href="nxcomp.css">
 <link rel="stylesheet" href="nxallies.css">
 <link rel="stylesheet" href="nxtower.css">
+<link rel="stylesheet" href="nxsword.css">
 <link rel="stylesheet" href="nxkeys.css">
 <link rel="stylesheet" href="nxcards.css">
+<link rel="stylesheet" href="nxgen.css">
 <script src="js/nxcomp.js"></script>
 <script src="js/nxallies.js"></script>
 <link rel="stylesheet" href="nxduel.css">
@@ -581,13 +583,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="js/nxduel.js"></script>
 <script src="js/nxeco.js"></script>
 <script src="js/nxfront.js"></script>
+<script src="js/nxgen.js"></script>
 <link rel="stylesheet" href="nxtug.css">
 <script src="js/nxtug.js"></script>
 <script src="js/nxrush.js"></script>
 <script src="js/nxhall.js"></script>
 <script src="js/nxmenus.js"></script>
 <script src="js/nxtower.js"></script>
+<script src="js/nxsword.js"></script>
 <script src="js/nxkeys.js"></script>
 <script src="js/nxcards.js"></script>
 <script src="js/nxaudio.js"></script>
+<script src="js/nxjam.js"></script>
+<link rel="stylesheet" href="nxtut.css">
+<script src="js/nxtut.js"></script>
+<link rel="stylesheet" href="nxgift.css">
+<script src="js/nxgift.js"></script>
+<link rel="stylesheet" href="nxloot.css">
+<script src="js/nxloot.js"></script>
+<script src="js/nxmsfx.js"></script>
+<script src="js/nxnamebad.js"></script>
+<script src="js/nxname.js"></script>
+<script src="js/nxload.js"></script>
 </body></html>

@@ -721,6 +721,7 @@ window.ARIS={
  toggle(){on=!on;try{localStorage.setItem('ms_aris',on?'1':'0')}catch(e){}D.documentElement.classList.toggle('noaris',!on);if(on)setTimeout(greet,200);return on},
  end(win,draw,boss){if(!on)return;lastAct=Date.now();const m=draw?'think':win?'cheer':'sad',t=draw?pick('draw'):win?pick(boss?'boss':'win'):pick('lose');
   inst.forEach(a=>{if(a.kind!=='end')return;clearTimeout(a.mt);setMood(a,m);say(a,t,7000);a.mt=setTimeout(()=>setMood(a,win?'happy':'idle'),7500)})},
+ mkTut(p){const a=mk('arTut',p,null,'tour');return{mood:m=>setMood(a,m)}},/* nxtut: Aris for the practice round */
  tour(i,n,mm){inst.forEach(a=>{if(a.kind!=='tour')return;setMood(a,mm&&mm[i]?mm[i]:i===0?'wave':i===n-1?'cheer':['think','happy','idle','wow'][i%4])})},
  onToast(h){if(!on)return;const t=String(h).replace(/<[^>]*>/g,' ');if(Date.now()-lastToast<1500)return;
   if(/RANK UP/i.test(t)){lastToast=Date.now();mood('cheer',2400,pick('rank'),3000)}

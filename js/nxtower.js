@@ -57,7 +57,7 @@ function guard(x){const k=guardKey(x);GU.classList.toggle('on',!!k);GU.classList
 function hp(x){if(!GU.classList.contains('on'))return;const r=Math.max(1,(x.kHi-x.kLo+1)||1),r0=Math.max(2,x.R0||r),v=Math.max(.06,Math.min(1,Math.log2(r)/Math.log2(r0),1-(x.gd||0)));HP.style.width=(v*100).toFixed(0)+'%'}
 function tag(x){const t=x.tw,s=x.sur,L=[];if(s==='dark')L.push('🌑 DARK FLOOR');if(s==='shift')L.push('🌀 SHIFTING FLOOR');if(s==='treasure')L.push('💰 TREASURE FLOOR');if(s==='mirror')L.push('🪞 MIRROR FLOOR');if(s==='double')L.push('👹👹 DOUBLE TROUBLE');if(s==='armory')L.push('⚔️ ARMORY');
  if(t&&!big(x))L.push(t.e+' '+t.n);TAG.textContent=L.join(' · ');TAG.classList.toggle('on',!!L.length)}
-function render(f){const x=X_();if(!x)return;aris();torches();
+function render(f){const x=X_();if(!x)return;try{window.NXLOAD&&NXLOAD.warm(NXLOAD.towerSet((x.f||f||1)+1),-1)}catch(e){}aris();torches();
  if(shown!==f){FLS.innerHTML='';FLS.appendChild(floorEl(f));shown=f}
  guard(x);tag(x);CH.classList.toggle('on',x.sur==='treasure'&&x.nwF);CH.classList.remove('open');{const ci=CH.querySelector('img');if(ci)ci.src='img/chests/chest1_closed.webp'}st.dataset.sur=x.sur||'';
  twin(x);SWS.classList.toggle('on',x.sur==='armory'&&!!x.nwF);
@@ -271,5 +271,8 @@ function powerFx(kind){if(RM())return;const fx=doc.createElement('nx-twpow');fx.
  if(kind==='focus'&&GU.classList.contains('on')){const r=doc.createElement('nx-twlock');GU.appendChild(r);setTimeout(()=>r.remove(),1400)}
  if(kind==='scan'){const rg=doc.getElementById('mgRange');if(rg)rg.animate([{filter:'none'},{filter:'drop-shadow(0 0 12px #6fd3ff) brightness(1.5)'},{filter:'none'}],{duration:900})}}
 wrap('twPow',function(){const x=X_();return x?{sc:x.sc,fo:x.fo}:null},(pre)=>{const x=X_();if(!x||!pre||x.k!=='tower')return;if(x.sc<pre.sc)powerFx('scan');else if(x.fo<pre.fo)powerFx('focus')});
-window.NXTOWER={render,surprise,stage:st};
+/* 2.0.21: the art a floor can show (guardian, double-trouble second monster, room picture), for js/nxload.js to preload */
+function need(f){const t=f%100===0?{b:1,n:''}:f%50===0?{n:'TITAN'}:f%10===0?{n:'GUARDIAN'}:{n:''},k=guardKey({f,tw:t}),p=MINI_POOL.filter(q=>has(q)&&q!==k);
+ return [k,p[hash(f*11+5)%p.length],`img/arenas/${room(f)[0]}_bg.webp`].filter(Boolean)}
+window.NXTOWER={render,surprise,stage:st,need};
 })();

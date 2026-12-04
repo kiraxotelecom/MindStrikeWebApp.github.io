@@ -552,7 +552,7 @@ const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,rndS=(a,b)=>{let n,i=0;do{n
 const isPrime=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
 // ---- audio ----
 const A={};['ding','buzz','fanfare','click','powerup','glitch','whoosh'].forEach(n=>A[n]=new Audio(`audio/${n}.wav`));
-const M={};['theme','boss','pvp'].forEach(n=>{M[n]=new Audio(`audio/${n}.mp3`);M[n].loop=true});let curM=null;
+const M={};['theme','boss','pvp'].forEach(n=>{M[n]=new Audio();if(n!=='theme')M[n].preload='none';M[n].src=`audio/${n}.mp3`;M[n].loop=true});let curM=null;
 var MG,SG,R;const applyVol=()=>{Object.values(M).forEach(m=>m.volume=R?1:S.music);Object.values(A).forEach(a=>a.volume=R?1:S.sfx);if(R){MG.gain.value=S.music;SG.gain.value=S.sfx}};
 const sfx=n=>{if(S.mute||!A[n])return;try{A[n].currentTime=0;A[n].play().catch(()=>{})}catch(e){}};
 /* 1.9.51: Memory Echo is played by ear, so the music stays off while a round is on the board */
@@ -1271,7 +1271,7 @@ if(PRO.pv&&!PRO.pv.done){const c=document.createElement('button');c.id='pvChip';
 if(PRO.wn179){delete PRO.wn179;LS.set('ms_pro',PRO);setTimeout(()=>{const o=document.createElement('div');o.id='wnPop';o.innerHTML=`<div class=\"card\"><h2>🛂 Passport Restored</h2><p>Nothing you earned is lost. Your conquered regions and mini game mastery all count toward your stamps.</p><p>A stamp needs a <b>conquered region</b> plus <b>${STAMP_PTS} mastery points</b> in that world’s own game. Tap your Passport to see what each stamp still needs.</p><button id=\"wnOk\" style=\"width:100%\">GOT IT</button></div>`;document.body.appendChild(o);o.querySelector('#wnOk').onclick=()=>o.remove()},1200)}
 if(PRO.wn7){const w7=PRO.wn7;delete PRO.wn7;LS.set('ms_pro',PRO);setTimeout(()=>{const o=document.createElement('div');o.id='wnPop';const ls=(w7.lost||[]).map(w=>WORLDS[w]?WORLDS[w].e+' '+WORLDS[w].n:'').filter(Boolean);
  o.innerHTML=`<div class="card"><h2>💎 Preventing inflation</h2><p>To stop gems losing their value, every player's gems were <b>cut in half</b>${w7.from?`: <b>${w7.from} → ${w7.to} 💎</b>`:''}. Your coins and XP are safe.</p><p>Every world except Roman now needs a <b>rank</b>, and your 🛂 <b>Passport</b> grows when you <b>conquer a region</b> in a world.${ls.length?` The worlds you had bought were removed: <b>${ls.join(', ')}</b>.`:''}</p><button id="wnOk" style="width:100%">GOT IT</button></div>`;document.body.appendChild(o);o.querySelector('#wnOk').onclick=()=>o.remove()},900)}
-{const wm=WORLDS[WID]&&WORLDS[WID].mus;if(wm){const a=new Audio(`audio/theme_${wm}.mp3`);a.loop=true;M.theme=a;applyVol()}}
+{const wm=WORLDS[WID]&&WORLDS[WID].mus;if(wm){try{M.theme.preload='none'}catch(e){}const a=new Audio(`audio/theme_${wm}.mp3`);a.loop=true;M.theme=a;applyVol()}}
 const LX=(()=>{const W=WID&&WORLDS[WID];if(!W||!W.lex)return null;const map={},esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),
   up=x=>x.toUpperCase(),cf=x=>x[0].toUpperCase()+x.slice(1),te=x=>x.replace(/\b[a-z]/g,c=>c.toUpperCase()),tt=x=>te(x).replace(/ (Of|The|To|And|A)\b/g,m=>m.toLowerCase());
  W.lex.forEach(([a,b])=>[[a,b],[cf(a),cf(b)],[up(a),up(b)],[te(a),te(b)],[tt(a),tt(b)]].forEach(([k,v])=>{map[k]=v}));
@@ -2156,7 +2156,7 @@ async function evClock(){if(Date.now()-EVCK<6e4)return;EVCK=Date.now();try{const
 const EV_BSUB=['fuck','bitch','cunt','nigg','pussy','whore','motherf','asshole','bastard','wank','blowjob'],
  EV_BWORD=['shit','shithead','ass','sex','fag','cock','dick','anal','anus','tit','tits','rape','rapist','nazi','hitler','porn','penis','vagina','poop','kkk','dildo','cum','piss','twat','slut'];
 function evBad(n){const m={0:'o',1:'i',3:'e',4:'a',5:'s','$':'s','@':'a','!':'i',7:'t'},s=String(n||'').toLowerCase().replace(/[013457$@!]/g,c=>m[c]),w=s.split(/[^a-z]+/).filter(Boolean);return w.some(x=>EV_BWORD.includes(x)||EV_BSUB.some(b=>x.includes(b)))}
-const evName=n=>evBad(n)?'LEGIONARY':String(n).replace(/[<>&]/g,''),evSafe=n=>evBad(n)?'LEGIONARY':String(n||'PLAYER').toUpperCase().replace(/[<>&]/g,'').slice(0,12);
+const evName=n=>window.NXNAME?NXNAME.show(n):evBad(n)?'LEGIONARY':String(n).replace(/[<>&]/g,''),evSafe=n=>window.NXNAME?NXNAME.send(n):evBad(n)?'LEGIONARY':String(n||'PLAYER').toUpperCase().replace(/[<>&]/g,'').slice(0,12);/* nxname.js: safe names */
 function evBadgeTxt(){const b=(PRO.ev&&PRO.ev.badges||[]).filter(x=>x.t==='champ');return b.length?' · 👑 Week '+b[b.length-1].n+' Champion':''}
 const evBadgeList=()=>(PRO.ev&&PRO.ev.badges||[]).map(b=>(b.t==='champ'?'👑 Week '+b.n+' Champion':'🥈 Week '+b.n+' Podium')).join(' · ');
 function evPrime(r,a,b){const p=[];for(let i=a;i<=b;i++)if(isPrime(i)&&!/^(\d)\1+$/.test(''+i))p.push(i);return p[Math.floor(r()*p.length)]}
@@ -2918,56 +2918,7 @@ setTimeout(chestCheck,900);
 lbShow();
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
-// ---- v30: first-time guided tour (replay from Settings) ----
-(()=>{
-const app=$('#app'),el=document.createElement('div');el.id='tour';
-el.innerHTML='<div id="tSpot"></div><div id="tCard"><h3 id="tH"></h3><p id="tP"></p><div id="tDots"></div><div id="tBtns"><button id="tSkip">SKIP</button><button id="tNext" class="bm-cta">NEXT</button></div></div>';
-app.appendChild(el);
-const ST=[
- [null,'⚔️ WELCOME, LEGIONARY','Welcome to <b>MindStrike 2: Nexus</b>! The goal is simple: <b>Guess the secret number</b>. Every guess tells you <b>Higher or lower</b> and how <b>Hot or cold</b> you are. Fewer tries = more points. Let’s take a quick tour (20 seconds).'],
- ['#prof','🛡️ YOUR RANK CARD','This shows your <b>rank, XP, win streak and wins</b>. Win matches to earn XP, rank up, and unlock new modes and rewards.'],
- ['#mapBtn','🗺️ CONQUEST MAP','Fight through <b>eight regions, from Gaul to Rome</b>. Win battles to collect ⭐ stars and unlock the next region. Conquered lands can rise in rebellion, so come back to crush the rebels!'],
- ['#miniBtn','🎮 MINI GAMES','Special game modes that <b>Unlock as your rank grows</b>, each with its own best score.'],
- ['#dailyBtn','⚔️ ARENA TRIALS','<b>Your daily and weekly challenges.</b> Pick ☀️ <b>Daily Strike</b> (same numbers for everyone, build a 🔥 streak), 📜 <b>Riddle Scroll</b> (a daily logic puzzle) or 🏆 <b>Colosseum</b> (a world contest all week — 1 run a day (extra runs cost gems), your best run each day counts, climb the 🏆 leaderboard for rewards).'],
- ['#chalBtn','🤝 BATTLE FRIENDS','<b>Duel a friend live</b> from any network. Pick a mode to make a room and share the code, or paste a friend\'s code or invite link to join.'],
- ['#shopBtn','🛒 THE ARMORY','Spend the 💰 coins you win on <b>Gear, powers and daily market deals</b> to get stronger.'],
- ['#questBtn','📜 QUESTS','Complete deeds, then <b>claim coins and XP</b>. A red number means rewards are waiting for you.'],
- ['#play','🏛️ ENTER THE ARENA','Ready to fight? Tap here to play <b>against the Imperator (1 player)</b> or <b>2 players on one phone</b>.'],
- ['.sub2','🏆 HALL · ❓ HELP · ⚙️ SETTINGS','See the <b>Best scores</b>, read the <b>Full rules</b>, or open <b>Settings</b>.'],
- ['#setRow','⚙️ SETTINGS','Sound, timer and <b>Daily reminders</b> live here. You can <b>Replay this tutorial anytime</b> from Settings. Good luck, legionary! 🏆']];
-let i=0;const $t=id=>el.querySelector(id);
-function pos(){
- const st=ST[i],t=st[0]?$(t0()):null;
- function t0(){return st[0]}
- el.classList.toggle('mid',!t);
- const card=$t('#tCard'),sp=$t('#tSpot'),ar=app.getBoundingClientRect();
- if(!t){card.style.top='50%';card.style.bottom='auto';card.style.transform='translate(-50%,-50%)';return}
- card.style.transform='translateX(-50%)';
- const r=t.getBoundingClientRect(),pd=6;
- sp.style.cssText=`left:${r.left-ar.left-pd}px;top:${r.top-ar.top-pd}px;width:${r.width+pd*2}px;height:${r.height+pd*2}px`;
- const below=ar.bottom-r.bottom,above=r.top-ar.top;
- if(below>=above){card.style.top=Math.min(r.bottom-ar.top+16,ar.height-card.offsetHeight-8)+'px';card.style.bottom='auto'}
- else{card.style.top=Math.max(r.top-ar.top-16-card.offsetHeight,8)+'px';card.style.bottom='auto'}
-}
-function draw(){
- const st=ST[i];$t('#tH').textContent=st[1];$t('#tP').innerHTML=st[2];
- $t('#tDots').innerHTML=ST.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');
- $t('#tNext').textContent=i===ST.length-1?'LET’S GO!':i===0?'START TOUR':'NEXT';
- $t('#tSkip').style.display=i===ST.length-1?'none':'';
- const t=st[0]?$(st[0]):null;if(t)t.scrollIntoView({block:'center',behavior:'instant'});
- requestAnimationFrame(()=>requestAnimationFrame(pos));
- try{window.ARIS&&ARIS.tour(i,ST.length)}catch(e){}
-}
-function open(){i=0;app.classList.add('touring');el.classList.add('on');draw()}
-function close(){el.classList.remove('on');app.classList.remove('touring');LS.set('ms_tour',1);const h=$('#s-home');h&&(h.scrollTop=0)}
-$t('#tNext').onclick=()=>{try{sfx('click')}catch(e){}if(i>=ST.length-1)close();else{i++;draw()}};
-$t('#tSkip').onclick=close;
-addEventListener('resize',()=>{if(el.classList.contains('on'))draw()});
-$('#tutBtn').onclick=()=>{try{sfx('click')}catch(e){}home();setTimeout(open,450)};
-// auto-start once for brand-new players
-addEventListener('load',()=>{if(LS.get('ms_tour',0)||PRO.m||PRO.xp)return;let n=0;const w=setInterval(()=>{if(++n>60||LS.get('ms_tour',0)){clearInterval(w);return}
- if($('#chest').classList.contains('on')||!$('#s-home').classList.contains('on'))return;clearInterval(w);open()},800)});
-})();
+// ---- v30 text tour retired: the playable tutorial lives in js/nxtut.js ----
 
 // ---- v29: install help + daily reminders ----
 (()=>{

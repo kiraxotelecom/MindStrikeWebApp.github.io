@@ -20,7 +20,7 @@ const OPT=Object.assign({lad:1,pw:1},LS.get('ms_oopt',{}));
 let F=null,uid='',code='',role='',R=null,unsub=null,conn=null,secret=0,hostK={h:0,g:0},lastG=0,ended=true,hist=[],myK=0,lastFin='',left=true,timer=0,tt=0,dt=0,sentTk=-1,tkSeen=-1,tkAt=0,tick=0,tk=0,logN=0,tzSeen={h:0,g:0},tzLast=0,tzT=0,recId='',drSig='';
 let net=true,fbOn=true,away=false,awayAt=0,backAt=0,rKey='',curMid=-1,sealKey='',salt='',jP={},feed=[],lastJ=0,rvKey='',sealOk=null,vDone='',goKey='',setKey='',setAt=0,chg={scan:2,focus:2,mark:1},pwKey='',wl=null;
 const showP=id=>PANELS.forEach(p=>$('#'+p).hidden=p!==id),err=m=>{$('#oErr').textContent=m||''};
-const rname=()=>$('#oName').value.trim().toUpperCase().slice(0,12);
+const rname=()=>{const v=$('#oName').value.trim().toUpperCase().slice(0,12);return window.NXNAME?(NXNAME.ok(v)?NXNAME.clean(v):''):v};
 const ref=p=>F.D.ref(F.db,p),upd=o=>F.D.update(ref('rooms/'+code),o).catch(()=>{});
 const why=e=>{const m=String(e&&(e.code||e.message)||e);return /operation-not-allowed|admin-restricted/i.test(m)?'Turn on Anonymous sign-in in Firebase (Authentication, then Sign-in method).':/permission/i.test(m)?'The database rules are not set yet (Realtime Database, then Rules).':navigator.onLine?'Could not reach the online service. Try again.':'You are offline. Online play needs internet.'};
 const has=(w,id)=>!!(R&&R.relics&&R.relics[w]&&R.relics[w].split(',').includes(id));
@@ -104,7 +104,7 @@ function lobby(){showP('oLobby');const g=R.guest,m=R.cfg.mode||'turn',extra=(R.c
  $('#oWait').textContent=role==='h'?(g?g.name+' has joined. Start when ready.':'Waiting for your friend to enter the code…'):'Joined '+R.host.name+'’s room. Waiting for the host to start…';
  $('#oStart').textContent=m==='tug'?'START TUG OF WAR':'START THE DUEL';$('#oStart').style.display=role==='h'&&g?'':'none';$('#oShare').style.display=role==='h'?'':'none'}
 const hearts=(n,u,p)=>hrtRow(n,u,p||0);
-const nmOf=r=>r==='h'?R.host.name:(R.guest?R.guest.name:'?');
+const nmOf=r=>{const n=r==='h'?R.host.name:(R.guest?R.guest.name:'?');return window.NXNAME&&n!=='?'?NXNAME.show(n):n};
 const relStr=w=>(R.relics&&R.relics[w]||'').split(',').filter(Boolean).map(id=>`<span title="${RELICS[id][1]}: ${RELICS[id][2]}">${RELICS[id][0]}</span>`).join(' ');
 function logOf(){return R.log?Object.keys(R.log).sort().map(k=>R.log[k]):[]}
 function tickUi(){netUi();const t=$('#oTurn');if(!t)return;if(!R||left){t.textContent='';t.className='';return}

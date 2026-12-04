@@ -8,6 +8,8 @@ Developed by **Kirabo Isa Bilal**.
 
 **Bump `V` in `sw.js` whenever you change files** so players get the update (2.0.9 now). `APP_VER` is in the `splJs` script in `index.html` (also 2.0.9).
 
+**Light first load (2.0.21):** `CORE` in `sw.js` precaches only the page, scripts, styles, home art and small sounds (~5.5 MB). Everything else in `img/` and `audio/` is cached on first use in the `ms-assets` cache (kept across versions, re-checked once per version with a cheap 304). `js/nxload.js` makes each mode wait for its sprites before it shows (duel/rush title card, or a small cover over Tower, KiraVault, Tug) and warms the rest in the background once the home screen is idle. New script/CSS files still go in `CORE`; new art outside `img/bosses` goes in the `REST` list at the top of `js/nxload.js`.
+
 ## 2.0.9 — Companions, Fairy Aris, tidier menus
 - **Conquest Map + Seasonal Marathon** (js/nxmenus.js): region chips with one region shown and a painted backdrop per region; the marathon in tabs (Map · Rewards · Quests · Trophies) with a themed backdrop.
 - **Companions** (js/nxcomp.js, nxcomp.css, 🔮 COMPANIONS in the Armory, PRO.comp): one per Boss Duel, called with the SUMMON button (which replaces SCAN in duels); two powers each with limited uses: Seer 💎30 (Odd or Even ×1, Half Sight ×1), Healer 💎35 (Mend ×2, Ward ×1), Hunter 💎40 (Volley 18 dmg ×1, Pinpoint last digit ×1). Sheets seer_*, comp_healer_*, comp_hunter_*.

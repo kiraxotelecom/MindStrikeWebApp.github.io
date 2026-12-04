@@ -1,0 +1,19 @@
+/* MindStrike 2 Nexus — EQUIP A SWORD (js/nxsword.js) */
+nx-eqsw,nx-eqtip{display:block}
+/* sword on Aris's back: placed by JS just before her sprite (so it is drawn behind her) */
+nx-eqsw{position:absolute;pointer-events:none;transform-origin:50% 60%;rotate:-58deg;animation:eqBob 2.4s ease-in-out infinite;transition:opacity .4s}
+nx-eqsw img{width:100%;height:100%;display:block;filter:drop-shadow(0 0 5px var(--rc)) drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+nx-eqsw.swing{animation:eqSwing .5s cubic-bezier(.2,.9,.3,1),eqBob 2.4s ease-in-out .5s infinite}
+nx-eqsw.ko{opacity:0}
+@keyframes eqBob{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes eqSwing{0%{rotate:-58deg}35%{rotate:-20deg;scale:1.12;filter:brightness(1.6)}100%{rotate:-58deg}}
+/* sword book: equip */
+nx-swi[data-eqsw]{cursor:pointer;position:relative;transition:transform .15s}
+nx-swi[data-eqsw]:active{transform:scale(.94)}
+nx-swi.sweq{background:color-mix(in srgb,var(--rc) 22%,rgba(0,0,0,.35));box-shadow:0 0 0 2px var(--rc),0 0 14px var(--rc)}
+nx-swi.sweq::after{content:'✅';position:absolute;top:-7px;right:-6px;font-size:.95rem;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+nx-swi.swpop img{animation:eqPop .45s ease-out}
+@keyframes eqPop{40%{transform:scale(1.25) rotate(-12deg)}}
+nx-eqtip{margin:10px 0 0;font:800 .8rem system-ui,sans-serif;color:#ffd77a}
+nx-eqtip:empty{display:none}
+@media (prefers-reduced-motion:reduce){nx-eqsw,nx-eqsw.swing,nx-swi.swpop img{animation:none}}
