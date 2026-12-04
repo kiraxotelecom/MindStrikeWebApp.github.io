@@ -128,7 +128,8 @@ const _cb=campBtns;campBtns=function(w){camp.evNext=null;const m=$('#mapB'),c=G&
 const _pu=profUI;profUI=function(){const r=_pu.apply(this,arguments);try{svTile()}catch(e){}return r};
 $('#seasonBtn').onclick=()=>{sfx('click');play('theme');svOpen()};
 /* v116: the Marathon banner shows 2 days before a marathon starts, all through it, and 1 day after it ends. Rewards left unclaimed are delivered automatically (deliver) and listed in a 📬 notice on the home screen (PRO.svh) until the player taps it, so nothing is lost if the phone was away at the end. */
-const PRE=2*DAY,POST=1*DAY;
+/* 2.0.24: shows 3 days before and hides as soon as the marathon ends (user request) */
+const PRE=3*DAY,POST=0;
 const lastCard=()=>{const h=(PRO.svh||[])[0];return h?`<h2 class="qh">📬 LAST MARATHON</h2><div class="card" style="margin:0"><b>${h.e} ${h.n}</b> · ${h.mp} ${h.e}<br><small>Delivered automatically:<br>${h.it.join('<br>')}</small></div>`:''};
 function svVis(){const b=$('#seasonBtn');if(!b)return;const p=ph(),t=Date.now(),post=!p.live&&t<p.en+POST,pre=!p.live&&p.nx-t<=PRE;
  if(p.live||post||pre)b.style.removeProperty('display');else b.style.setProperty('display','none','important');

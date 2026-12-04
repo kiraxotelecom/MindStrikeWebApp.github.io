@@ -1,0 +1,42 @@
+/* REBEL LOSS (js/nxrebel.js): lost territory on the Conquest map + win-it-back pop */
+#mapList .mreg.rbL{border-color:#c0392b!important;filter:saturate(.45)}
+#mapList .mreg.rbL h3 span:last-child{color:#ff6b5b}
+#mapList .mreg.rbL .mrow{opacity:.45}
+.mreg.rbFall{animation:rbFall .9s ease-out}
+.mreg.rbFall .rbF{animation:rbDrop .9s cubic-bezier(.3,1.6,.5,1)}
+@keyframes rbFall{0%{transform:none;filter:none}15%{transform:translateX(-6px) rotate(-1deg)}30%{transform:translateX(6px) rotate(1deg)}45%{transform:translateX(-4px)}60%{transform:translateX(3px)}100%{transform:none}}
+@keyframes rbDrop{0%{transform:translateY(-40px) scale(1.8);opacity:0}100%{transform:none;opacity:1}}
+.rbBan{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 8px}
+.rbBan .rbF{line-height:0}
+.rbBan .rbF .rbI{width:40px;height:40px}
+.rbBan button,.grr.rbRow button{min-width:0;padding:6px 12px;font-size:.95rem;border-radius:12px;background:linear-gradient(#ffd75e,#e0a21c);color:#2a1600;border:2px solid #fff3;font-weight:800;filter:none}
+.rbBan button.rbGo,nx-rb .rbGo{background:linear-gradient(#ff7a5c,#c0392b);color:#fff}
+#cbB .rbWarn{margin-top:6px;color:#ff8b7b;font-weight:700}
+.rbTag{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;padding:4px 12px;border-radius:999px;background:#5a120c;border:2px solid #ff6b5b;color:#ffd9d4;font-weight:800;letter-spacing:.06em;animation:rbPop .6s cubic-bezier(.3,1.6,.5,1) both}
+.rbTag i{font-style:normal;font-size:1.4em;display:inline-block;animation:rbDrop .8s .2s cubic-bezier(.3,1.6,.5,1) both}
+.rbTag.back{background:#0f4a22;border-color:#5be38a;color:#dcffe7}
+@keyframes rbPop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+nx-rb{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);opacity:0;transition:opacity .2s;padding:16px}
+nx-rb.on{opacity:1}
+nx-rbx{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:min(100%,300px);padding:18px 16px 14px;border-radius:18px;background:linear-gradient(#2a1410,#140806);border:2px solid var(--gold,#e0b04c);color:#fff;text-align:center;box-shadow:0 10px 40px #000a;transform:scale(.85);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+nx-rb.on nx-rbx{transform:none}
+nx-rbx.shk{animation:rbFall .5s}
+nx-rbx h3{margin:0;color:var(--gold,#e0b04c);letter-spacing:.1em}
+nx-rbx p{margin:0;font-weight:700}
+nx-rbx small{opacity:.75}
+nx-rbx .rbX{position:absolute;top:6px;right:6px;min-width:0;width:34px;height:34px;padding:0;border-radius:50%;font-size:1rem}
+nx-rbf{position:relative;width:70px;height:70px;font-size:3.2rem;line-height:70px}
+nx-rbf i{position:absolute;inset:0;font-style:normal}
+nx-rbf .a{animation:rbSwapA 2.4s infinite}
+nx-rbf .b{animation:rbSwapB 2.4s infinite}
+@keyframes rbSwapA{0%,40%{transform:none;opacity:1}55%,90%{transform:rotateY(90deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes rbSwapB{0%,40%{transform:rotateY(-90deg);opacity:0}55%,90%{transform:none;opacity:1}100%{transform:rotateY(-90deg);opacity:0}}
+.rbBtns{display:flex;gap:10px;margin:4px 0}
+.rbBtns button{min-width:0;padding:10px 16px;font-size:1.1rem;border-radius:14px;background:linear-gradient(#ffd75e,#e0a21c);color:#2a1600;font-weight:800}
+.rbBtns button.no{filter:grayscale(.8);opacity:.6}
+@media (prefers-reduced-motion:reduce){.mreg.rbFall,.mreg.rbFall .rbF,.rbTag,.rbTag i,nx-rbf i,nx-rbx.shk{animation:none}nx-rbf .b{opacity:0}}
+.rbI{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:50%;background:radial-gradient(#ff8a6b,#c0392b 65%,#6e140c);box-shadow:0 0 0 2px #ffd3c9,0 0 10px #ff4a2a;vertical-align:middle;font-style:normal;flex:none}
+.rbI img{width:72%;height:72%;object-fit:contain;filter:drop-shadow(0 1px 1px #0008)}
+nx-rsel button.rbL small .rbI{width:16px;height:16px;box-shadow:0 0 0 1px #ffd3c9}
+.mreg.rbL h3 .rbI{width:20px;height:20px}
+nx-rbf .a .rbI{width:64px;height:64px}

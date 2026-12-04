@@ -47,7 +47,7 @@ const MOVE={roman:['LEGION VOLLEY','next hit +50%'],ice:['DEEP FREEZE','a key is
  cyber:['GLITCH','hint scrambled'],samurai:['IAIDO','next strike ×2'],buganda:['WAR DRUMS','he heals'],astral:['ECLIPSE','range hidden'],
  atlantis:['RIPTIDE','hint hidden'],jungle:['AMBUSH','he strikes first'],elementa:['VOLATILE MIX','you burn 3 turns']};
 const HPB={Easy:120,Medium:160,Hard:220},BDM={Easy:.8,Medium:1,Hard:1.2};
-const POW=[['FOCUS','⚡','DOUBLE'],['SHIELD','🛡️','GUARD'],['RISK','🔥','FURY'],['STEAL','🩸','LEECH'],['HEAL','🧪','HEAL']];
+const POW=[['FOCUS','⚡','DOUBLE'],['SHIELD','🛡️','GUARD'],['RISK','🔥','FURY'],['HEAL','🧪','HEAL']];/* 2.0.24: LEECH removed (the potion already heals) */
 const snd=(f,d,t,v)=>{try{tone(f,d,t,v)}catch(e){}},fx=n=>{try{sfx(n)}catch(e){}},vb=p=>{try{vib(p)}catch(e){}};
 let D=null,root=null,tmr=0,D_SP=null,A_SP=null;
 /* boss reactions: sprite animation when a placeholder sprite is mounted, otherwise the old SVG moods */
@@ -85,7 +85,7 @@ function compUse(id){if(id==='x'){compMenu(false);compOut(1200);hud();return}if(
  if(id==='parity')compSay(`The secret is ${s%2?'ODD':'EVEN'}.`);
  else if(id==='half'){const mid=Math.floor((D.lo+D.hi)/2);if(s>mid)D.lo=mid+1;else D.hi=mid;compSay(`It lies in the ${s>mid?'TOP':'LOWER'} half: ${D.lo}–${D.hi}.`)}
  else if(id==='pin')compSay(`Its last digit is ${s%10<=4?'0 to 4':'5 to 9'}.`);
- else if(id==='mend'){const c=D.cur,amt=Math.min(D.mhp[c]-D.hp[c],Math.round(D.mhp[c]*.25));D.hp[c]+=amt;compSay(amt?`Mend: +${amt} HP.`:'You are already at full health.');
+ else if(id==='mend'){const c=D.cur,amt=Math.min(D.mhp[c]-D.hp[c],Math.round(D.mhp[c]*.25));D.hp[c]+=amt;compSay(amt?`Mend: +${amt} HP.`:'You are already at full health.');if(amt)try{NXPFX.heal($('#ndA'))}catch(e){}
   try{const fl=$('#ndFx'),r=$('#ndA').getBoundingClientRect(),sf=fl.getBoundingClientRect(),d=doc.createElement('nf-dmg');d.className='heal';d.textContent='💚';d.style.cssText=`left:${r.left+r.width/2-sf.left}px;top:${r.top+r.height*.35-sf.top}px`;fl.appendChild(d);setTimeout(()=>d.remove(),1200)}catch(e){}}
  else if(id==='ward'){D.ward=1;compSay('A ward surrounds Aris. His next hit does nothing.');try{$('#ndA').classList.add('ndWard')}catch(e){}}
  else if(id==='volley'){compSay('Volley! 18 damage.');try{const fl=$('#ndFx'),src=doc.querySelector('#nxD nd-seer')||$('#ndA'),ra=src.getBoundingClientRect(),rb=$('#ndB').getBoundingClientRect(),sf=fl.getBoundingClientRect();
@@ -230,13 +230,13 @@ function power(k){if(!D||D.lock||D.done)return;const p=D.G.pow[D.cur];
  if(k==='COMP'){const op=!doc.querySelector('#nxD nd-cbar');compMenu(op);if(op)compIn();else compOut(1200);try{snd(880,.08,'sine',.05)}catch(e){}hud();return}
  /* 2.0.8: healing potion replaces JAM: instant, does not use a power slot */
  if(k==='HEAL'){if(!D.potions){info('🧪 No potions left this duel.');fx('buzz');return}const c=D.cur;if(D.hp[c]>=D.mhp[c]){info('❤️ Already at full health.');return}
-  const amt=Math.min(D.mhp[c]-D.hp[c],Math.round(D.mhp[c]*.25));D.potions--;D.hp[c]+=amt;hud();info(`🧪 <b>POTION:</b> +${amt} HP. ${D.potions} left.`);try{snd(520,.12,'sine',.07);setTimeout(()=>snd(780,.16,'sine',.06),110)}catch(e){}
+  const amt=Math.min(D.mhp[c]-D.hp[c],Math.round(D.mhp[c]*.25));D.potions--;D.hp[c]+=amt;hud();info(`🧪 <b>POTION:</b> +${amt} HP. ${D.potions} left.`);try{window.NXPFX?NXPFX.heal($('#ndA')):(snd(520,.12,'sine',.07),setTimeout(()=>snd(780,.16,'sine',.06),110))}catch(e){}
   try{const fl=$('#ndFx'),r=$('#ndA').getBoundingClientRect(),sf=fl.getBoundingClientRect(),d=doc.createElement('nf-dmg');d.className='heal';d.textContent='💚';d.style.cssText=`left:${r.left+r.width/2-sf.left}px;top:${r.top+r.height*.35-sf.top}px`;fl.appendChild(d);setTimeout(()=>d.remove(),1200);
    $('#ndA').animate([{filter:'none'},{filter:'drop-shadow(0 0 14px #5aff8a) brightness(1.3)'},{filter:'none'}],{duration:700})}catch(e){}return}
  if(k==='FIN'){if(D.meter>=4)finisher();return}
  if(D.used.includes(k)){if(k==='SCAN'){info('🔒 SCAN is already revealed.');return}D.used=D.used.filter(x=>x!==k);p[k]++;apply(k,false);fx('click');hud();return}
  if(!p[k]||D.used.length>=2){if(D.used.length>=2)info('⚡ Max 2 powers per exchange.');fx('buzz');return}
- p[k]--;D.used.push(k);apply(k,true);try{snd(660,.08,'triangle',.06)}catch(e){}hud()}
+ p[k]--;D.used.push(k);apply(k,true);try{window.NXPFX?NXPFX.power(k,$('#ndA')):snd(660,.08,'triangle',.06)}catch(e){}hud()}
 function apply(k,on){if(k==='SCAN'&&on){const mid=(D.lo+D.hi)>>1;if(D.sec>mid)D.lo=mid+1;else D.hi=mid;info(`👁️ <b>SCAN:</b> the secret is in the ${D.sec>mid?'UPPER':'LOWER'} half (${D.lo}–${D.hi}).`)}
  if(k==='FOCUS'){D.ds=on;if(!on)D.first=null}if(k==='SHIELD')D.guard[D.cur]=on?1:0;if(k==='RISK')D.fury=on;if(k==='STEAL')D.leech=on;if(k==='JAM')D.jam=on;
  if(on&&k!=='SCAN')info({FOCUS:'⚡ <b>DOUBLE:</b> two numbers, closer counts. 💥 Miss = he hits harder!',SHIELD:'🛡️ <b>GUARD:</b> the next hit you take is halved.',RISK:'🔥 <b>FURY:</b> ×2 damage if you win, ×1.5 taken if you lose.',STEAL:'🩸 <b>LEECH:</b> heal half the damage you deal.',JAM:'🌀 <b>JAM:</b> he learns nothing from this exchange.'}[k])}
@@ -279,7 +279,7 @@ function resolve(pg){if(pg==null&&D.first!=null){pg=D.first;D.first=null}D.lock=
  const dodge=tier==='blazing'||exact;let bd=pg==null?STRK_T:exact?0:STRK[T[1]];
  /* 2.0.23 DOUBLE risk: two numbers, but if he still strikes back he hits 25% harder, and a bad pick (warm or worse) BACKFIRES: +6 and your meter empties */
  const dsBack=D.ds&&pg!=null&&!exact&&RANK[tier]<RANK.hot;
- bd=Math.round(bd*[1,1,1.1,1.2][D.ph]*TIER[D.btier||'n'].k*(D.volley?1.5:1)*(D.fury?1.5:1)*(D.ds&&bd?1.25:1))+(dsBack?6:0);if(dsBack)D.meter=0;if(bd&&D.guard[D.cur]){bd=Math.ceil(bd/2);D.guard[D.cur]=0}if(bd&&D.ward){bd=0;D.ward=0;setTimeout(()=>{try{$('#ndA').classList.remove('ndWard')}catch(e){}},600)}D.volley=false;
+ bd=Math.round(bd*[1,1,1.1,1.2][D.ph]*TIER[D.btier||'n'].k*(D.volley?1.5:1)*(D.fury?1.5:1)*(D.ds&&bd?1.25:1))+(dsBack?6:0);if(dsBack)D.meter=0;if(bd&&D.guard[D.cur]){bd=Math.ceil(bd/2);D.guard[D.cur]=0;D.gHit=1}if(bd&&D.ward){bd=0;D.ward=0;setTimeout(()=>{try{$('#ndA').classList.remove('ndWard')}catch(e){}},600)}D.volley=false;
  if(mon&&mon.id==='troll'&&monRes!=='kill'&&bd)bd=Math.round(bd*1.15);
  const two=bd>0&&D.dbl;D.dbl=false;if(two)bd*=2;
  if(pg==null)D.revenge=1;
@@ -289,6 +289,12 @@ function resolve(pg){if(pg==null&&D.first!=null){pg=D.first;D.first=null}D.lock=
  const him=pg==null||exact?'':dsBack?' · 💥 <b>Backfire!</b>':dodge?' · 🌀 Dodged!':bd>=STRK.cold?' · 💥 Ouch!':'';
  const shT=shRes==='break'?' · 🛡️💥 <b>Shield broken!</b>':shRes==='soak'?' · 🛡️ Shield!':'';
  info(`${you}${shT}${him}${hint?' · '+hint:''}`);D.dsMsg='';if(shRes){shieldFx(shRes);if(shRes==='break')ann('SHIELD BROKEN!',1000)}if(dsBack)backfireFx();
+ /* 2.0.24 Aris voices + combo + finisher-ready (js/nxpfx.js) */
+ try{if(!D.pvp&&window.NXPFX){const V=NXPFX.voice,won=dmg>0||monRes==='kill';D.combo=won?(D.combo||0)+1:0;
+  if(pg!=null&&!won&&!shRes&&Math.random()<.7)setTimeout(()=>{if(D&&!D.done)V('aris_miss',.85)},bd?2300:700);
+  else if(won&&(exact||D.bhp-dmg<=D.bmax*.35||D.combo>=3)&&D.bhp-dmg>0&&Math.random()<.6)setTimeout(()=>{if(D&&!D.done)V('aris_cheer',.9)},1500);
+  if(D.combo>=3)setTimeout(()=>{if(D&&!D.done)NXPFX.combo($('#ndA'),D.combo)},700);
+  if(D.meter<4)D.rdy=0;const m2=Math.min(4,D.meter+(dmg>0?(exact?2:1):0));if(m2>=4&&!D.rdy){D.rdy=1;setTimeout(()=>{const fb=doc.querySelector('#nxD [data-pw="FIN"]');if(D&&!D.done)NXPFX.ready(fb||$('#ndA'))},1200)}}}catch(e){}
  const after=()=>{D.last=dmg>0?0:1;hud();if(D.bhp<=0)return bossDown();if(D.hp[D.cur]<=0)return knocked(D.cur);if(exact)newSecret(false);checkPhase();setTimeout(next,450)};
  const counter=()=>{if(D.done)return;if(!bd){if(dodge&&pg!=null)dodgeFx();setTimeout(after,dodge?650:150);return}
   if(bd>=14)setTimeout(()=>{vb(pg==null?[140,60,200]:bd>=20?[110,50,170]:[90,40,110])},420);
@@ -327,7 +333,7 @@ function allyAct(){const A=D.ally,el=doc.querySelector('#nxD nd-ally');if(!A||!e
  if(m&&(strong||M.kill!=='hp'))m.dazed=1;try{AL_SP&&AL_SP.play('attack',{rate:1.3})}catch(e){}snd(600,.08,'triangle',.05);
  const land=()=>{if(D.done)return;if(m&&D.mon===m){if(strong){monGone(true)}else if(M.kill==='hp'){m.hp=Math.max(0,m.hp-14);m.el.querySelector('nd-mbar i').style.width=Math.max(0,m.hp/M.hp*100)+'%';monHud();hit(m.el,0,6,false);if(m.hp<=0)monGone(true)}else{hit(m.el,0,6,false)}}
   if(!m||A.splash){const dmg=m?6:A.boss;D.bhp-=dmg;D.dealt[D.cur]+=dmg;hit($('#ndB'),0,dmg,false);try{bmood('hurt')}catch(e){}}
-  if(A.heal){D.hp[D.cur]=Math.min(D.mhp[D.cur],D.hp[D.cur]+A.heal);try{$('#ndA').animate([{filter:'none'},{filter:'drop-shadow(0 0 12px #ffb3f0)'},{filter:'none'}],{duration:600})}catch(e){}}
+  if(A.heal){D.hp[D.cur]=Math.min(D.mhp[D.cur],D.hp[D.cur]+A.heal);try{NXPFX.heal($('#ndA'),0)}catch(e){}try{$('#ndA').animate([{filter:'none'},{filter:'drop-shadow(0 0 12px #ffb3f0)'},{filter:'none'}],{duration:600})}catch(e){}}
   hud();if(D.bhp<=0){clearInterval(tmr);D.lock=true;setTimeout(bossDown,300)}};
  if(A.fx==='blade'&&!RM()){const sf=el.getBoundingClientRect(),tr=tgt.getBoundingClientRect(),dx=tr.left-sf.left-sf.width*.3;try{AL_SP&&AL_SP.play('run',{loop:true})}catch(e){}
   el.animate([{translate:'0 0'},{translate:`${dx}px 0`,offset:.45},{translate:`${dx}px 0`,offset:.6},{translate:'0 0'}],{duration:1100,easing:'ease-in-out'});setTimeout(()=>{try{AL_SP&&AL_SP.play('attack',{rate:1.6})}catch(e){}const sl=doc.createElement('nd-slash');sl.className='heavy';tgt.appendChild(sl);setTimeout(()=>sl.remove(),500);land()},520);setTimeout(()=>{try{AL_SP&&AL_SP.play('idle')}catch(e){}},1150)}
@@ -382,7 +388,7 @@ function monAct(){const m=D.mon;if(!m)return '';const M=MONS[m.id],A=$('#ndA');
  const ouch=(n)=>{D.hp[D.cur]-=n;hit(A,1,n,false,'mon');face('hurt',700);hud();if(D.hp[D.cur]<=0&&!D.done){clearInterval(tmr);D.lock=true;setTimeout(()=>knocked(D.cur),300)}};
  if(m.id==='bats'){pose();if(!RM()){const ar=A.getBoundingClientRect(),mr=m.el.getBoundingClientRect(),dx=ar.left+ar.width*.6-(mr.left+mr.width*.5),dy=ar.top+ar.height*.3-(mr.top+mr.height*.5);m.el.animate([{translate:'0 0'},{translate:`${dx*.5}px ${dy*.2-30}px`,offset:.35},{translate:`${dx}px ${dy}px`,offset:.55},{translate:`${dx*.4}px ${dy*.3-40}px`,offset:.8},{translate:'0 0'}],{duration:1100,easing:'ease-in-out'})}setTimeout(()=>{shot('rings',m.el,A,300,()=>{});ouch(3)},560);return 'The bats swoop and bite!'}
  if(m.id==='bug'){pose();shot('beam',A,$('#ndB'),600,()=>{ouch(4);D.bhp=Math.min(D.bmax,D.bhp+4);hud();$('#ndB').animate([{filter:'none'},{filter:'drop-shadow(0 0 14px #ff2a4a)'},{filter:'none'}],{duration:600})});return 'The blood bug drains your health into the boss.'}
- if(m.id==='chomper'){const p=D.G.pow[D.cur]||{},ks=Object.keys(p).filter(k=>p[k]>0&&k!=='SCAN');pose();if(!ks.length){shot('glob',m.el,A,520,()=>{});return 'Big-Mouth spits at you, but you have no powers left to lose.'}
+ if(m.id==='chomper'){const p=D.G.pow[D.cur]||{},ks=Object.keys(p).filter(k=>p[k]>0&&POW.some(x=>x[0]===k&&k!=='HEAL'));pose();if(!ks.length){shot('glob',m.el,A,520,()=>{});return 'Big-Mouth spits at you, but you have no powers left to lose.'}
   const k=ks[Math.floor(Math.random()*ks.length)];shot('glob',m.el,A,520,()=>{p[k]--;hud();const b=doc.querySelector(`#ndPw [data-pw="${k}"]`);if(b)b.animate([{transform:'scale(1)'},{transform:'scale(1.3) rotate(-10deg)',filter:'brightness(.4)'},{transform:'scale(1)'}],{duration:500})});
   const nm=(POW.find(x=>x[0]===k)||[k,'',k])[2];return `<b>${nm}</b> stolen!`}
  if(m.id==='sprite'){D.blind=1;pose();shot('dorb',m.el,A,560,()=>{ouch(2);try{A.animate([{filter:'none'},{filter:'brightness(.45) blur(1px)'},{filter:'none'}],{duration:700})}catch(e){}});return 'The dark sprite throws a shadow orb and clouds your hints.'}
@@ -394,8 +400,8 @@ function monAct(){const m=D.mon;if(!m)return '';const M=MONS[m.id],A=$('#ndA');
  if(m.id==='reaper'){pose();shot('dorb',m.el,A,520,()=>{ouch(7);D.bhp=Math.min(D.bmax,D.bhp+7);hud();$('#ndB').animate([{filter:'none'},{filter:'drop-shadow(0 0 16px #9a5aff)'},{filter:'none'}],{duration:700})});return '☠️ <b>Reaped!</b>'}
  if(m.id==='mino'){pose();lungeTo(m,A,()=>{ouch(9);try{$('#ndStage').animate([{transform:'translate(0,0)'},{transform:'translate(-10px,4px)'},{transform:'translate(8px,-4px)'},{transform:'translate(0,0)'}],{duration:380})}catch(e){}});return 'The Minotaur <b>charges</b> and slams into you!'}
  if(m.id==='mage'){pose();shot('dorb',m.el,A,560,()=>{ouch(6);try{A.animate([{filter:'none'},{filter:'hue-rotate(220deg) brightness(1.4)'},{filter:'none'}],{duration:600})}catch(e){}});return '🔮 <b>Magic bolt!</b>'}
- if(m.id==='brewer'){pose();shot('glob',m.el,A,520,()=>{ouch(4);D.bhp=Math.min(D.bmax,D.bhp+3);hud();$('#ndB').animate([{filter:'none'},{filter:'drop-shadow(0 0 14px #5aff7a)'},{filter:'none'}],{duration:600})});return '🧪 <b>Potion!</b>'}
- if(m.id==='healer'){pose();const B=$('#ndB');shot('heal',m.el,B,600,()=>{if(!D||D.done)return;D.bhp=Math.min(D.bmax,D.bhp+5);hud();B.animate([{filter:'none'},{filter:'drop-shadow(0 0 18px #5aff8a) brightness(1.3)'},{filter:'none'}],{duration:700});
+ if(m.id==='brewer'){pose();shot('glob',m.el,A,520,()=>{ouch(4);D.bhp=Math.min(D.bmax,D.bhp+3);hud();try{NXPFX.heal($('#ndB'))}catch(e){}$('#ndB').animate([{filter:'none'},{filter:'drop-shadow(0 0 14px #5aff7a)'},{filter:'none'}],{duration:600})});return '🧪 <b>Potion!</b>'}
+ if(m.id==='healer'){pose();const B=$('#ndB');shot('heal',m.el,B,600,()=>{if(!D||D.done)return;D.bhp=Math.min(D.bmax,D.bhp+5);hud();try{NXPFX.heal(B)}catch(e){}B.animate([{filter:'none'},{filter:'drop-shadow(0 0 18px #5aff8a) brightness(1.3)'},{filter:'none'}],{duration:700});
    try{const fl=$('#ndFx'),r=B.getBoundingClientRect(),sf=fl.getBoundingClientRect(),d=doc.createElement('nf-dmg');d.className='heal';d.textContent='💚';d.style.cssText=`left:${r.left+r.width/2-sf.left}px;top:${r.top+r.height*.3-sf.top}px`;fl.appendChild(d);setTimeout(()=>d.remove(),1200)}catch(e){}snd(700,.12,'sine',.05)});return `💚 <b>${m.nm}</b> heals him!`}
  if(m.id==='troll'){pose();setTimeout(()=>{const w=doc.createElement('nd-quake');$('#ndStage').appendChild(w);setTimeout(()=>w.remove(),700);$('#ndStage').animate([{transform:'translate(0,0)'},{transform:'translate(0,6px)'},{transform:'translate(0,0)'}],{duration:300});setTimeout(()=>ouch(3),280)},260);return 'The troll slams its club. The ground shakes!'}
  return ''}
@@ -443,8 +449,8 @@ function tierPhase(p){if(!D.btier||D.pvp||D.preview)return;const say=(t,h,ms)=>s
  if(p===3){if(D.btier==='sup'&&!D.form2){D.form2=1;D.healQ=1;D.shuf=1;setTimeout(()=>{if(!D||D.done)return;D.bhp=Math.min(D.bmax,D.bhp+Math.round(D.bmax*.2));root.classList.add('ndForm2');flash(.85,700);try{D_SP&&D_SP.play('attack')}catch(e){}hud()},1700);say('SECOND FORM!','👑 <b>Second form!</b> He heals and grows. Hold on!',1500)}
   else{D.shuf=1;say('🔀 TRICK!','🔀 <b>Trick!</b> Your keys get shuffled.')}}}
 /* shield bubble on the boss: its glow fades as it soaks hits */
-function shieldFx(st){const B=$('#ndB');if(!B)return;let b=B.querySelector('nd-bub');if(!D||D.shield<=0){if(b){if(st==='break'){b.classList.add('pop');setTimeout(()=>b.remove(),450);try{snd(1200,.15,'square',.05)}catch(e){}}else b.remove()}return}
- if(!b){b=doc.createElement('nd-bub');B.appendChild(b)}b.style.setProperty('--sh',Math.max(.25,D.shield/(D.shmax||1)).toFixed(2));if(st==='soak'||st==='up')b.animate([{scale:'1'},{scale:'1.12'},{scale:'1'}],{duration:320})}
+function shieldFx(st){const B=$('#ndB');if(!B)return;let b=B.querySelector('nd-bub');if(!D||D.shield<=0){if(b){if(st==='break'){b.classList.add('pop');setTimeout(()=>b.remove(),450);try{window.NXPFX?NXPFX.shield(B,'break'):snd(1200,.15,'square',.05)}catch(e){}}else b.remove()}return}
+ if(!b){b=doc.createElement('nd-bub');B.appendChild(b)}b.style.setProperty('--sh',Math.max(.25,D.shield/(D.shmax||1)).toFixed(2));if(st==='soak'||st==='up')b.animate([{scale:'1'},{scale:'1.12'},{scale:'1'}],{duration:320});try{if(st==='up'||st==='soak')NXPFX.shield(B,st)}catch(e){}}
 /* DOUBLE backfire: red burst on Aris */
 function backfireFx(){const A=$('#ndA');if(!A)return;ann('BACKFIRE!',900);if(RM())return;const e=doc.createElement('nd-bfire');A.appendChild(e);setTimeout(()=>e.remove(),800)}
 /* key shuffle: digits swap places for one turn, then go back */
@@ -457,7 +463,7 @@ function finisher(){D.lock=true;clearInterval(tmr);hud();const f=$('#ndFin'),z=$
  z.style.left=zl+'%';z.style.width=zw+'%';f.classList.add('on');root.classList.add('nfSlow');ann('FINISHER',900);let raf,fin=0;
  const pos=()=>{const t=((performance.now()-t0)/1000*sp)%2;return(t<1?t:2-t)*100},tick=()=>{m.style.left=pos()+'%';raf=requestAnimationFrame(tick)};tick();
  const go=()=>{if(fin)return;fin=1;cancelAnimationFrame(raf);const p=pos(),inZ=p>=zl&&p<=zl+zw,perf=inZ&&Math.abs(p-(zl+zw/2))<zw*.18;
-  const dmg=perf?45+3*D.gb:inZ?30+2*D.gb:6;D.meter=0;if(inZ)try{if(!D.pvp)qEv('layer')}catch(e){}setTimeout(()=>{f.classList.remove('on');root.classList.remove('nfSlow');
+  const dmg=perf?45+3*D.gb:inZ?30+2*D.gb:6;D.meter=0;D.rdy=0;if(inZ)try{if(!D.pvp)qEv('layer')}catch(e){}setTimeout(()=>{f.classList.remove('on');root.classList.remove('nfSlow');
    info(perf?'⚡ <b>PERFECT FINISHER!</b>':inZ?'⚡ <b>FINISHER LANDS!</b>':'💨 The finisher glances off…');
    attack(0,dmg,perf||inZ,()=>{D.bhp-=dmg;D.dealt[D.cur]+=dmg;D.G.dmg[D.cur]=(D.G.dmg[D.cur]||0)+dmg;hud();if(D.bhp<=0)return bossDown();checkPhase();setTimeout(()=>{D.lock=false;hud();startTurn()},500)})},250)};
  $('#ndFinGo').onclick=go;f.onclick=e=>{if(e.target===f)go()}}
@@ -495,7 +501,7 @@ function surprise(k,dmg,crit,done){const B=$('#ndB'),A=$('#ndA'),px=gap();try{bm
  an.onfinish=()=>{m.remove();D_SP.play('idle');done&&done()}}
 
 /* ---------- 3D moves ---------- */
-function attack(who,dmg,crit,done){if(who===1&&D.sur){const k=D.sur;D.sur=null;D.lastSur=k;if(!RM()&&D_SP)return surprise(k,dmg,crit,done)}
+function attack(who,dmg,crit,done){if(who===1&&!D.pvp){try{NXSFX.play('boss_atk',.8)}catch(e){}}if(who===1&&D.sur){const k=D.sur;D.sur=null;D.lastSur=k;if(!RM()&&D_SP)return surprise(k,dmg,crit,done)}
  const A=$(who===0?'#ndA':'#ndB'),B=$(who===0?'#ndB':'#ndA'),dir=who===0?1:-1,rm=RM();face(who===0?(crit?'crit':'attack'):'attack');
  if(crit&&!rm){root.classList.add('nfSlow');ann(who===0?'CRITICAL!':'OUCH!',900);$('#ndCam').animate([{transform:'translateZ(0)'},{transform:`translateZ(140px) translateX(${-dir*40}px)`,offset:.4},{transform:'translateZ(0)'}],{duration:1300,easing:'cubic-bezier(.3,.8,.3,1)'})}
  /* 2.0.8: Aris's strike depends on how close her guess was: JAB (cold), SLASH (warm), HEAVY STRIKE (hot), PERFECT POWER STRIKE (exact) */
@@ -515,7 +521,8 @@ function attack(who,dmg,crit,done){if(who===1&&D.sur){const k=D.sur;D.sur=null;D
  setTimeout(()=>{hit(B,who,dmg,crit);if(who===1)face('hurt',1100);else if(crit)face('win',1100);try{bmood(who===0?'hurt':'smug');setTimeout(()=>{try{if(D&&!D.done)bmood(D.ph>=2?'rage':'idle')}catch(e){}},900)}catch(e){}},dur*.55);
  leap.onfinish=()=>{root.classList.remove('nfSlow');done&&done()}}
 function hit(B,who,dmg,crit,src){try{window.NXSFX&&NXSFX.play(who===0?'hit':'swing',crit?1:.8)}catch(e){}
- try{const V=window.NXSFX&&NXSFX.voice;if(V){if(who===0){if(crit||Math.random()<.6)V(crit?'aris_atk':'aris_grunt',.9);if(B&&B.id==='ndB')setTimeout(()=>V('boss_hurt',.9),320)}else if(src!=='mon'&&(crit||Math.random()<.5))setTimeout(()=>V('boss_laugh',.85),380)}}catch(e){}const dir=who===0?1:-1,rm=RM();B.classList.remove('nfHurt');void B.offsetWidth;B.classList.add('nfHurt');
+ try{if(window.NXPFX){if(who===0&&crit)NXPFX.strike(B,$('#ndStage'));if(who===1&&D.gHit){D.gHit=0;NXPFX.block(B)}}}catch(e){}
+ try{const V=window.NXSFX&&NXSFX.voice;if(V){if(who===0){if(crit||Math.random()<.6)V(crit?'aris_atk':'aris_grunt',.9);if(B&&B.id==='ndB')setTimeout(()=>V('boss_hurt',.9),320)}else{setTimeout(()=>{try{NXSFX.play('aris_hurt',.85)}catch(e){}},60);if(src!=='mon'&&(crit||Math.random()<.5))setTimeout(()=>V('boss_laugh',.85),620)}}}catch(e){}const dir=who===0?1:-1,rm=RM();B.classList.remove('nfHurt');void B.offsetWidth;B.classList.add('nfHurt');
  if(!rm){B.animate([{transform:'translate3d(0,0,0)'},{transform:`translate3d(${dir*(crit?40:20)}px,-8px,0) rotateZ(${dir*(crit?16:7)}deg)`,offset:.3},{transform:'translate3d(0,0,0)'}],{duration:crit?700:420,easing:'cubic-bezier(.2,.8,.3,1)'});
   $('#ndStage').animate([{transform:'translate(0,0)'},{transform:'translate(-6px,3px)'},{transform:'translate(5px,-3px)'},{transform:'translate(0,0)'}],{duration:crit?420:260})}
  fx(crit?'fanfare':'click');snd(crit?140:220,crit?.3:.12,'square',.06);vb(crit?[50,30,90]:[30]);
@@ -530,10 +537,10 @@ function clash(){face('attack',900);if(RM())return;$('#ndA').animate([{transform
   p.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v}px)) scale(.2)`,opacity:0}],{duration:600}).onfinish=()=>p.remove()}snd(1200,.08,'square',.05)},270)}
 
 /* ---------- endings: everything happens in the arena (no separate ending scene) ---------- */
-function knocked(i){if(!D.pvp&&D.AR.revive&&!D.revived){D.revived=true;D.hp[0]=D.AR.revive;hud();ann('PHOENIX RISES!',1500);try{sfx('fanfare')}catch(e){}info('🦅 <b>Phoenix Aegis!</b> You rise again with '+D.AR.revive+' HP.');face('attack',1500);const A=$('#ndA');A.classList.add('ndRise');setTimeout(()=>A.classList.remove('ndRise'),1500);D.lock=false;setTimeout(startTurn,1500);return}if(!D.pvp){return bossWins()}D.knock[i]=true;ann(pname(i)+' DOWN!',1300);
+function knocked(i){if(!D.pvp&&D.AR.revive&&!D.revived){D.revived=true;D.hp[0]=D.AR.revive;hud();ann('PHOENIX RISES!',1500);try{sfx('fanfare')}catch(e){}info('🦅 <b>Phoenix Aegis!</b> You rise again with '+D.AR.revive+' HP.');face('attack',1500);const A=$('#ndA');A.classList.add('ndRise');setTimeout(()=>A.classList.remove('ndRise'),1500);D.lock=false;setTimeout(startTurn,1500);return}if(!D.pvp){return bossWins()}D.knock[i]=true;try{NXSFX.play('aris_ko',.9)}catch(e){}ann(pname(i)+' DOWN!',1300);
  if(D.knock[0]&&D.knock[1]){const w=D.dealt[0]===D.dealt[1]?(D.last===0?D.cur:1-D.cur):(D.dealt[0]>D.dealt[1]?0:1);return end(w)}
  info(`💀 <b>${pname(i)}</b> is out! ${pname(1-i)} fights on alone.`);D.cur=1-i;setTimeout(startTurn,1400)}
-function bossDown(){try{if(!D.pvp)NXSFX.play('boss_die')}catch(e){}try{if(!D.pvp&&!D.preview)blSet(blKey(D.G,D.w),0)}catch(e){}D.done=true;D.lock=true;clearInterval(tmr);hud();const w=D.pvp?(D.dealt[0]===D.dealt[1]?D.cur:(D.dealt[0]>D.dealt[1]?0:1)):0;
+function bossDown(){try{if(!D.pvp){NXSFX.play('boss_die');setTimeout(()=>{try{NXSFX.voice('aris_win',.95)}catch(e){}},1700)}}catch(e){}try{if(!D.pvp&&!D.preview)blSet(blKey(D.G,D.w),0)}catch(e){}D.done=true;D.lock=true;clearInterval(tmr);hud();const w=D.pvp?(D.dealt[0]===D.dealt[1]?D.cur:(D.dealt[0]>D.dealt[1]?0:1)):0;
  if(D.pvp)$('#ndPn').textContent=pname(w);
  const B=$('#ndB');B.classList.add('ndDazed');try{bmood('hurt')}catch(e){}try{if(D_SP)D_SP.play('hurt',{loop:true,rate:.55})}catch(e){}
  const st=doc.createElement('nd-stars');st.innerHTML='<i>⭐</i><i>✨</i><i>⭐</i>';B.appendChild(st);
@@ -675,7 +682,7 @@ function finalBlowOld(w){const A=$('#ndA'),B=$('#ndB'),cam=$('#ndCam'),fl=$('#nd
   try{burst(['🏆','⚔️','✨','🪙'],34)}catch(e){}});
  at(4300,()=>end(w))}
 function flash(o,ms){const f=doc.createElement('nf-flash');$('#ndFx').appendChild(f);f.animate([{opacity:o},{opacity:0}],{duration:ms}).onfinish=()=>f.remove()}
-function bossWins(){try{if(!D.pvp&&!D.preview&&!D.G.rush){const k=blKey(D.G,D.w);blSet(k,Math.min(4,blGet(k)+1))}}catch(e){}D.done=true;D.lock=true;clearInterval(tmr);hud();face('hurt');const A=$('#ndA'),B=$('#ndB');
+function bossWins(){try{if(!D.pvp&&!D.preview&&!D.G.rush){const k=blKey(D.G,D.w);blSet(k,Math.min(4,blGet(k)+1))}}catch(e){}D.done=true;D.lock=true;clearInterval(tmr);hud();face('hurt');setTimeout(()=>{try{NXSFX.play('aris_ko',.95)}catch(e){}},250);const A=$('#ndA'),B=$('#ndB');
  if(A_SP&&!RM()){try{if(D_SP)D_SP.play('attack');A_SP.play('die',{hold:true,rate:.9});A.animate([{translate:'0 0',rotate:'0deg'},{translate:'-18% -6%',rotate:'-8deg',offset:.25},{translate:'-70% 0',rotate:'-14deg',offset:.6},{translate:'-160% 4%',rotate:'-20deg'}],{duration:1300,delay:250,easing:'cubic-bezier(.3,.2,.5,1)',fill:'forwards'})}catch(e){}}else A.classList.add('ndFall');setTimeout(()=>face('ko'),700);
  setTimeout(()=>{try{const fl=$('#ndFx'),r=A.getBoundingClientRect(),s0=fl.getBoundingClientRect();for(let i=0;i<6;i++){const e=doc.createElement('nd-smoke');e.style.cssText=`left:${r.left-s0.left+r.width*(.1+i*.12)}px;top:${r.bottom-s0.top-6}px`;fl.appendChild(e);setTimeout(()=>e.remove(),1600)}snd(70,.4,'square',.08);vb([60,40,80])}catch(e){}},1000);ann('DEFEATED',1600);fx('buzz');snd(90,.6,'sawtooth',.07);
  try{bmood('smug')}catch(e){}if(!RM())B.animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d(0,-26px,0) scale(1.05)'},{transform:'translate3d(0,0,0)'},{transform:'translate3d(0,-18px,0) scale(1.04)'},{transform:'translate3d(0,0,0)'}],{duration:1100,easing:'ease-in-out'});

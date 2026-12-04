@@ -79,7 +79,7 @@ async function finisher(x){const k=FIN[hash(x.f*5+1)%FIN.length];if(RM()){await 
  f.innerHTML=k==='triple'?'<i></i><i></i><i></i>':k==='star'?'<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>':'<i></i>';st.appendChild(f);setTimeout(()=>f.remove(),1100);
  if(k==='leap')A.animate([{translate:'-50% 0'},{translate:'-30% -70%',offset:.45},{translate:'-50% 0'}],{duration:620,easing:'ease-in-out'});
  if(k==='spin')A.animate([{rotate:'0deg'},{rotate:'360deg'}],{duration:480,easing:'ease-out'});
- await wait(k==='leap'?560:340);st.animate([{translate:'0 0'},{translate:'0 5px'},{translate:'0 0'}],{duration:260});try{NXSFX.play('hit',1)}catch(e){}}
+ await wait(k==='leap'?560:340);st.animate([{translate:'0 0'},{translate:'0 5px'},{translate:'0 0'}],{duration:260});try{NXSFX.play('hit',1);window.NXPFX&&NXPFX.strike(GU.classList.contains('on')?GU:A,st)}catch(e){}}
 async function climb(){const x=X_();if(!x)return;busyAnim=1;try{
  hold=0;st.classList.add('anim');if(GU.classList.contains('on')){SA&&SA.play('attack',{rate:1.5});try{NXSFX.voice('aris_atk',.9)}catch(e){}await finisher(x);bub('💥','hot');GU.classList.add('dead');if(G2.classList.contains('on')){G2.classList.add('dead');SG2&&SG2.play('die',{hold:true})}try{if(GU.classList.contains('boss')||GU.classList.contains('titan'))NXSFX.play('boss_die');else NXSFX.play('poof')}catch(e){}SG&&SG.play('die',{hold:true})}
  if(CH.classList.contains('on')){CH.classList.add('open');const ci=CH.querySelector('img');if(ci)ci.src='img/chests/chest1_full.webp'}
@@ -106,7 +106,7 @@ async function fall(){const x=X_();if(!x)return;busyAnim=1;hold=1;try{try{if(GU.
  SA&&SA.play('hurt',{rate:1.2});const lit=TQ.querySelectorAll('i.on'),last=lit[lit.length-1];
  await wait(300);
  const f0=shown>0?shown:x.f,nf=floorEl(Math.max(1,f0-1));nf.style.transform='translateY(100%)';FLS.appendChild(nf);const old=FLS.firstChild;
- GU.classList.remove('on');A.animate([{bottom:'8px',rotate:'0deg'},{bottom:'-60px',rotate:'-25deg'}],{duration:360,easing:'ease-in',fill:'forwards'});
+ GU.classList.remove('on');try{NXSFX.play('aris_fall',.9)}catch(e){}A.animate([{bottom:'8px',rotate:'0deg'},{bottom:'-60px',rotate:'-25deg'}],{duration:360,easing:'ease-in',fill:'forwards'});
  await Promise.all([old.animate([{transform:'translateY(0)'},{transform:'translateY(-100%)'}],{duration:520,easing:'ease-in-out',fill:'forwards'}).finished,nf.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],{duration:520,easing:'ease-in-out',fill:'forwards'}).finished]);
  old.remove();nf.style.transform='';shown=Math.max(1,f0-1);GU.classList.remove('on');
  A.getAnimations().forEach(a=>a.cancel());A.animate([{bottom:'110%'},{bottom:'8px'}],{duration:380,easing:'cubic-bezier(.5,0,.8,1.4)'});SA&&SA.play('idle');
@@ -119,7 +119,7 @@ const AH=st.querySelector('nx-twahit');
 /* the monster fires an orb at Aris; resolves when it lands */
 function shoot(){return new Promise(res=>{if(!GU.classList.contains('on')){res();return}SG&&SG.play('attack',{rate:1.3});const o=doc.createElement('nx-tworb');st.appendChild(o);
  const a=o.animate([{left:'74%',bottom:'26%',scale:.6},{left:'20%',bottom:'24%',scale:1.1}],{duration:380,easing:'ease-in',fill:'forwards'});a.onfinish=()=>{o.remove();res()};setTimeout(()=>{if(o.isConnected){o.remove();res()}},700)})}
-function ouch(dmg){SA&&SA.play('hurt',{rate:1.3});A.animate([{filter:'none'},{filter:'drop-shadow(0 0 10px #ff3a2a) brightness(1.25)'},{filter:'none'}],{duration:380});
+function ouch(dmg){SA&&SA.play('hurt',{rate:1.3});if(!busyAnim){try{NXSFX.play('aris_hurt',.8)}catch(e){}}A.animate([{filter:'none'},{filter:'drop-shadow(0 0 10px #ff3a2a) brightness(1.25)'},{filter:'none'}],{duration:380});
  if(dmg){const d=doc.createElement('nx-twdmg');d.textContent='-1 ❤';AH.appendChild(d);setTimeout(()=>d.remove(),900)}}
 function hit(g,free){const x=X_();if(!x)return;SA&&SA.play('attack',{rate:1.5});if(!GU.classList.contains('on')){tries(true);return}hold=1;
  const R=Math.max(2,x.R0||x.hi||10),d=Math.abs(g-x.secret)/R,lvl=d>.25?0:d>.08?1:2;
@@ -216,7 +216,7 @@ wrap('twIntro',null,()=>{const x=X_();if(!x||x.k!=='tower'||!x.intro||x.ev)retur
   ${ti?`<nx-twcbr>${ti[1]} ${ti[2]}${c.sd>1?` · 📅 ${c.sd} days`:''}</nx-twcbr>`:''}
   <button data-tw="go" class="nxGo">▶ ${fresh?'START CLIMB':'CONTINUE'}</button>
   <nx-twcbb><button data-tw="board">🏆 Top</button><button data-tw="swords">⚔️ ${owned().length}/12</button><button data-tw="brag">📤 Brag</button></nx-twcbb>
-  <details><summary>How it works</summary><p>🔥 A fall drops you 1 floor and burns a torch.<br>🏺 A relic every 5 floors. Relics last 60 min, boosts 30.<br>⚠️ Away 3+ min: you keep half (⚓ Anchor protects).</p></details>
+  <details><summary>How it works</summary><p>🔥 A fall drops you 1 floor and burns a torch.<br>🏺 A relic every 10 floors (max 3). Relics last 60 min, boosts 30.<br>⚠️ Away 3+ min: you keep half (⚓ Anchor protects).</p></details>
  </nx-twcb>`;
  try{const P=NXSP.mount(B.querySelector('nx-twcba'),aKey||(()=>{const id=(()=>{try{return NXARM.eq().id}catch(e){return 'tunic'}})();return NXSP.has('aris_'+id)?'aris_'+id:'aris_tunic'})());P&&P.play('idle',{loop:true})}catch(e){}
  if(m.f)try{evTop('tower').then(a=>{const el=doc.getElementById('twRank');if(el){const t=String(evRtxt(a,m.f)||''),r=t.match(/#\d+/);el.textContent=r?r[0]:'—'}}).catch(()=>{})}catch(e){}
@@ -265,7 +265,7 @@ window.twBoard=async function(){let ov=doc.getElementById('twOv');
  catch(e){paint('<nx-rkl><nx-rke>Rankings need an internet connection.</nx-rke></nx-rkl>')}};
 /* ---------- 2.0.17: SCAN and FOCUS power up Aris ---------- */
 const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
-function powerFx(kind){if(RM())return;const fx=doc.createElement('nx-twpow');fx.className=kind;fx.innerHTML='<i></i><i></i><i></i>';st.appendChild(fx);setTimeout(()=>fx.remove(),1400);
+function powerFx(kind){try{NXSFX.play(kind==='scan'?'scan':'charge')}catch(e){}if(RM())return;const fx=doc.createElement('nx-twpow');fx.className=kind;fx.innerHTML='<i></i><i></i><i></i>';st.appendChild(fx);setTimeout(()=>fx.remove(),1400);
  A.classList.remove('pw-scan','pw-focus');void A.offsetWidth;A.classList.add('pw-'+kind);setTimeout(()=>A.classList.remove('pw-'+kind),1400);
  try{SA&&SA.play('attack',{rate:1.2})}catch(e){}
  if(kind==='focus'&&GU.classList.contains('on')){const r=doc.createElement('nx-twlock');GU.appendChild(r);setTimeout(()=>r.remove(),1400)}
