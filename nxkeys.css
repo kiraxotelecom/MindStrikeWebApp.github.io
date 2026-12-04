@@ -60,3 +60,6 @@ html:not([class*="wd-"]) #app:not(#z) .kp button.kx:not(.st):not([data-p]){box-s
 #app:not(#z) .kp>button[data-p].sel{box-shadow:0 0 0 2px #0a0603,0 0 16px var(--pc,#ffd77a),inset 0 0 12px var(--pc,#ffd77a)}
 /* 0 while the box is empty and the range starts at 1: a resting key, not a broken one */
 #app:not(#z) .kp button.kx.k0,#nxD:not(#z) nf-keys button.kx.k0{opacity:1;filter:none;scale:1;color:rgba(255,231,176,.32)!important;text-shadow:none!important}
+/* 2.0.23: a digit that couldn't be added starts a new number: quick gold pop on the key */
+#app:not(#z) .kp button.kre{animation:kRe .3s ease-out}
+@keyframes kRe{0%{box-shadow:0 0 0 0 rgba(255,214,90,.9)}100%{box-shadow:0 0 0 10px rgba(255,214,90,0)}}

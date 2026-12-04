@@ -701,3 +701,27 @@ nd-gbt button{min-width:0;width:auto;margin:0;padding:13px 6px;border-radius:14p
 nd-gbt button[data-r=again]{flex:1.6;color:#2a1604;background:linear-gradient(180deg,#fff0b8,#f0c25a 45%,#c98a1e);border:2px solid #fff2c8;box-shadow:0 4px 0 #4a2a04,0 6px 14px rgba(0,0,0,.5)}
 nd-gbt button[data-r=close]{flex:1;color:#ffe2a0;background:linear-gradient(180deg,#3a2a1a,#1c140e);border:2px solid #6a5238;box-shadow:0 4px 0 #0a0603}
 @media (prefers-reduced-motion:reduce){nd-gx,nd-gm,nd-gi,nd-gm.won nd-gb{animation:none;opacity:1}}
+/* ---- 2.0.23: generals' surprises ---- */
+/* DOUBLE carries a risk: a small 💥 badge on the button */
+#nxD nd-pw button i.rk{position:absolute;top:-6px;left:-4px;font-style:normal;font-size:.62rem;line-height:1;filter:drop-shadow(0 1px 1px #000);animation:ndRk 1.6s ease-in-out infinite}
+@keyframes ndRk{50%{transform:scale(1.25) rotate(-12deg)}}
+#nxD nd-pw button.risk.on{border-color:#ff5a3a;box-shadow:0 0 12px #ff5a3a}
+/* boss shield bubble (fades as it soaks hits) */
+#nxD nd-bub{position:absolute;display:block;left:-4%;right:-4%;top:6%;bottom:-2%;border-radius:50%;pointer-events:none;z-index:3;opacity:calc(.35 + .65*var(--sh,1));
+ background:radial-gradient(ellipse at 50% 45%,transparent 52%,rgba(120,230,255,.28) 64%,rgba(170,245,255,.75) 70%,transparent 73%);box-shadow:inset 0 0 24px rgba(120,230,255,.35);animation:ndBub 1.8s ease-in-out infinite alternate}
+#nxD nd-bub.pop{animation:ndBubPop .45s ease-out forwards}
+@keyframes ndBub{to{filter:brightness(1.35)}}@keyframes ndBubPop{to{transform:scale(1.5);opacity:0}}
+/* DOUBLE backfire burst on Aris */
+#nxD nd-bfire{position:absolute;display:block;left:10%;right:10%;top:20%;height:50%;border-radius:50%;pointer-events:none;z-index:4;background:radial-gradient(circle,#fff3b0,#ff5a1a 40%,transparent 70%);animation:ndBf .8s ease-out forwards}
+@keyframes ndBf{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.6);opacity:0}}
+/* healer: green heal orb + green halo */
+#nxD nd-shot.heal{background:radial-gradient(circle at 40% 40%,#eaffef,#3ad06a 55%,transparent 72%);box-shadow:0 0 16px #5aff8a}
+#nxD nd-mon.healer{filter:drop-shadow(0 0 10px #5aff8a)}
+/* supreme general: pulsing red vignette, bigger boss · second form: bigger still, red glow */
+#nxD.ndSup nf-stage::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(150,0,20,.45));animation:ndSupV 2.4s ease-in-out infinite alternate}
+@keyframes ndSupV{to{opacity:.55}}
+#nxD.ndSup #ndBB{scale:1.1;transform-origin:50% 100%}
+#nxD.ndForm2 #ndBB{scale:1.22;filter:drop-shadow(0 0 14px rgba(255,40,40,.85)) saturate(1.3)}
+/* shuffled keys glow purple for that turn */
+#nxD nf-keys.shuf button[data-k]:not(.del):not(.go){border-color:#b48aff;box-shadow:0 0 8px rgba(180,138,255,.6)}
+@media (prefers-reduced-motion:reduce){#nxD nd-pw button i.rk,#nxD nd-bub,#nxD.ndSup nf-stage::after{animation:none}}

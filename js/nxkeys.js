@@ -20,6 +20,10 @@ function reject(plate,key,hi,lo){
  if(plate){plate.animate([{translate:'0 0'},{translate:'-8px 0'},{translate:'7px 0'},{translate:'-4px 0'},{translate:'0 0'}],{duration:320});
   let t=plate.querySelector('nx-kpmax');if(!t){t=doc.createElement('nx-kpmax');plate.appendChild(t)}t.textContent=lo!=null?lo+'–'+hi:'max '+hi;t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}
  try{g('tone')&&Function('tone(160,.08,"square")')()}catch(e){}try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}
+/* fresh start: the old number flips away, the new digit lands (no red, no buzz) */
+function restart(inp,key){try{inp.animate([{transform:'rotateX(80deg)',opacity:.3},{transform:'none',opacity:1}],{duration:200,easing:'ease-out'})}catch(e){}
+ if(key){key.classList.remove('kre');void key.offsetWidth;key.classList.add('kre');setTimeout(()=>key.classList.remove('kre'),300)}
+ try{g('tone')&&Function('tone(640,.04)')()}catch(e){}}
 const inpFor=kp=>kp&&(INP[kp.id]?$(INP[kp.id]):kp.parentElement&&kp.parentElement.querySelector('input'));
 doc.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.kp button');if(!b)return;const d=b.textContent.trim();
  /* STRIKE with a number outside the range: clear it for the player instead of making them delete */
@@ -27,17 +31,21 @@ doc.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.kp
   e.stopPropagation();e.preventDefault();inp.value='';b.classList.remove('rdy');reject(inp.closest('.plate')||inp.parentElement,null,hi,lo);return}
  if(!/^\d$/.test(d))return;
  const inp=inpFor(b.parentElement);if(!inp)return;const [lo,hi]=rng(inp);if(fits(inp.value,d,lo,hi))return;
- e.stopPropagation();e.preventDefault();inp.value='';const st=b.parentElement.querySelector('.st');st&&st.classList.remove('rdy');reject(inp.closest('.plate')||inp.parentElement,b,hi)},true);
+ e.stopPropagation();e.preventDefault();const st=b.parentElement.querySelector('.st');
+ /* 2.0.23: a digit that can't be added STARTS A NEW NUMBER (box had 9, range 1–25, tap 1 → 1, then 9 → 19). It used to empty the box
+    and drop the digit, so a player told "it ends in 9" could never get from 9 to 19. */
+ if(fits('',d,lo,hi)){inp.value=d;st&&st.classList.add('rdy');restart(inp,b);return}
+ inp.value='';st&&st.classList.remove('rdy');reject(inp.closest('.plate')||inp.parentElement,b,hi)},true);
 /* physical keyboard: same screens js/02.js listens on */
 addEventListener('keydown',e=>{if(e.key==='Enter'){const on=id=>{const s=doc.getElementById(id);return !!(s&&s.classList.contains('on'))};const inp=on('s-mg')?$('#mgNum'):on('s-daily')?$('#dNum'):on('s-game')?$('#num'):null;
   if(inp&&inp.value){const [lo,hi]=rng(inp),v=+inp.value;if(hi&&(v<lo||v>hi)){e.stopImmediatePropagation();e.preventDefault();inp.value='';reject(inp.closest('.plate')||inp.parentElement,null,hi,lo)}}return}
  if(!/^\d$/.test(e.key))return;const on=id=>{const s=doc.getElementById(id);return !!(s&&s.classList.contains('on'))};
  const inp=on('s-mg')?$('#mgNum'):on('s-daily')?$('#dNum'):on('s-game')?$('#num'):null;if(!inp)return;const [lo,hi]=rng(inp);if(fits(inp.value,e.key,lo,hi))return;
- e.stopImmediatePropagation();e.preventDefault();inp.value='';const kpId=Object.keys(INP).find(k=>INP[k]==='#'+inp.id),kp=kpId&&doc.getElementById(kpId);
+ e.stopImmediatePropagation();e.preventDefault();if(fits('',e.key,lo,hi)){inp.value=e.key;restart(inp,null);return}inp.value='';const kpId=Object.keys(INP).find(k=>INP[k]==='#'+inp.id),kp=kpId&&doc.getElementById(kpId);
  const key=kp&&[...kp.querySelectorAll('button')].find(x=>x.textContent.trim()===e.key);reject(inp.closest('.plate')||inp.parentElement,key,hi)},true);
 /* dim the keys that can no longer fit, and pop the number when it changes */
 const last=new WeakMap();
 setInterval(()=>{doc.querySelectorAll('.kp').forEach(kp=>{if(!kp.offsetParent)return;const inp=inpFor(kp);if(!inp)return;const [lo,hi]=rng(inp);
- kp.querySelectorAll('button').forEach(b=>{const d=b.textContent.trim();if(/^\d$/.test(d)){const x=!fits(inp.value,d,lo,hi);b.classList.toggle('kx',x);b.classList.toggle('k0',x&&d==='0'&&!inp.value)}});
+ kp.querySelectorAll('button').forEach(b=>{const d=b.textContent.trim();if(/^\d$/.test(d)){const x=!fits(inp.value,d,lo,hi)&&!fits('',d,lo,hi);b.classList.toggle('kx',x);b.classList.toggle('k0',x&&d==='0'&&!inp.value)}});
  if(last.get(inp)!==inp.value){const grew=(inp.value||'').length>(last.get(inp)||'').length;last.set(inp,inp.value);if(grew)inp.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:160})}})},120);
 })();
