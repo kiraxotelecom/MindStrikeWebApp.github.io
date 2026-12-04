@@ -38,6 +38,6 @@ addEventListener('keydown',e=>{if(e.key==='Enter'){const on=id=>{const s=doc.get
 /* dim the keys that can no longer fit, and pop the number when it changes */
 const last=new WeakMap();
 setInterval(()=>{doc.querySelectorAll('.kp').forEach(kp=>{if(!kp.offsetParent)return;const inp=inpFor(kp);if(!inp)return;const [lo,hi]=rng(inp);
- kp.querySelectorAll('button').forEach(b=>{const d=b.textContent.trim();if(/^\d$/.test(d))b.classList.toggle('kx',!fits(inp.value,d,lo,hi))});
+ kp.querySelectorAll('button').forEach(b=>{const d=b.textContent.trim();if(/^\d$/.test(d)){const x=!fits(inp.value,d,lo,hi);b.classList.toggle('kx',x);b.classList.toggle('k0',x&&d==='0'&&!inp.value)}});
  if(last.get(inp)!==inp.value){const grew=(inp.value||'').length>(last.get(inp)||'').length;last.set(inp,inp.value);if(grew)inp.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:160})}})},120);
 })();

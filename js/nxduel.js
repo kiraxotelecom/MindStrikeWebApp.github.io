@@ -169,7 +169,7 @@ function hud(){const c=D.cur,pa=Math.max(0,D.hp[c]/D.mhp[c]*100),pb=Math.max(0,D
   `<button data-pw="FIN" class="fin ${D.meter>=4?'ready':''}" ${D.meter<4||D.lock?'disabled':''}>⚡<small>FINISHER</small></button>`;
  $('#ndNum').textContent=D.first!=null?`⚡${D.first} · ${D.in||'?'}`:(D.in||'?');
  $('#ndRange').textContent=(D.lo>=D.hi?'ALMOST THERE!':D.hideRange?'??? — ???':`${D.lo} — ${D.hi}`);
- root.querySelectorAll('#ndKeys [data-k]').forEach(b=>{b.classList.toggle('frz',b.dataset.k===String(D.frozen));if(/^\d$/.test(b.dataset.k))b.classList.toggle('kx',!kFits(D.in||'',b.dataset.k))})}
+ root.querySelectorAll('#ndKeys [data-k]').forEach(b=>{b.classList.toggle('frz',b.dataset.k===String(D.frozen));if(/^\d$/.test(b.dataset.k)){const x=!kFits(D.in||'',b.dataset.k);b.classList.toggle('kx',x);b.classList.toggle('k0',x&&b.dataset.k==='0'&&!D.in)}})}
 function info(h){$('#ndInfo').innerHTML=h}
 function ann(t,ms){const a=$('#ndAnn');a.textContent=t;a.style.fontSize=t.length>11?'clamp(1.5rem,7.6vw,2.3rem)':t.length>8?'clamp(1.8rem,9vw,2.7rem)':'';a.classList.remove('on');void a.offsetWidth;a.classList.add('on');clearTimeout(a._t);a._t=setTimeout(()=>a.classList.remove('on'),ms)}
 function setPhase(p,quiet){D.ph=p;root.classList.toggle('p2',p>=2);root.classList.toggle('p3',p>=3);try{sceneTo(p-1)}catch(e){}$('#ndPh').textContent=p===1?'PHASE 1':p===2?'PHASE 2 · ENRAGED':'PHASE 3 · LAST STAND';

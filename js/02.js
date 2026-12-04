@@ -1249,7 +1249,7 @@ function TRI(i){const a=trSt(),b=CAMP[a.bi],pt=(ok,d,p)=>({ok,d,p}),cap=(v,n)=>M
  10:[pt(a.full>=1,'Three-star every battle in one Conquest region',`best region ⭐ ${a.f[a.bi]}/${b.nodes.length*3}`),wg(3)],
  11:[pt(a.m3>=3,'Reach mastery level 3 on 3 different mini games',`${Math.min(3,a.m3)}/3 games`),tw(10),wc(1),pp(WALL().length)],
  12:[pt(a.full>=2&&a.mx>=5,'Three-star every battle in 2 regions and reach mastery level 5 on a mini game',`${Math.min(2,a.full)}/2 regions · best mastery L${a.mx}/5`),tw(15),wc(2),pp(WALL().length)]}[i];
- return T?{ok:T.every(x=>x.ok),d:T.map(x=>x.d).join(' · '),p:T.map(x=>x.p).join(' · ')}:undefined}
+ return T?{ok:T.every(x=>x.ok),d:T.map(x=>x.d).join(' · '),p:T.map(x=>x.p).join(' · '),L:T}:undefined}
 function trOk(i){if(i<3||i>12)return true;try{return TRI(i).ok}catch(e){return false}}
 const PXP=n=>135000+36000*n+4500*n*(n+1);
 function pr(){if(rk()<12)return 0;let n=0;while(PRO.xp>=PXP(n+1))n++;return n}
@@ -1488,7 +1488,7 @@ function miniUI(){
  $('#miniList').innerHTML=R+W+O}
 const mtemp=(g,s,lo,hi)=>{const c=1-Math.abs(g-s)/Math.max(1,hi-lo);return[c>.85?'blazing':c>.6?'hot':c>.35?'warm':c>.15?'cold':'freezing',c]};
 const mgSet=t=>{$('#mgMsg').textContent=t};
-function mgChips(){$('#mgChips').innerHTML=X.hist.map(h=>`<span style="border-color:${h.txt?h.c:TC[h.t]};color:${h.txt?h.c:TC[h.t]}">${h.txt||h.d+h.g+TE[h.t]}</span>`).join('')}
+function mgChips(){const el=$('#mgChips');el.scrollLeft=0;el.innerHTML=X.hist.slice().reverse().map(h=>`<span style="border-color:${h.txt?h.c:TC[h.t]};color:${h.txt?h.c:TC[h.t]}">${h.txt||h.d+h.g+TE[h.t]}</span>`).join('')}
 const mgRangeUI=()=>{$('#mgRange').textContent=X.kLo==null?'':RNG(X.kLo,X.kHi)};
 function mgUpd(){if(!X)return;const k=X.k,set=(a,b,c,d)=>{$('#mgMt').textContent=a;$('#mgMv').textContent=b;$('#mgRt').textContent=c;$('#mgRv').textContent=d};$('#mgS').textContent=X.score;
  if(k==='light')set('ROUND',X.r,'TIME',Math.max(0,Math.ceil(X.tLeft))+'s');
@@ -1858,9 +1858,9 @@ function ecTap(n){if(!X||X.k!=='echo'||X.done||X.busy||X.ph!=='in')return;const 
  x.busy=true;mgUpd();mgSet('💔 Wrong — a life lost. Same echo again…');setTimeout(()=>{if(X===x&&!x.done)ecPlay(false)},1200)}
 // -- Fate's Cards (v31) --
 function cdInit(){X.deck=[];for(let v=1;v<=10;v++)for(let c=0;c<3;c++)X.deck.push(v);for(let i=X.deck.length-1;i>0;i--){const j=rnd(0,i);[X.deck[i],X.deck[j]]=[X.deck[j],X.deck[i]]}
- X.cur=X.deck.pop();X.lives=3;X.st=0;X.pot=0;X.hits=0;X.busy=false;X.hist=[{txt:''+X.cur,c:'#e6c15a'}];mgChips();cdUI();mgSet('🃏 Three of each card, 1–10. Equal cards are a push. BANK your pot before a wrong call wipes it.')}
-function cdUI(){const rem=X.deck.length,hi=X.deck.filter(v=>v>X.cur).length,lo=X.deck.filter(v=>v<X.cur).length,pc=n=>rem?Math.round(n/rem*100):0,cnt=Array.from({length:10},(_,i)=>X.deck.filter(v=>v===i+1).length);
- $('#mgBoard').innerHTML=`<div class="cdc">${X.cur}</div><small>${rem} cards left · pot <b>${X.pot}</b></small><div class="cdr"><button data-cd="hi" ${hi?'':'disabled'}>⬆️ HIGHER ${pc(hi)}%</button><button data-cd="lo" ${lo?'':'disabled'}>⬇️ LOWER ${pc(lo)}%</button></div><button data-cd="bank" style="width:min(94%,360px)" ${X.pot?'':'disabled'}>🏦 BANK ${X.pot}</button><div class="cdt">${cnt.map((n,i)=>`<span class="${n?'':'z'}">${i+1}<sup>${n}</sup></span>`).join('')}</div>`}
+ X.cur=X.deck.pop();X.lives=3;X.st=0;X.pot=0;X.hits=0;X.busy=false;X.hist=[{txt:''+X.cur,c:'#e6c15a'}];mgChips();cdUI();mgSet('🃏 Higher or lower? 🏦 BANK before you miss!')}
+function cdUI(){const rem=X.deck.length;
+ $('#mgBoard').innerHTML=`<div class="cdc">${X.cur}</div><small>🂠 ${rem} · pot <b>${X.pot}</b></small><div class="cdr"><button data-cd="hi" ${X.cur<10?'':'disabled'}>⬆️ HIGHER</button><button data-cd="lo" ${X.cur>1?'':'disabled'}>⬇️ LOWER</button></div><button data-cd="bank" style="width:min(94%,360px)" ${X.pot?'':'disabled'}>🏦 BANK ${X.pot}</button>`}
 function cdGo(a){if(!X||X.k!=='cards'||X.done||X.busy)return;
  if(a==='bank'){if(!X.pot)return;X.score+=X.pot;sfx('powerup');ft('+'+X.pot);mgSet(`🏦 Banked ${X.pot}!`);X.pot=0;X.st=0;mgUpd();return cdUI()}
  const nx=X.deck.pop(),ok=a==='hi'?nx>X.cur:nx<X.cur;let end='';

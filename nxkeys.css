@@ -48,3 +48,15 @@ html:not([class*="wd-"]) #app:not(#z) .kp button:not(.st):not([data-p]):active{f
 html:not([class*="wd-"]) #app:not(#z) .kp button.kx:not(.st):not([data-p]){box-shadow:0 0 0 2px #0a0603,inset 0 -3px 6px rgba(0,0,0,.6)}
 #app:not(#z) .kp button::after,#nxD:not(#z) nf-keys button::after{opacity:.6}
 @media (max-width:360px){html:not([class*="wd-"]) #app:not(#z) .kp button:not(.st):not([data-p]){font-size:1.3rem}}
+/* extra power coin in the keypad (RISK in VS matches): a coin beside delete, STRIKE fills the rest of that row */
+#app:not(#z) .kp:has(>[data-p]:not([style*="none"])) .st{grid-column:span 3}
+#app:not(#z) .kp>button[data-p]{--ring:var(--pc,#c99a3a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;
+ font:900 .5rem/1 system-ui,sans-serif;letter-spacing:.08em;color:#fff;text-shadow:0 1px 0 #000}
+#app:not(#z) .kp>button[data-p] .ic{width:46%;height:46%;flex:none}
+#app:not(#z) .kp>button[data-p] span{font-size:.5rem;line-height:1}
+#app:not(#z) .kp>button[data-p] i{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;padding:0 4px;box-sizing:border-box;
+ font:900 .66rem/18px system-ui,sans-serif;font-style:normal;color:#2a1204;background:#ffd77a;box-shadow:0 0 0 2px #0a0603}
+#app:not(#z) .kp>button[data-p] i:empty{display:none}
+#app:not(#z) .kp>button[data-p].sel{box-shadow:0 0 0 2px #0a0603,0 0 16px var(--pc,#ffd77a),inset 0 0 12px var(--pc,#ffd77a)}
+/* 0 while the box is empty and the range starts at 1: a resting key, not a broken one */
+#app:not(#z) .kp button.kx.k0,#nxD:not(#z) nf-keys button.kx.k0{opacity:1;filter:none;scale:1;color:rgba(255,231,176,.32)!important;text-shadow:none!important}

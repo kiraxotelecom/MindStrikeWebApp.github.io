@@ -42,11 +42,15 @@ nx-card details p{margin:6px 0 0}
 #s-quests .qr.nxq>div{min-width:0}
 nx-qi{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.25rem;
  background:radial-gradient(circle at 50% 35%,#4a3420,#170e07 75%);box-shadow:0 0 0 2px #c99a3a,0 0 0 3.5px #0a0603}
-#s-quests .qr.nxq b{display:block;padding-right:36px;font-size:.92rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#s-quests small.nxqrw{display:flex;align-items:center;gap:6px;margin-top:2px;font:800 .7rem/1.2 system-ui,sans-serif;color:#ffd77a;white-space:nowrap;overflow:hidden}
-#s-quests small.nxqrw i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5;flex:none}
-#s-quests .qr.nxq .qb{height:7px;margin:5px 0 0;border-radius:6px}
-#s-quests small.nxqn{position:absolute;right:12px;top:9px;font:800 .7rem system-ui,sans-serif;opacity:.75}
+#s-quests .qr.nxq b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:.86rem;line-height:1.2;overflow-wrap:anywhere}
+#s-quests small.nxqrw{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:4px;font:800 .7rem/1 system-ui,sans-serif;color:#ffd77a}
+#s-quests small.nxqrw em{font-style:normal;white-space:nowrap;padding:3px 6px;border-radius:8px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(201,154,58,.35)}
+#s-quests .qr.nxq .qb{height:7px;margin:0;border-radius:6px}
+nx-qp{display:flex;align-items:center;gap:8px;margin-top:6px}
+nx-qp .qb{flex:1;min-width:0}
+#s-quests small.nxqn{flex:none;font:800 .68rem/1 system-ui,sans-serif;opacity:.8}
+#s-quests small.nxqt{display:block;margin-top:5px;font:700 .66rem/1.2 system-ui,sans-serif;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#s-quests small.nxqt span{margin-right:4px;font-size:.6rem;letter-spacing:1px}
 #s-quests .qr.nxq button[disabled]{display:none}
 #s-quests .qr.nxq.qcl button{display:block;min-width:0!important;width:30px;height:30px;padding:0!important;border-radius:50%;background:#3ab34a;color:#fff;border:0}
 #s-quests .qr.nxq.qrdy button{min-width:74px!important;padding:9px 10px!important;border-radius:12px;animation:nqGlow 1.4s ease-in-out infinite}
@@ -62,3 +66,28 @@ nx-fmd em{font-style:normal;color:#ffd77a;white-space:nowrap}
 nx-frd{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:10px;background:rgba(0,0,0,.3);font:800 .68rem system-ui,sans-serif;letter-spacing:.1em}
 @media (prefers-reduced-motion:reduce){nx-cm,nx-cm.next,#s-quests .qr.nxq.qrdy button{animation:none;opacity:1}}
 #wmGen .wmHp>div{flex:1;min-width:0}
+/* ---------- mini-game guess history: one scrollable row, newest first; the hint keeps its own line ---------- */
+#s-mg #mgChips{flex:none;flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;gap:5px;min-height:26px;max-width:100%;padding:0 8px;box-sizing:border-box}
+#s-mg #mgChips::-webkit-scrollbar{display:none}
+#s-mg #mgChips span{flex:none;white-space:nowrap;font-size:.78rem;padding:2px 6px}
+#s-mg #mgChips span:first-child{box-shadow:0 0 8px currentColor}
+#s-mg #mgMsg{flex:none;position:relative;z-index:1}
+/* ---------- riddle scroll: wax-seal clue marks ---------- */
+nx-seal{display:flex}
+#rdBody .rdc.nxrd{gap:8px}
+#rdBody .rdc.nxrd li{align-items:center;gap:12px;padding:7px 12px 7px 7px;border-radius:30px 14px 14px 30px;border-color:rgba(255,200,58,.25);background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,.12));transition:border-color .3s,background .3s}
+#rdBody .rdc.nxrd li::before{content:none}
+#rdBody .rdc.nxrd nx-seal{flex:none;width:38px;height:38px;align-items:center;justify-content:center;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;
+ font:900 .8rem/1 Cinzel,Georgia,serif;color:#ffe2c0;text-shadow:0 1px 0 #3a0400;
+ background:radial-gradient(circle at 38% 32%,#d8483a,#9a1a12 55%,#5a0806);box-shadow:0 0 0 3px rgba(154,26,18,.55),inset 0 -3px 5px rgba(0,0,0,.45),inset 0 2px 2px rgba(255,180,160,.35),0 3px 6px rgba(0,0,0,.5)}
+#rdBody .rdc.nxrd li.ok{border-color:rgba(76,209,122,.55);background:linear-gradient(90deg,rgba(40,120,60,.35),rgba(0,0,0,.12))}
+#rdBody .rdc.nxrd li.ok nx-seal{font-size:1.2rem;color:#fff;background:radial-gradient(circle at 38% 32%,#ffe9a0,#e0a52a 55%,#8a5a0c);text-shadow:0 1px 0 #5a3500;box-shadow:0 0 0 3px rgba(224,165,42,.5),0 0 12px rgba(255,210,90,.6),inset 0 -3px 5px rgba(0,0,0,.35)}
+#rdBody .rdc.nxrd li.no{opacity:.75}
+#rdBody .rdc.nxrd li.no nx-seal{font-size:1.15rem;color:#ffd0c4;background:radial-gradient(circle at 38% 32%,#6a5048,#3a2620 60%,#1a0e0a);box-shadow:0 0 0 3px rgba(90,60,50,.5),inset 0 -3px 5px rgba(0,0,0,.5)}
+#rdBody .rdc.nxrd li.ok nx-seal,#rdBody .rdc.nxrd li.no nx-seal{animation:rdStamp .45s var(--d,0s) cubic-bezier(.3,1.6,.5,1) both}
+@keyframes rdStamp{0%{scale:1.8;opacity:0;rotate:-25deg}100%{scale:1;opacity:1;rotate:0deg}}
+#rdBody .rdg.nxrd{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px}
+#rdBody .rdg.nxrd span{cursor:pointer;padding:4px 10px;border-radius:12px;border:1px solid rgba(255,200,58,.35);background:rgba(0,0,0,.3);opacity:.7}
+#rdBody .rdg.nxrd span.pick{opacity:1;border-color:#ffd77a;box-shadow:0 0 8px rgba(255,215,122,.5)}
+#rdBody .rdg.nxrd span.ok{color:#4cd17a;border-color:#4cd17a}
+@media (prefers-reduced-motion:reduce){#rdBody .rdc.nxrd nx-seal{animation:none!important}}
