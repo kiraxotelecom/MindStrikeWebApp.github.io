@@ -9,14 +9,14 @@ const doc=document,$=s=>doc.querySelector(s);
 const g=n=>{try{return Function('return typeof '+n+'!=="undefined"?'+n+':undefined')()}catch(e){return undefined}};
 const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 function wrap(name,after){const o=window[name];if(typeof o!=='function')return;window[name]=function(){const r=o.apply(this,arguments);try{after.apply(this,arguments)}catch(e){}return r}}
-const medal=(key,cls,i,ac)=>`<nx-cm class="${cls}" style="--d:${(.1+i*.06).toFixed(2)}s;--ac:${ac||'#ffb347'}"><nx-cms data-k="${key}"></nx-cms></nx-cm>`;
+const medal=(key,cls,i,ac)=>`<nx-cm class="${cls}" style="--d:${(.1+i*.06).toFixed(2)}s;--ac:${ac||'#ffb347'}"><nx-cms data-k="${key}"></nx-cms>${cls==='lock'?'<nx-lk>🔒</nx-lk>':''}</nx-cm>`;
 function mountMedals(root){root.querySelectorAll('nx-cms').forEach(s=>{try{const k=s.dataset.k;if(!window.NXSP||!NXSP.has(k))return;const P=NXSP.mount(s,k);const sp=s.querySelector('nd-sprite');if(sp)sp.style.transform='scaleX(-1)';P&&P.play('idle',{loop:s.parentElement.classList.contains('next')})}catch(e){}})}
 const rankTag=(a,score)=>{try{const t=String(g('evRtxt')(a,score)||''),m=t.match(/#\d+/);return m?m[0]:'—'}catch(e){return '—'}};
 
 /* ---------- 1. BOSS RUSH ---------- */
 wrap('rhIntro',function(){const X=g('X');if(!X||X.k!=='rush'||!X.intro)return;const B=$('#mgBoard');if(!B)return;
  const RH=g('RH')||[],m=g('mgm')('rush')||{},gx=X.g||{},bb=m.bb||0,N=RH.length;
- const meds=RH.map((b,i)=>medal(b.w,i<bb?'won':i===bb?'next':'lock',i,b.c)).join('');
+ const beat=w=>{try{return !!(window.NXRHA&&NXRHA.beaten(w))}catch(e){return false}},meds=RH.map((b,i)=>medal(b.w,beat(b.w)?'won':'lock',i,b.c)).join('');
  const gear=[gx.at?`🛡️ +${gx.at} try`:'',gx.pt?`🗡️ +${gx.pt} pts`:''].filter(Boolean).join(' · ');
  B.innerHTML=`<nx-card class="rush"><nx-ch><nx-ci>👑</nx-ci><nx-ct>BOSS RUSH</nx-ct><nx-cs>${N} bosses · no refills</nx-cs></nx-ch>
   <nx-cms-row>${meds}</nx-cms-row>

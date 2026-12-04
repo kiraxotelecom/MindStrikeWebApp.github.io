@@ -518,7 +518,7 @@ html:not(.noaris) #fcAlt{display:none!important}
    Coming back from the background never replays it, even if the phone reloaded the page meanwhile (sessionStorage 'ms_spl'
    lives until the app/tab is closed; world switches and other reloads skip it too). Tap skips. Animation and colours are CSS at the top of #spl. */
 (function(){
-window.APP_VER='2.0.24';
+window.APP_VER='2.0.25';
 const RMq=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let tm=[];
 function setVer(){const t=document.getElementById('verTx');if(t)t.textContent='Version '+APP_VER;const v=document.getElementById('splV');if(v)v.textContent=APP_VER.toUpperCase()}
@@ -610,5 +610,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="js/nxrebel.js"></script>
 <link rel="stylesheet" href="nxpfx.css">
 <script src="js/nxpfx.js"></script>
+<link rel="stylesheet" href="nxrhart.css">
+<script src="js/nxrhart.js"></script>
+<link rel="stylesheet" href="nxresbar.css">
+<script src="js/nxresbar.js"></script>
 <script src="js/nxload.js"></script>
 </body></html>

@@ -1,0 +1,23 @@
+/* MindStrike 2 Nexus — tidy result footer (js/nxresbar.js) */
+nx-rfoot,nx-rfz,nx-rrow,nx-fzp{display:block}
+#ends nx-rfoot{display:flex;flex-direction:column;gap:8px;width:100%}
+/* streak-freeze shop card */
+#ends nx-rfz{display:flex;align-items:center;gap:10px;padding:7px 8px 7px 10px;text-align:left;
+ clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+ background:linear-gradient(135deg,#0e2a3ce6,#10161fe0 60%,#1a0d08e0);box-shadow:inset 0 0 0 1px #8fe0ff66}
+#ends nx-rfz>i{font-style:normal;font-size:1.6rem;line-height:1;flex:none;filter:drop-shadow(0 0 8px #8fe0ff88)}
+#ends nx-rfz>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+#ends nx-rfz b{font-size:.64rem;letter-spacing:.2em;font-weight:800;color:#cdeeff}
+#ends nx-fzp{display:flex;gap:5px}
+#ends nx-fzp u{display:block;width:16px;height:6px;border-radius:3px;background:#ffffff1f;box-shadow:inset 0 0 0 1px #8fe0ff55}
+#ends nx-fzp u.on{background:linear-gradient(90deg,#bff0ff,#59c8ff);box-shadow:0 0 6px #8fe0ffaa}
+#ends nx-rfz #fzB{flex:none;width:auto!important;min-width:92px!important;padding:8px 10px!important;margin:0;font-size:.8rem!important;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+#ends nx-rfz.full #fzB{opacity:.7;filter:saturate(.4)}
+/* one primary action */
+#ends nx-rfoot>button.rsPri{width:100%!important;min-width:0!important;flex:none;margin:0;padding:12px 10px!important;font-size:.98rem;letter-spacing:.14em}
+/* equal secondary buttons */
+#ends nx-rrow{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+#ends nx-rrow button.nxSec{width:100%!important;min-width:0!important;margin:0;padding:6px 4px 5px!important;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1}
+#ends nx-rrow button.nxSec i{font-style:normal;font-size:1.2rem;line-height:1.1}
+#ends nx-rrow button.nxSec small{display:block;font-size:.58rem!important;letter-spacing:.18em;font-weight:800;opacity:.92}
+#ends nx-rfoot>button.nxDone{width:100%!important;min-width:0!important;margin:0;padding:6px!important;font-size:.7rem!important;letter-spacing:.12em;opacity:.6!important;background:#0006!important;box-shadow:none!important}
