@@ -1,0 +1,75 @@
+/* MindStrike 2 Nexus — Battle Pack card, Settings → Downloads, boss wait panel, ⚔️ Boss waiting card (2.0.26, js/nxpack.js + js/nxbwait.js) */
+nx-bp,nx-bh,nx-bw,#nxDl{--g1:#ffe9b0;--g2:#d9a441;--g3:#ffd36b;--r1:#3a1a14;--r2:#1d0d09;box-sizing:border-box;font-family:system-ui,sans-serif;color:var(--g1)}
+nx-bp *,nx-bh *,nx-bw *,#nxDl *{box-sizing:border-box}
+/* ---- progress ring ---- */
+nx-ring{position:relative;display:block;flex:0 0 auto;width:44px;height:44px}
+nx-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+nx-ring circle{fill:none;stroke-width:3.4}
+nx-ring circle.t{stroke:rgba(255,233,176,.16)}
+nx-ring circle.v{stroke:var(--g3);stroke-linecap:round;transition:stroke-dasharray .4s ease}
+nx-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 11px/1 system-ui,sans-serif;letter-spacing:-.02em;color:var(--g1)}
+/* ---- home cards ---- */
+nx-bp,nx-bh{display:flex;align-items:center;gap:10px;width:min(92%,420px);margin:6px auto;padding:8px 10px 8px 9px;border-radius:14px;
+ background:radial-gradient(120% 140% at 0% 0%,rgba(217,164,65,.18),transparent 55%),linear-gradient(165deg,var(--r1),var(--r2));
+ border:1.5px solid var(--g2);box-shadow:0 3px 0 #000a,inset 0 1px 0 #ffffff22;animation:nxbpIn .45s cubic-bezier(.2,1.3,.4,1) both}
+nx-bpx,nx-bhx{display:flex;flex-direction:column;min-width:0;flex:1 1 auto;text-align:left}
+nx-bpx b,nx-bhx b{font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nx-bpx small,nx-bhx small{font:600 12px/1.3 system-ui,sans-serif;color:#e8cfa0;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nx-bp button,nx-bh button,nx-bw button,#nxDl button{flex:0 0 auto;min-height:36px;padding:0 14px;border:0;border-radius:999px;cursor:pointer;
+ background:linear-gradient(#ffd36b,#e09a2c);color:#3a1d08;font:800 13px/1 system-ui,sans-serif;letter-spacing:.05em;box-shadow:0 2px 0 #7a4a10}
+nx-bp button:active,nx-bh button:active,nx-bw button:active,#nxDl button:active{transform:translateY(1px);box-shadow:none}
+nx-bp button.x,nx-bh button.x{padding:0 10px;background:rgba(255,233,176,.1);color:var(--g1);box-shadow:inset 0 0 0 1px rgba(255,233,176,.25)}
+nx-bp button:focus-visible,nx-bh button:focus-visible,nx-bw button:focus-visible,#nxDl button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+nx-bp.run nx-ring circle.v{animation:nxbpGlow 1.6s ease-in-out infinite}
+nx-bp.done{border-color:#7fd67f}nx-bp.done nx-ring circle.v{stroke:#7fd67f}
+@keyframes nxbpIn{from{opacity:0;transform:translateY(8px) scale(.97)}}
+@keyframes nxbpGlow{50%{filter:drop-shadow(0 0 3px #ffd36b)}}
+/* boss waiting */
+nx-bhi{position:relative;flex:0 0 auto;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:26px;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,90,60,.35),rgba(80,10,5,.2));box-shadow:inset 0 0 0 1.5px var(--g2);animation:nxbhP 1.8s ease-in-out infinite}
+nx-bhi em{position:absolute;right:-4px;bottom:-4px;font-style:normal;font-size:16px}
+nx-bh.off{filter:saturate(.7)}nx-bh.off nx-bhi{animation:none}
+nx-bh button[disabled]{opacity:.45;cursor:default}
+@keyframes nxbhP{50%{box-shadow:inset 0 0 0 1.5px var(--g2),0 0 14px rgba(255,90,60,.55)}}
+/* ---- boss wait panel on the duel title card ---- */
+nd-intro.nxbw nd-iskip{visibility:hidden}
+nx-bw{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 7%);transform:translate(-50%,10px);z-index:2147483002;width:min(86%,320px);
+ display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 14px;border-radius:16px;text-align:center;
+ background:linear-gradient(#3a2219,#1d110c);border:2px solid var(--g2);box-shadow:0 10px 40px rgba(0,0,0,.6);opacity:0;transition:opacity .25s,transform .25s}
+nx-bw.on{opacity:1;transform:translate(-50%,0)}
+nx-bwi{font-size:30px;line-height:1;animation:nxbwB 1.1s ease-in-out infinite}
+nx-bwt{font:800 15px/1.3 system-ui,sans-serif;letter-spacing:.03em}
+nx-bwt small{display:block;margin-top:2px;font:600 12px/1.3 system-ui,sans-serif;color:#e8cfa0}
+nx-bwb{display:block;width:100%;height:6px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden}
+nx-bwb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb347,#ffe08a);transition:width .25s}
+nx-bwk{display:flex;gap:8px}
+nx-bw[data-m="load"] nx-bwk,nx-bw[data-m="ok"] nx-bwk{display:none}
+nx-bw[data-m="weak"] [data-bw="retry"]{display:none}
+nx-bw[data-m="off"] nx-bwb{display:none}
+nx-bw[data-m="off"] nx-bwi{animation:nxbwF 2.4s ease-in-out infinite}
+nx-bw[data-m="ok"] nx-bwi{animation:none}
+nx-bw [data-bw="later"]{background:rgba(255,233,176,.12);color:var(--g1);box-shadow:inset 0 0 0 1px rgba(255,233,176,.3)}
+@keyframes nxbwB{50%{transform:translateY(4px)}}
+@keyframes nxbwF{0%,100%{opacity:1}50%{opacity:.45}}
+/* ---- Settings → Downloads ---- */
+#nxDl{display:flex;flex-direction:column;gap:10px;padding:12px}
+nx-dlh{display:flex;align-items:center;gap:10px}
+nx-dlh nx-ring{width:48px;height:48px}
+nx-dws{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+nx-dw{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 5px;border-radius:10px;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px rgba(255,233,176,.14)}
+nx-dw i{font-style:normal;font-size:20px;line-height:1;filter:grayscale(.6) brightness(.8)}
+nx-dw b{font:800 11px/1 system-ui,sans-serif;color:#e8cfa0;opacity:.8}
+nx-dw.ok{box-shadow:inset 0 0 0 1.5px var(--g2)}nx-dw.ok i{filter:none}nx-dw.ok b{color:#9be89b;opacity:1}
+#nxDl button.ok{background:rgba(127,214,127,.15);color:#9be89b;box-shadow:inset 0 0 0 1px #7fd67f88}
+#nxDl .nxdlh{font:600 12px/1.3 system-ui,sans-serif;color:#e8cfa0;opacity:.85}
+@media(prefers-reduced-motion:reduce){nx-bp,nx-bh,nx-bhi,nx-bwi,nx-bp.run nx-ring circle.v{animation:none!important}}
+/* hard reset against the game's global button rules (width:100%, margins, borders, shadows) */
+nx-bp button,nx-bh button,nx-bw button,#nxDl button{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;max-width:none!important;min-width:0!important;
+ flex:0 0 auto!important;margin:0!important;border:0!important;border-radius:999px!important;padding:0 14px!important;min-height:36px!important;
+ background:linear-gradient(#ffd36b,#e09a2c)!important;color:#3a1d08!important;font:800 13px/1 system-ui,sans-serif!important;letter-spacing:.05em!important;box-shadow:0 2px 0 #7a4a10!important;white-space:nowrap}
+nx-bp button.x,nx-bh button.x,nx-bw [data-bw="later"]{background:rgba(255,233,176,.1)!important;color:#ffe9b0!important;box-shadow:inset 0 0 0 1px rgba(255,233,176,.3)!important}
+nx-bp button.x,nx-bh button.x{padding:0 10px!important}
+#nxDl button.ok{background:rgba(127,214,127,.15)!important;color:#9be89b!important;box-shadow:inset 0 0 0 1px #7fd67f88!important}
+nx-bw[data-m="weak"] [data-bw="retry"]{display:none!important}
+nx-bp>*,nx-bh>*{position:relative}
+nx-bpx,nx-bhx{display:flex!important;flex:1 1 auto!important;min-width:0!important;width:auto!important}

@@ -84,7 +84,10 @@ function strip(host,txt){const s=doc.createElement('nx-ld');s.innerHTML=`${txt||
 function duel(card,trig,w){const boss=(()=>{try{return !w&&window.NXGEN&&NXGEN.cur()}catch(e){return null}})();const[list,soon]=duelSets(w,boss||null);
  warm(soon,-2);warm(monSet(),-1);if(!started)start();let S=null,shown=0;const t=setTimeout(()=>{if(S){S.show();shown=1}},2000);
  if(card)S=strip(card);
- return ensure(list,(d,n)=>{S&&S.prog(d,n)}).catch(()=>1).then(f=>{clearTimeout(t);if(S)S.gone();if(f&&!allReady(list))return new Promise(()=>offCard(()=>{try{card&&card.remove()}catch(e){}toMenu()}))})}
+ return ensure(list,(d,n)=>{S&&S.prog(d,n)}).catch(()=>1).then(f=>{clearTimeout(t);if(S)S.gone();if(f&&!allReady(list)){
+  /* 2.0.26: a missing download never ends the fight: js/nxbwait.js waits with a progress bar (online) or saves the boss for later (offline) */
+  if(window.NXBWAIT)return NXBWAIT.gate({card,list,w:w||null,trig});
+  return new Promise(()=>offCard(()=>{try{card&&card.remove()}catch(e){}toMenu()}))}})}
 /* a cover over a screen that is already showing, while its art loads (only if something is missing) */
 let covering=0;
 function cover(list,emoji,back){if(covering)return Promise.resolve();covering=1;let C=null;const t=setTimeout(()=>{C=doc.createElement('nx-ldc');C.innerHTML=`<nx-ld><em>${emoji||'⚔️'}</em>${LINES[Math.floor(Math.random()*LINES.length)]}<b><i></i></b></nx-ld>`;doc.body.appendChild(C);requestAnimationFrame(()=>C.classList.add('on'))},200);
@@ -98,7 +101,8 @@ const fast=()=>{const c=conn();if(c.saveData)return false;return !c.effectiveTyp
 function plan(){const w=W();warm(duelSet(w),0);warm(spr('aris_tunic'),0);warm(monSet(),1);
  try{const f=(g('PRO')&&g('PRO').twc&&g('PRO').twc.f)||1;warm(towerSet(f+1),2)}catch(e){}
  warm(tugSet(),2);warm([`img/${w}_boss.webp`,'audio/frontier_epic.m4a','img/frontier_map.webp'].filter(u=>REST.includes(u)),2);
- if(!fast())return;
+ /* 2.0.26: everything else is the Battle Pack (js/nxpack.js): downloaded when the player says so, or quietly on Wi-Fi */
+ if(!fast()||window.NXPACK)return;
  const all=[];for(const k in META())all.push(...spr(k));warm(uniq(all),3);warm(REST,4)}
 /* what is already cached (from earlier visits) counts as ready straight away */
 const base=new URL('.',location.href).href;
@@ -138,7 +142,7 @@ addEventListener('offline',()=>rescan().then(marks));addEventListener('online',m
 known.then(()=>{if(isOff())marks()});
 /* one quiet toast the first time everything has been downloaded */
 let full=0,got=0;
-const _go1=go1;go1=function(){full=fast()&&!conn().saveData;return _go1.apply(this,arguments)};
+const _go1=go1;go1=function(){full=fast()&&!conn().saveData&&!window.NXPACK;return _go1.apply(this,arguments)};
 setInterval(()=>{if(!full||Q.length||act||!got)return;full=0;try{if(localStorage.getItem('nx_offok')==='1')return;localStorage.setItem('nx_offok','1')}catch(e){return}try{Function("toast('✓ Ready to play offline')")()}catch(e){}},3000);
-window.NXLOAD={ok,duel,cover,ensure,warm,spr,duelSet,monSet,towerSet,offCard,marks,_ready:READY,_q:Q};
+window.NXLOAD={ok,duel,cover,ensure,warm,spr,duelSet,duelSets,monSet,towerSet,offCard,marks,get,cached,rescan,REST,BWF,allReady,gating:()=>gates,known,_ready:READY,_q:Q};
 })();
