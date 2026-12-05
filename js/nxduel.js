@@ -121,15 +121,14 @@ function build(){root=doc.createElement('div');root.id='nxD';root.setAttribute('
  </nf-world></nf-cam><nf-fxl id="ndFx"></nf-fxl><nf-ann id="ndAnn"></nf-ann><nd-range id="ndRange"></nd-range></nf-stage>
  <nf-info id="ndInfo" aria-live="polite"></nf-info><nf-hist id="ndHist"></nf-hist>
  <nf-pad><nf-num id="ndNum">?</nf-num><nd-pw id="ndPw"></nd-pw>
-  <nf-keys id="ndKeys">${'1234567890'.split('').map(d=>`<button data-k="${d}">${d}</button>`).join('')}<button data-k="del" class="del">⌫</button><button data-k="go" class="go">⚔️ STRIKE</button></nf-keys></nf-pad><nd-btm><button type="button" id="ndRulesB" aria-label="How to win">?</button><button type="button" id="ndPauseB" aria-label="Pause">⏸</button></nd-btm>
- <nd-fin id="ndFin"><nd-fbox><b>⚡ FINISHER</b><small>Tap when the blade is in the gold zone</small><nd-track><nd-zone id="ndZone"></nd-zone><nd-mark id="ndMark"></nd-mark></nd-track><button id="ndFinGo">STRIKE!</button></nd-fbox></nd-fin>`;
+  <nf-keys id="ndKeys">${'1234567890'.split('').map(d=>`<button data-k="${d}">${d}</button>`).join('')}<button data-k="del" class="del">⌫</button><button data-k="go" class="go">⚔️ STRIKE</button></nf-keys><nd-fin id="ndFin"><nd-fbox><b>⚡ FINISHER</b><small>Tap in the gold!</small><nd-track><nd-zone id="ndZone"></nd-zone><nd-mark id="ndMark"></nd-mark></nd-track><button id="ndFinGo">⚡ STRIKE!</button></nd-fbox></nd-fin></nf-pad><nd-btm><button type="button" id="ndRulesB" aria-label="How to win">?</button><button type="button" id="ndPauseB" aria-label="Pause">⏸</button></nd-btm>`;
  (doc.getElementById('app')||doc.body).appendChild(root);
  root.addEventListener('click',e=>{const k=e.target.closest('[data-k]'),p=e.target.closest('[data-pw]');if(k)key(k.dataset.k);if(p)power(p.dataset.pw)});
  const st=$('#ndStage');st.addEventListener('pointermove',e=>{if(RM())return;const r=st.getBoundingClientRect();root.style.setProperty('--oy',(((e.clientX-r.left)/r.width-.5)*12).toFixed(1)+'deg')});
  st.addEventListener('pointerleave',()=>root.style.setProperty('--oy','0deg'))}
 
 /* ---------- start ---------- */
-function open(G,trig){if(!root)build();['#ndA','#ndB'].forEach(q=>{const e=$(q);if(!e)return;try{e.getAnimations().forEach(x=>x.cancel())}catch(_){}e.style.translate='';e.classList.remove('ndKO','ndDown','ndDazed','ndCharge','ndDash')});root.classList.remove('ndSlowmo','ndStop','ndFinish');const w=W(),R=G.D.boss;root.style.setProperty('--ac',AC[w]||'#ffb347');root.dataset.w=w;
+function open(G,trig){if(!root)build();['#ndA','#ndB'].forEach(q=>{const e=$(q);if(!e)return;try{e.getAnimations().forEach(x=>x.cancel())}catch(_){}e.style.translate='';e.classList.remove('ndKO','ndDown','ndDazed','ndRage','ndCharge','ndDash')});root.classList.remove('ndSlowmo','ndStop','ndFinish');const w=W(),R=G.D.boss;root.style.setProperty('--ac',AC[w]||'#ffb347');root.dataset.w=w;
  root.classList.add('scn');root.dataset.arena=w;const scnList=pickScenes(w);
  $('#ndWall').style.backgroundImage=`linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.65)),url(img/${w==='roman'?'boss_bg':w+'_boss'}.webp)`;
  const AR=window.NXARM?NXARM.stats():{hp:0,guard:0,dmg:0,meter:0,imm:0,revive:0,crit:0,healCrit:0};const akey='aris_'+((window.NXARM&&NXARM.eq().id)||'tunic');A_SP=null;if(window.NXSP&&NXSP.has(akey)){A_SP=NXSP.mount($('#ndAB'),akey);root.classList.add('asp')}else{root.classList.remove('asp');$('#ndAB').innerHTML=window.NXBF?NXBF.svg(window.NXARM?NXARM.eq():null):(window.NXARM?NXARM.dress(arisSVG()):arisSVG());root.classList.toggle('bf',!!window.NXBF)}try{portrait($('#ndPfA'),akey,false);portrait($('#ndPfB'),w,true);bodyC(akey);bodyC(w)}catch(e){}if(window.NXSP&&NXSP.has(w)){D_SP=NXSP.mount($('#ndBB'),w);root.classList.add('spr')}else{D_SP=null;root.classList.remove('spr');$('#ndBB').innerHTML=bossSVG()}
@@ -279,7 +278,7 @@ function resolve(pg){if(pg==null&&D.first!=null){pg=D.first;D.first=null}D.lock=
  const dodge=tier==='blazing'||exact;let bd=pg==null?STRK_T:exact?0:STRK[T[1]];
  /* 2.0.23 DOUBLE risk: two numbers, but if he still strikes back he hits 25% harder, and a bad pick (warm or worse) BACKFIRES: +6 and your meter empties */
  const dsBack=D.ds&&pg!=null&&!exact&&RANK[tier]<RANK.hot;
- bd=Math.round(bd*[1,1,1.1,1.2][D.ph]*TIER[D.btier||'n'].k*(D.volley?1.5:1)*(D.fury?1.5:1)*(D.ds&&bd?1.25:1))+(dsBack?6:0);if(dsBack)D.meter=0;if(bd&&D.guard[D.cur]){bd=Math.ceil(bd/2);D.guard[D.cur]=0;D.gHit=1}if(bd&&D.ward){bd=0;D.ward=0;setTimeout(()=>{try{$('#ndA').classList.remove('ndWard')}catch(e){}},600)}D.volley=false;
+ bd=Math.round(bd*[1,1,1.1,1.2][D.ph]*TIER[D.btier||'n'].k*(D.volley?1.5:1)*(D.fury?1.5:1)*(D.ds&&bd?1.25:1)*(D.rage||1))+(dsBack?6:0);if(dsBack)D.meter=0;if(bd&&D.guard[D.cur]){bd=Math.ceil(bd/2);D.guard[D.cur]=0;D.gHit=1}if(bd&&D.ward){bd=0;D.ward=0;setTimeout(()=>{try{$('#ndA').classList.remove('ndWard')}catch(e){}},600)}D.volley=false;
  if(mon&&mon.id==='troll'&&monRes!=='kill'&&bd)bd=Math.round(bd*1.15);
  const two=bd>0&&D.dbl;D.dbl=false;if(two)bd*=2;
  if(pg==null)D.revenge=1;
@@ -307,7 +306,7 @@ function resolve(pg){if(pg==null&&D.first!=null){pg=D.first;D.first=null}D.lock=
  if(dmg>0){attack(0,dmg,exact,struck);return}
  if(pg!=null)fizzleFx();setTimeout(struck,pg==null?100:450)}
 /* 2.0.13: take more than 10 seconds to guess and the boss strikes (once per turn); the timer keeps running */
-function slowStrike(){if(!D||D.done||D.lock||D.preview)return;D.poked=1;let bd=Math.round(10*[1,1,1.1,1.2][D.ph]*TIER[D.btier||'n'].k);
+function slowStrike(){if(!D||D.done||D.lock||D.preview)return;D.poked=1;let bd=Math.round(10*[1,1,1.1,1.2][D.ph]*TIER[D.btier||'n'].k*(D.rage||1));
  if(D.guard[D.cur]){bd=Math.ceil(bd/2);D.guard[D.cur]=0}if(D.ward){bd=0;D.ward=0;try{$('#ndA').classList.remove('ndWard')}catch(e){}}
  const s=$('#ndInfo');if(s){const old=s.querySelector('nd-mline');if(old)old.remove();const l=doc.createElement('nd-mline');l.innerHTML=bd?'🐢 <b>Too slow!</b>':'🛡️ Blocked!';s.appendChild(l)}
  if(!bd)return;D.lock=true;vb([90,40,110]);
@@ -515,7 +514,7 @@ function attack(who,dmg,crit,done){if(who===1&&!D.pvp){try{NXSFX.play('boss_atk'
  if(who===0&&!rm){const sl=doc.createElement('nd-slash'),bow=A_SP&&/aris_(tunic|ember|fairy)/.test(doc.querySelector('#ndAB nd-sprite')?.style.backgroundImage||''),fz=fairyId();sl.className=(crit?'crit ':'')+(bow?'arrow ':'')+(fz?'magic '+fz+' ':'')+sty;A.appendChild(sl);setTimeout(()=>sl.remove(),dur);
   if(bow){const extra=sty==='jab'?0:sty==='slash'?1:sty==='heavy'?2:3;for(let i=1;i<=extra;i++)setTimeout(()=>{const a2=doc.createElement('nd-slash');a2.className='arrow '+(fz?'magic '+fz+' ':'')+sty;a2.style.marginTop=(i%2?-10:10)*Math.ceil(i/2)+'px';A.appendChild(a2);setTimeout(()=>a2.remove(),dur)},i*80)}
   if(sty==='heavy')setTimeout(()=>{$('#ndStage').animate([{transform:'translate(0,0)'},{transform:'translate(-9px,4px)'},{transform:'translate(8px,-4px)'},{transform:'translate(0,0)'}],{duration:340})},dur*.55)}
- const pr=doc.createElement('nd-proj');pr.textContent=who===0?(crit&&D.sec!=null?D.sec:((PRO.ps&&g('PSK')&&PSK[PRO.ps])?PSK[PRO.ps][0]:'⚔️')):(PROJ[D.w]||'🔱');if(crit)pr.className='crit';
+ const pr=doc.createElement('nd-proj');pr.textContent=who===0?(crit&&D.sec!=null?D.sec:(fairyId()?'✨':/aris_(tunic|ember)/.test(doc.querySelector('#ndAB nd-sprite')?.style.backgroundImage||'')?'🏹':'🗡️')):(PROJ[D.w]||'🔱');if(crit)pr.className='crit';
  A.appendChild(pr);setTimeout(()=>pr.remove(),dur);
  snd(who===0?330:180,.12,'sawtooth',.05);if(who===1&&D_SP)D_SP.play('attack');
  setTimeout(()=>{hit(B,who,dmg,crit);if(who===1)face('hurt',1100);else if(crit)face('win',1100);try{bmood(who===0?'hurt':'smug');setTimeout(()=>{try{if(D&&!D.done)bmood(D.ph>=2?'rage':'idle')}catch(e){}},900)}catch(e){}},dur*.55);
@@ -540,16 +539,30 @@ function clash(){face('attack',900);if(RM())return;$('#ndA').animate([{transform
 function knocked(i){if(!D.pvp&&D.AR.revive&&!D.revived){D.revived=true;D.hp[0]=D.AR.revive;hud();ann('PHOENIX RISES!',1500);try{sfx('fanfare')}catch(e){}info('🦅 <b>Phoenix Aegis!</b> You rise again with '+D.AR.revive+' HP.');face('attack',1500);const A=$('#ndA');A.classList.add('ndRise');setTimeout(()=>A.classList.remove('ndRise'),1500);D.lock=false;setTimeout(startTurn,1500);return}if(!D.pvp){return bossWins()}D.knock[i]=true;try{NXSFX.play('aris_ko',.9)}catch(e){}ann(pname(i)+' DOWN!',1300);
  if(D.knock[0]&&D.knock[1]){const w=D.dealt[0]===D.dealt[1]?(D.last===0?D.cur:1-D.cur):(D.dealt[0]>D.dealt[1]?0:1);return end(w)}
  info(`💀 <b>${pname(i)}</b> is out! ${pname(1-i)} fights on alone.`);D.cur=1-i;setTimeout(startTurn,1400)}
-function bossDown(){try{if(!D.pvp){NXSFX.play('boss_die');setTimeout(()=>{try{NXSFX.voice('aris_win',.95)}catch(e){}},1700)}}catch(e){}try{if(!D.pvp&&!D.preview)blSet(blKey(D.G,D.w),0)}catch(e){}D.done=true;D.lock=true;clearInterval(tmr);hud();const w=D.pvp?(D.dealt[0]===D.dealt[1]?D.cur:(D.dealt[0]>D.dealt[1]?0:1)):0;
+function bossDown(){try{if(!D.pvp&&!D.preview)blSet(blKey(D.G,D.w),0)}catch(e){}D.done=true;D.lock=true;clearInterval(tmr);hud();const w=D.pvp?(D.dealt[0]===D.dealt[1]?D.cur:(D.dealt[0]>D.dealt[1]?0:1)):0;
  if(D.pvp)$('#ndPn').textContent=pname(w);
  const B=$('#ndB');B.classList.add('ndDazed');try{bmood('hurt')}catch(e){}try{if(D_SP)D_SP.play('hurt',{loop:true,rate:.55})}catch(e){}
  const st=doc.createElement('nd-stars');st.innerHTML='<i>⭐</i><i>✨</i><i>⭐</i>';B.appendChild(st);
- face('attack');root.classList.add('ndFinish');ann('FINAL BLOW!',4800);fx('glitch');snd(70,.8,'sawtooth',.06);
+ face('attack');root.classList.add('ndFinish');fx('glitch');snd(70,.8,'sawtooth',.06);
  info(`${D.pvp?`<b>${pname(w)}</b>, `:''}⚡ <b>He's dazed!</b> Tap to deliver the final blow!`);
- const btn=doc.createElement('button');btn.className='ndFB';btn.innerHTML='⚡ FINAL BLOW';const pad=root.querySelector('nf-pad');root.classList.add('fbOn');(pad||$('#ndStage')).appendChild(btn);
- let fired=0;const go=()=>{if(fired)return;fired=1;btn.remove();root.classList.remove('fbOn');st.remove();finalBlow(w)};btn.onclick=go;setTimeout(go,RM()?600:5000)}
+ /* 2.0.26: the FINAL BLOW button lives on the keypad with a 3-second fuse. Miss it and the boss gets back up with some HP and the fight resumes
+   (vs a player, or in a preview, it still lands by itself). */
+ const solo=!D.pvp&&!D.preview,FUSE=3000;
+ const btn=doc.createElement('button');btn.className='ndFB';btn.innerHTML=`<nd-fbe>⚡</nd-fbe><b>FINAL BLOW</b><small>TAP NOW!</small>${solo?'<nd-fuse><i></i></nd-fuse>':''}`;const pad=root.querySelector('nf-pad');root.classList.add('fbOn');(pad||$('#ndStage')).appendChild(btn);
+ if(solo){const f=btn.querySelector('nd-fuse i');if(f)f.animate([{width:'100%'},{width:'0%'}],{duration:FUSE,easing:'linear',fill:'forwards'})}
+ let fired=0;const go=()=>{if(fired)return;fired=1;btn.remove();root.classList.remove('fbOn');st.remove();try{if(!D.pvp)NXSFX.play('boss_die')}catch(e){}finalBlow(w)};btn.onclick=go;
+ const recover=()=>{if(fired||!D||D!==dRef)return;fired=1;btn.remove();root.classList.remove('fbOn','ndFinish');st.remove();
+  const heal=Math.max(25,Math.round(D.bmax*.22));D.bhp=heal;D.done=false;D.lock=true;D.rage=1.4;B.classList.remove('ndDazed');B.classList.add('ndRage');try{bmood('rage')}catch(e){}try{if(D_SP)D_SP.play('idle',{loop:true})}catch(e){}
+  try{const[x,y]=(()=>{const r=B.getBoundingClientRect(),s2=$('#ndFx').getBoundingClientRect();return[r.left+r.width/2-s2.left,r.top+r.height*.3-s2.top]})();const e=doc.createElement('nd-pop');e.className='big';e.textContent='+'+heal+' ❤️';e.style.cssText=`left:${x}px;top:${y}px`;$('#ndFx').appendChild(e);setTimeout(()=>e.remove(),900)}catch(e){}
+  ann('HE’S ENRAGED!',1200);try{NXSFX.play('boss_laugh')}catch(e){}try{g('shake')(true)}catch(e){}snd(120,.5,'sawtooth',.06);face('hurt',900);
+  info(`😤 <b>Too slow!</b> ${esc(bossName())} is back with ${heal} HP and hits <b>harder</b>!`);hud();try{newSecret(false)}catch(e){}try{checkPhase()}catch(e){}
+  setTimeout(()=>{if(D===dRef&&!D.done){D.lock=false;hud();startTurn()}},1300)};
+ const dRef=D;setTimeout(solo?recover:go,solo?FUSE:(RM()?600:5000))}
 /* 2.0.6: sprite finishing sequence. Uses the fighters' real animations (attack / jump / hurt / die), no camera zoom (keeps sprites sharp),
    hit-stop on every impact, slash streaks in the world colour, afterimages on the dash, a slow-motion X-slash and the boss's death frames. */
+/* 2.0.26: a different victory word each time (never the same twice in a row) */
+const WINW=['ANNIHILATION!','VICTORY!','UNSTOPPABLE!','LEGENDARY!','K.O.!','DEMOLISHED!','TOTAL TRIUMPH!','CHAMPION!','FLAWLESS!','BOSS DOWN!','GLORIOUS!','DOMINATION!'];let WINL='';
+const winWord=()=>{let w;do{w=WINW[Math.floor(Math.random()*WINW.length)]}while(w===WINL&&WINW.length>1);WINL=w;return w};
 function finalBlow(w){if(A_SP&&D_SP&&!RM())return finisher2(w);return finalBlowOld(w)}
 function finisher2(w,force){const A=$('#ndA'),B=$('#ndB'),fl=$('#ndFx'),stg=$('#ndStage'),ac=getComputedStyle(root).getPropertyValue('--ac').trim()||'#ffb347';
  const at=(ms,f)=>setTimeout(()=>{try{f()}catch(e){console.error('finisher',e)}},ms);
@@ -595,7 +608,7 @@ function finisher2(w,force){const A=$('#ndA'),B=$('#ndB'),fl=$('#ndFx'),stg=$('#
     for(let i=0;i<8;i++){const sm=doc.createElement('nd-smoke');sm.style.cssText=`left:${x2+(i-3.5)*18}px;top:${gy-8}px`;fl.appendChild(sm);setTimeout(()=>sm.remove(),1600)}
     spark(x2,gy,24,'#c9b796',100);shake(420,12);snd(50,.6,'square',.1);vb([80,40,120]);B.classList.add('ndKO')});
    at(fall+300,()=>{A_SP.play('jump',{rate:1.2});aTo('0px','0',600,'ease-in-out')});
-   at(fall+950,()=>{lb.classList.remove('on');face('win');const perfect=!D.pvp&&D.hp[0]>=D.mhp[0];ann('ANNIHILATION!',1800);if(perfect)setTimeout(()=>ann('PERFECT DUEL',1200),1300);fx('fanfare');
+   at(fall+950,()=>{lb.classList.remove('on');face('win');const perfect=!D.pvp&&D.hp[0]>=D.mhp[0];ann(winWord(),1800);try{if(!D.pvp)NXSFX.voice('aris_win',.95)}catch(e){};if(perfect)setTimeout(()=>ann('PERFECT DUEL',1200),1300);fx('fanfare');
     A_SP.play('jump',{loop:true});try{burst(['🏆','⚔️','✨','🪙'],34)}catch(e){}});
    at(fall+2700,()=>{lb.remove();end(w)})})};
  FIN_MOVES[style](ctx)}
@@ -641,7 +654,46 @@ const FIN_MOVES={
   at(1350,()=>{A.classList.remove('ndCharge');const[x,y,r,s]=ctr(B);const p=doc.createElement('nd-erupt');p.style.left=x+'px';fl.appendChild(p);setTimeout(()=>p.remove(),1400);
    flash(.85,380);c.shake(420,14);snd(60,.9,'sawtooth',.09);fx('glitch');spark(x,r.bottom-s.top,40,ac,160,true);D_SP.play('hurt',{rate:1.2});bTo(6,-30,-8,520,'cubic-bezier(.2,.8,.4,1)');pop(WRATH_N[D.w]||'WRATH',x,y-80,true)});
   at(1600,()=>{const[x,y]=ctr(B);spark(x,y,20,'#fff',90);flinch(2,true)});
-  c.kill(1900,{label:(WRATH_N[D.w]||'WRATH')+'!',knock:20})}};
+  c.kill(1900,{label:(WRATH_N[D.w]||'WRATH')+'!',knock:20})},
+ /* 🌪️ WHIRLWIND (2.0.26): Aris spins into him, six whirling cuts lift him off the ground, then a crossing slam (archer: a spiral of arrows from every side) */
+ whirl(c){const{A,B,at,ctr,slash,spark,pop,aTo,bTo,flinch,arrow,ghost,bow,reach,ac}=c;
+  at(480,()=>{if(!bow){aTo(reach+'px','0',180,'cubic-bezier(.6,0,.9,.6)');for(let i=0;i<3;i++)setTimeout(()=>ghost(`${reach*i/3}px`,'0',320),i*45)}snd(520,.25,'sine',.05)});
+  for(let i=0;i<6;i++)at(680+i*140,()=>{A_SP.play('attack',{rate:2.6});if(!bow)A.animate([{scale:'1 1'},{scale:'-1 1'},{scale:'1 1'}],{duration:140});
+   const hitIt=()=>{const[x,y]=ctr(B);slash(x,y,[-60,30,-15,70,-40,10][i],false);spark(x,y,10+i*2,i%2?ac:'#fff',55+i*8);if(i%2)pop(['SPIN!','WHIRL!','SPIN!'][i>>1],x+(i%3-1)*26,y-56-i*5,i===5);flinch(i,i===5);bTo(2,-7*(i+1),i%2?10:-10,130)};
+   if(bow){const[x,y,r]=ctr(B),a=i*1.05,R0=r.height*.9;arrow(i===5?'heavy':'',hitIt,[x+Math.cos(a)*R0,y+Math.sin(a)*R0*.7],[x,y])}else hitIt();snd(380+i*60,.07,'square',.05)});
+  at(1600,()=>{root.classList.add('ndSlowmo');A_SP.play(bow?'attack':'jump',{rate:1.2});if(!bow)aTo((reach+6)+'px','-38%',260,'cubic-bezier(.2,.8,.4,1)');snd(90,.8,'sawtooth',.06);fx('glitch')});
+  at(1880,()=>{const[x,y]=ctr(B);if(bow)arrow('final',null,null,[x,y]);slash(x,y,-45,true);setTimeout(()=>slash(x,y,45,true),80);if(!bow)aTo((reach-8)+'px','0',300,'cubic-bezier(.6,0,.9,.5)')});
+  c.kill(1950,{label:'WHIRLWIND!',knock:34})},
+ /* 🌟 STAR NOVA (2.0.26): Aris gathers a star of light, it fires as a beam, and the star bursts on him */
+ nova(c){const{A,B,fl,at,ctr,spark,pop,flinch,bow,ac}=c;let orb=null;
+  at(480,()=>{A.classList.add('ndCharge');A_SP.play('attack',{rate:.45});const[ax,ay]=ctr(A);orb=doc.createElement('nd-orb');orb.style.cssText=`left:${ax+24}px;top:${ay-10}px`;fl.appendChild(orb);
+   orb.animate([{scale:'.1'},{scale:'1'}],{duration:800,easing:'cubic-bezier(.2,.8,.4,1)',fill:'forwards'});snd(160,1,'sine',.06);
+   const iv=setInterval(()=>{const a=Math.random()*Math.PI*2,d=70;const p=doc.createElement('nf-spark');p.style.cssText=`left:${ax+24+Math.cos(a)*d}px;top:${ay-10+Math.sin(a)*d}px;background:${ac}`;fl.appendChild(p);
+    p.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${-Math.cos(a)*d}px),calc(-50% + ${-Math.sin(a)*d}px)) scale(.3)`,opacity:.2}],{duration:380,easing:'ease-in'}).onfinish=()=>p.remove()},45);setTimeout(()=>clearInterval(iv),800)});
+  at(1300,()=>{A.classList.remove('ndCharge');A_SP.play('attack',{rate:1.4});const[x,y]=ctr(B);if(orb){const[ox,oy]=[parseFloat(orb.style.left),parseFloat(orb.style.top)];orb.animate([{translate:'0 0',scale:'1'},{translate:`${x-ox}px ${y-oy}px`,scale:'.6'}],{duration:220,easing:'cubic-bezier(.6,0,1,.6)',fill:'forwards'}).onfinish=()=>{orb.remove();orb=null}}
+   const bm=doc.createElement('nd-beam');bm.style.top=y+'px';fl.appendChild(bm);setTimeout(()=>bm.remove(),600);snd(880,.3,'sawtooth',.05)});
+  [1540,1660,1780].forEach((t,i)=>at(t,()=>{const[x,y,r]=ctr(B);spark(x+(Math.random()-.5)*r.width*.4,y+(Math.random()-.5)*r.height*.3,14,i%2?'#fff':ac,80);pop(['★','★★','★★★'][i],x+(i-1)*30,y-60-i*8,i===2);flinch(i,i===2);flash(.4,160)}));
+  at(1880,()=>{root.classList.add('ndSlowmo');fx('glitch')});
+  c.kill(2000,{label:'STAR NOVA!',knock:40})},
+ /* 🪨 QUAKE SMASH (2.0.26): Aris leaps and slams the ground; three shockwaves race to him and bounce him higher each time (archer: a heavy arrow splits the ground) */
+ quake(c){const{A,B,fl,at,ctr,spark,pop,aTo,bTo,flinch,arrow,bow,ac}=c;
+  at(480,()=>{A_SP.play('jump',{rate:1.3});if(!bow)aTo('20px','-70%',300,'cubic-bezier(.2,.8,.4,1)');snd(400,.2,'sine',.05)});
+  at(820,()=>{A_SP.play('attack',{rate:1.6});if(!bow)aTo('20px','0',160,'cubic-bezier(.7,0,1,.5)');else{const[bx,,rb,s2]=ctr(B);arrow('heavy',null,null,[bx,rb.bottom-s2.top-rb.height*.1])}});
+  for(let i=0;i<3;i++)at(1000+i*260,()=>{const[ax,,ra,s]=ctr(A),[bx,by,rb]=ctr(B),gy=ra.bottom-s.top-ra.height*.06;
+   const ring=doc.createElement('nd-crater');ring.style.cssText=`left:${ax}px;top:${gy}px`;fl.appendChild(ring);ring.animate([{translate:'0 0'},{translate:`${bx-ax}px 0`}],{duration:240,easing:'ease-in',fill:'forwards'});setTimeout(()=>ring.remove(),700);
+   c.shake(260,6+i*3);snd(70-i*8,.35,'square',.08);vb([40]);
+   setTimeout(()=>{spark(bx,rb.bottom-s.top,14+i*6,'#c9b796',70+i*20,true);pop(['BOOM!','BOOM!!','QUAKE!'][i],bx+(i-1)*24,by-60-i*10,i===2);flinch(i,i===2);bTo(2,-12*(i+1),i%2?8:-8,180)},240)});
+  at(1900,()=>{root.classList.add('ndSlowmo');flash(.5,240);fx('glitch')});
+  c.kill(2000,{label:'QUAKE SMASH!',knock:30})},
+ /* ⚡ THUNDER CHAIN (2.0.26): Aris raises her weapon, five lightning bolts chain down on him, the last one is huge */
+ thunder(c){const{A,B,fl,at,ctr,spark,pop,flinch,ac}=c;
+  at(480,()=>{A.classList.add('ndCharge');A_SP.play('attack',{rate:.5});root.classList.add('ndStorm');snd(90,1.4,'sawtooth',.04);c.shake(1200,2)});
+  for(let i=0;i<5;i++)at(900+i*190,()=>{const[x,y,r,s]=ctr(B),ox=x+(i===4?0:(Math.random()-.5)*r.width*.5);const b=doc.createElement('nd-vbeam');b.className='bolt'+(i===4?' big':'');b.style.left=ox+'px';fl.appendChild(b);setTimeout(()=>b.remove(),i===4?700:260);
+   flash(i===4?.9:.35,i===4?300:120);spark(ox,r.bottom-s.top-r.height*.3,10+i*3,i%2?'#fff':ac,60+i*10);snd(1400-i*150,.12,'square',.05);vb([30]);
+   if(i<4){pop(['ZAP!','ZAP!','CRACK!','ZAP!'][i],ox,y-60-i*6,false);flinch(i,i===3)}});
+  at(1660,()=>{A.classList.remove('ndCharge');root.classList.add('ndSlowmo')});
+  at(2000,()=>root.classList.remove('ndStorm'));
+  c.kill(1660,{label:'THUNDER CHAIN!',knock:26,beam:false})}};
 function finalBlowOld(w){const A=$('#ndA'),B=$('#ndB'),cam=$('#ndCam'),fl=$('#ndFx'),stg=$('#ndStage'),rm=RM(),ac=getComputedStyle(root).getPropertyValue('--ac').trim()||'#ffb347';
  const at=(ms,f)=>setTimeout(()=>{try{f()}catch(e){console.error('finalBlow',e)}},rm?ms*.15:ms);
  const pos=el=>{const r=el.getBoundingClientRect(),s=fl.getBoundingClientRect();return[r.left+r.width/2-s.left,r.top+r.height*.45-s.top]};
@@ -677,7 +729,7 @@ function finalBlowOld(w){const A=$('#ndA'),B=$('#ndB'),cam=$('#ndCam'),fl=$('#nd
   for(let i=0;i<7;i++){const s2=doc.createElement('nd-smoke');s2.style.cssText=`left:${x+20+(i-3)*16}px;top:${y+55}px`;fl.appendChild(s2);setTimeout(()=>s2.remove(),1600)}
   if(!rm)cam.animate([{transform:'translateZ(30px) translateX(-40px) rotateX(-9deg)'},{transform:'translateZ(0)'}],{duration:900,fill:'forwards',easing:'ease-out'})});
  /* 6 · banner, 7 · victory pose */
- at(2750,()=>{face('win');const perfect=!D.pvp&&D.hp[0]>=D.mhp[0];ann('ANNIHILATION!',1800);if(perfect)setTimeout(()=>ann('PERFECT DUEL',1200),1300);fx('fanfare');
+ at(2750,()=>{face('win');const perfect=!D.pvp&&D.hp[0]>=D.mhp[0];ann(winWord(),1800);try{if(!D.pvp)NXSFX.voice('aris_win',.95)}catch(e){};if(perfect)setTimeout(()=>ann('PERFECT DUEL',1200),1300);fx('fanfare');
   if(!rm)A.animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d(0,-60px,0) rotateY(360deg)',offset:.5},{transform:'translate3d(0,0,0) rotateY(720deg)'}],{duration:900,easing:'cubic-bezier(.3,.7,.4,1)'});
   try{burst(['🏆','⚔️','✨','🪙'],34)}catch(e){}});
  at(4300,()=>end(w))}
@@ -741,11 +793,11 @@ function intro(trig){const w=W(),it=doc.createElement('nd-intro');it._t0=Date.no
  try{shake(true);sfx('glitch');vib([200,80,200,80,400]);tone(55,1.2,'sawtooth',.3);setTimeout(()=>tone(48,.8,'square',.2),400)}catch(e){}
  return it}
 /* finisher preview from the Armory: same arena, equipped armour, a dazed boss as the training dummy; no game state is touched */
-function preview(style){if(D&&!D.preview)return;if(!root)build();['#ndA','#ndB'].forEach(q=>{const e=$(q);if(!e)return;try{e.getAnimations().forEach(x=>x.cancel())}catch(_){}e.style.translate='';e.classList.remove('ndKO','ndDown','ndDazed','ndCharge','ndDash','ndFall')});
- root.classList.remove('ndSlowmo','ndStop','ndFinish','p2','p3','ended','fbOn');const w=W();root.style.setProperty('--ac',AC[w]||'#ffb347');root.dataset.w=w;root.classList.add('scn');root.dataset.arena=w;
+function preview(style){if(D&&!D.preview)return;if(!root)build();['#ndA','#ndB'].forEach(q=>{const e=$(q);if(!e)return;try{e.getAnimations().forEach(x=>x.cancel())}catch(_){}e.style.translate='';e.classList.remove('ndKO','ndDown','ndDazed','ndRage','ndCharge','ndDash','ndFall')});
+ root.classList.remove('ndSlowmo','ndStop','ndFinish','p2','p3','ended','fbOn','ndStorm');root.querySelectorAll('nd-mon,.ndFB,nd-stars').forEach(e=>e.remove());const w=W();root.style.setProperty('--ac',AC[w]||'#ffb347');root.dataset.w=w;root.classList.add('scn');root.dataset.arena=w;
  const akey='aris_'+((window.NXARM&&NXARM.eq().id)||'tunic');if(!(window.NXSP&&NXSP.has(akey)&&NXSP.has(w)))return false;A_SP=NXSP.mount($('#ndAB'),akey);root.classList.add('asp');D_SP=NXSP.mount($('#ndBB'),w);root.classList.add('spr');
  try{portrait($('#ndPfA'),akey,false);portrait($('#ndPfB'),w,true);bodyC(akey);bodyC(w)}catch(e){}
- const sc=pickScenes(w);D={preview:true,G:{d:'Medium',mode:'AI',dmg:[0,0],pow:[{},{}]},w,pvp:false,cur:0,hp:[100,100],mhp:[100,100],AR:{},ph:3,meter:4,bhp:0,bmax:100,dealt:[0,0],crits:[0,0],used:[],hist:[],done:true,lock:true,scn:sc};
+ const sc=pickScenes(w);D={preview:true,G:{d:'Medium',mode:'AI',dmg:[0,0],pow:[{},{}]},w,pvp:false,cur:0,hp:[100,100],mhp:[100,100],AR:{},ph:3,meter:4,bhp:0,bmax:100,dealt:[0,0],crits:[0,0],used:[],hist:[],done:true,lock:true,scn:sc};try{monHud()}catch(e){}
  {const e=$('#ndScene');paintScene(e,sc[2]);e.dataset.a=sc[2];e.style.opacity='1';$('#ndFront').style.backgroundImage=AFRONT.test(sc[2])?`url(img/arenas/${sc[2]}_fr.webp)`:'none'}
  $('#ndPn').textContent='TRAINING';$('#ndBn').textContent=bossName()+' · DUMMY';$('#ndPh').textContent='▶ FINISHER PREVIEW';info('');
  root.classList.add('on','pv');D_SP.play('hurt',{loop:true,rate:.55});$('#ndB').classList.add('ndDazed');
@@ -754,23 +806,26 @@ function preview(style){if(D&&!D.preview)return;if(!root)build();['#ndA','#ndB']
    each boss tougher than the last. Rewards for the first 3 runs a day; best = most bosses, then fastest time. PRO.rush ---------- */
 let RU=null;
 const rushSt=()=>{const p=g('PRO');if(!p)return{best:{k:0,t:0},d:'',runs:0};const r=p.rush||(p.rush={best:{k:0,t:0},d:'',runs:0});let td='';try{td=today()}catch(e){}if(r.d!==td){r.d=td;r.runs=0}return r};
-function rush(){if(D)return false;const all=Object.keys(RUSHN).filter(w=>window.NXSP&&NXSP.has(w));for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
+/* 2.0.26: rush(opt) also runs the ★ BOSS RUSH mini game as real duels: opt={list (fixed order), label, pow (player powers), onEnd({kills,t,hp,mhp,list})} */
+function rush(opt){if(D)return false;if(opt&&opt.list){const L=opt.list.filter(w=>window.NXSP&&NXSP.has(w));if(!L.length)return false;RU={list:L,stage:0,kills:0,hp:null,mhp:null,t0:Date.now(),paid:false,opt};rushStage();return true}
+ const all=Object.keys(RUSHN).filter(w=>window.NXSP&&NXSP.has(w));for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
  /* 2.0.21: offline, worlds whose fighters are downloaded go first (js/nxload.js) */
  if(navigator.onLine===false&&window.NXLOAD){const r=w=>NXLOAD.ok(w)?0:1;all.sort((a,b)=>r(a)-r(b))}
  const st=rushSt();RU={list:all.slice(0,5),stage:0,kills:0,hp:null,mhp:null,t0:Date.now(),paid:st.runs<3};st.runs++;try{LS.set('ms_pro',g('PRO'))}catch(e){}rushStage();return true}
-function rushStage(){const i=RU.stage,w=RU.list[i];RUSHW=w;let pn='YOU';try{pn=(g('PRO')&&g('S')&&g('S').n1)||'YOU'}catch(e){}
- const G={rush:1,d:i<2?'Medium':'Hard',mode:'AI',D:{boss:[1,60+30*i],acc:Math.min(.85,.55+.07*i),name:bossName()},pow:[{SCAN:2,FOCUS:1,SHIELD:2,RISK:1,STEAL:1,JAM:1},{}],dmg:[0,0],mut:'',cf:null,bane:0,special:'',pers:(()=>{try{return Object.keys(PERS)[0]}catch(e){return ''}})(),names:[pn,bossName()],score:[0,0]};
+function rushStage(){const n=RU.list.length,o=RU.opt,i=o&&n>1?RU.stage*4/(n-1):RU.stage,w=RU.list[RU.stage];RUSHW=w;let pn='YOU';try{pn=(g('PRO')&&g('S')&&g('S').n1)||'YOU'}catch(e){}
+ const G={rush:1,d:i<2?'Medium':'Hard',mode:'AI',D:{boss:[1,Math.round(60+30*i)],acc:Math.min(.85,.55+.07*i),name:bossName()},pow:[Object.assign({SCAN:2,FOCUS:1,SHIELD:2,RISK:1,STEAL:1,JAM:1},o&&o.pow||{}),{}],dmg:[0,0],mut:'',cf:null,bane:0,special:'',pers:(()=>{try{return Object.keys(PERS)[0]}catch(e){return ''}})(),names:[pn,bossName()],score:[0,0]};
  RU.G=G;let gone=0;const it=rushCard(),rd=window.NXLOAD?NXLOAD.duel(it,0,w):Promise.resolve(),go=()=>{if(gone)return;gone=1;it.classList.add('out');setTimeout(()=>it.remove(),600);open(G,0);
-  D.bhp=D.bmax=130+35*i;if(RU.hp!=null){D.hp[0]=RU.hp;D.mhp[0]=RU.mhp}D.potions=1;hud()};
+  D.bhp=D.bmax=Math.round(130+35*i);if(RU.hp!=null){D.hp[0]=RU.hp;D.mhp[0]=RU.mhp}D.potions=1;hud()};
  it.addEventListener('click',()=>{if(Date.now()-it._t0>700)rd.then(go)});setTimeout(()=>rd.then(go),RM()?1200:2400)}
 function rushCard(){const w=RUSHW,it=doc.createElement('nd-intro');it._t0=Date.now();it.style.setProperty('--ac',AC[w]||'#ffb347');
- it.innerHTML=`<nd-ib></nd-ib><nd-ik>BOSS BLITZ · BOSS ${RU.stage+1} OF ${RU.list.length}</nd-ik><nd-it>⚡ BOSS BLITZ ⚡</nd-it><nd-vs><nd-iv class="a"></nd-iv><nd-ix>VS</nd-ix><nd-iv class="b"></nd-iv></nd-vs>
- <nd-in>${bossName()}</nd-in><nd-ig>${(TAG[w]||'')}</nd-ig><nd-ir>${RU.hp!=null?`❤️ ${Math.round(RU.hp)}/${RU.mhp} carried over`:'Five bosses. One life bar.'}</nd-ir><nd-iskip>tap to start</nd-iskip>`;doc.body.appendChild(it);
+ it.innerHTML=`<nd-ib></nd-ib><nd-ik>${RU.opt?RU.opt.label||'BOSS RUSH':'BOSS BLITZ'} · BOSS ${RU.stage+1} OF ${RU.list.length}</nd-ik><nd-it>${RU.opt?'👑 '+(RU.opt.label||'BOSS RUSH')+' 👑':'⚡ BOSS BLITZ ⚡'}</nd-it><nd-vs><nd-iv class="a"></nd-iv><nd-ix>VS</nd-ix><nd-iv class="b"></nd-iv></nd-vs>
+ <nd-in>${bossName()}</nd-in><nd-ig>${(TAG[w]||'')}</nd-ig><nd-ir>${RU.hp!=null?`❤️ ${Math.round(RU.hp)}/${RU.mhp} carried over`:RU.list.length+' bosses. One life bar.'}</nd-ir><nd-iskip>tap to start</nd-iskip>`;doc.body.appendChild(it);
  try{const ak='aris_'+((window.NXARM&&NXARM.eq().id)||'tunic');NXSP.mount(it.querySelector('nd-iv.a'),ak);centreBody(it.querySelector('nd-iv.a'),ak,false);NXSP.mount(it.querySelector('nd-iv.b'),w);centreBody(it.querySelector('nd-iv.b'),w,true)}catch(e){}
  try{play('boss')}catch(e){}try{sfx('glitch')}catch(e){}return it}
 function rushEnd(w){const hp=D.hp[0],mhp=D.mhp[0];D.done=true;clearInterval(tmr);root.classList.add('ended');
  setTimeout(()=>{root.classList.remove('on','ndFinish','ended');root.querySelectorAll('#ndA,#ndB').forEach(e=>{e.getAnimations().forEach(a=>a.cancel());e.classList.remove('ndKO','ndFall','ndDazed')});D=null;
   if(w===0){RU.kills++;RU.hp=Math.min(mhp,Math.max(1,hp)+25);RU.mhp=mhp;RU.stage++;if(RU.stage<RU.list.length){rushStage();return}}
+  if(RU.opt&&RU.opt.onEnd){const o=RU.opt,r={kills:RU.kills,t:Math.round((Date.now()-RU.t0)/1000),hp:w===0?RU.hp:0,mhp:RU.mhp||mhp,list:RU.list};RU=null;RUSHW=null;try{play('theme')}catch(x){}try{o.onEnd(r)}catch(x){}return}
   rushResult()},700)}
 function rushResult(){const k=RU.kills,t=Math.round((Date.now()-RU.t0)/1000),st=rushSt(),clear=k>=RU.list.length;RUSHW=null;
  const better=k>st.best.k||(k===st.best.k&&k>0&&(!st.best.t||t<st.best.t));if(better)st.best={k,t};
@@ -805,5 +860,5 @@ doc.addEventListener('click',e=>{const b=e.target.closest('#nxD #ndPauseB,#nxD [
  if(b.dataset.pz==='quit'){if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='TAP AGAIN: COUNTS AS A LOSS';return}
   duelPause(false);if(D&&!D.done){if(D.preview)return end(0);D.hp[D.cur]=0;D.lock=true;clearInterval(tmr);hud();bossWins()}}},true);
 doc.addEventListener('visibilitychange',()=>{if(doc.hidden&&D&&!D.done&&!D.preview&&root&&root.classList.contains('on'))duelPause(true)});
-window.NXDUEL={arenas:w=>(ARENA[w]||ARENA.roman).slice(),afront:a=>AFRONT.test(a),mons:()=>MONS,minion:w=>'minion_'+(MIN[w]||'zombie'),_state:()=>D,_rres:k=>{if(!RU)return;RU.kills=k;rushResult()},_mon:(id)=>{if(D&&!D.mon){const t=monSpawn('surprise',id);info(t||'')}},pause:duelPause,rush,rushBest:()=>rushSt().best,_sur:k=>{if(D)D.forceSur=k},preview,scene:w=>{const a=(ARENA[w]||ARENA.roman)[0];return{bg:`img/arenas/${a}_bg.webp`,fr:AFRONT.test(a)?`img/arenas/${a}_fr.webp`:'',px:APIX.test(a)}},world:()=>W()};
+window.NXDUEL={arenas:w=>(ARENA[w]||ARENA.roman).slice(),afront:a=>AFRONT.test(a),mons:()=>MONS,minion:w=>'minion_'+(MIN[w]||'zombie'),_state:()=>D,_rres:k=>{if(!RU)return;RU.kills=k;rushResult()},_mon:(id)=>{if(D&&!D.mon){const t=monSpawn('surprise',id);info(t||'')}},pause:duelPause,rush,rushName:w=>RUSHN[w],rushBest:()=>rushSt().best,_sur:k=>{if(D)D.forceSur=k},preview,scene:w=>{const a=(ARENA[w]||ARENA.roman)[0];return{bg:`img/arenas/${a}_bg.webp`,fr:AFRONT.test(a)?`img/arenas/${a}_fr.webp`:'',px:APIX.test(a)}},world:()=>W()};
 })();

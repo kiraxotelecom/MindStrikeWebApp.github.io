@@ -725,3 +725,41 @@ nd-gbt button[data-r=close]{flex:1;color:#ffe2a0;background:linear-gradient(180d
 /* shuffled keys glow purple for that turn */
 #nxD nf-keys.shuf button[data-k]:not(.del):not(.go){border-color:#b48aff;box-shadow:0 0 8px rgba(180,138,255,.6)}
 @media (prefers-reduced-motion:reduce){#nxD nd-pw button i.rk,#nxD nd-bub,#nxD.ndSup nf-stage::after{animation:none}}
+/* 2.0.26: FINISHER timing box sits in the keypad (the arena stays visible in slow motion) */
+#nxD nf-pad>nd-fin{position:absolute;inset:0;z-index:6;border-radius:18px;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--ac) 30%,transparent),transparent 70%),linear-gradient(180deg,#24160cf2,#0d0805f7);box-shadow:inset 0 0 0 2px var(--ac),0 0 24px color-mix(in srgb,var(--ac) 60%,transparent);animation:ndFinIn .25s cubic-bezier(.3,1.5,.5,1)}
+@keyframes ndFinIn{from{opacity:0;scale:.92}to{opacity:1;scale:1}}
+#nxD nf-pad>nd-fin nd-fbox{width:100%;height:100%;padding:14px 14px 12px;border:0;border-radius:18px;background:none;box-shadow:none;display:flex;flex-direction:column;justify-content:center;gap:10px}
+#nxD nf-pad>nd-fin nd-fbox b{font-size:1.5rem;letter-spacing:.22em;color:#fff2c8;text-shadow:0 0 14px var(--ac),0 2px 0 #000}
+#nxD nf-pad>nd-fin nd-fbox small{margin:-6px 0 0;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+#nxD nf-pad>nd-fin nd-track{height:48px;border-radius:24px;background:repeating-linear-gradient(90deg,#120b06 0 18px,#1a1009 18px 20px);border:2px solid #7a5a3a;box-shadow:inset 0 3px 8px #000c}
+#nxD nf-pad>nd-fin nd-zone{top:0;bottom:0;background:linear-gradient(180deg,#fff2b0,#ffd45a 45%,#c98a1a);box-shadow:0 0 18px #ffd45a,inset 0 0 0 2px #fff6d0;animation:ndZone .7s ease-in-out infinite alternate}
+@keyframes ndZone{to{filter:brightness(1.25);box-shadow:0 0 28px #ffd45a,inset 0 0 0 2px #fff}}
+#nxD nf-pad>nd-fin nd-mark{top:-4px;bottom:-4px;width:8px;margin-left:-4px;border-radius:4px;background:linear-gradient(180deg,#fff,#e8f6ff 50%,#9fb6c8);box-shadow:0 0 10px #fff,0 0 3px #000}
+#nxD nf-pad>nd-fin #ndFinGo{margin:0;padding:16px;font-size:1.25rem;border-radius:14px;letter-spacing:.2em;animation:ndFinGo .6s ease-in-out infinite alternate}
+@keyframes ndFinGo{to{box-shadow:0 0 22px var(--ac);filter:brightness(1.12)}}
+/* STAR NOVA orb */
+#nxD nd-orb{position:absolute;display:block;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;z-index:7;pointer-events:none;background:radial-gradient(circle,#fff 0 22%,color-mix(in srgb,var(--ac) 80%,#fff) 40%,transparent 70%);box-shadow:0 0 30px var(--ac),0 0 60px color-mix(in srgb,var(--ac) 60%,transparent)}
+@media (prefers-reduced-motion:reduce){#nxD nf-pad>nd-fin,#nxD nf-pad>nd-fin nd-zone,#nxD nf-pad>nd-fin #ndFinGo{animation:none}}
+/* 2.0.26: FINAL BLOW panel fills the keypad: glowing emblem, title, 3-second fuse (miss it: the boss gets back up) */
+#nxD nf-pad .ndFB{inset:0;left:0;top:0;transform:none;width:auto;height:auto;margin:0;padding:12px!important;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+ color:#fff2c8;font:900 1rem/1 Georgia,serif;border:0;cursor:pointer;
+ background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--ac) 55%,transparent),transparent 58%),repeating-conic-gradient(from 0deg at 50% 38%,#ffffff0d 0 6deg,transparent 6deg 18deg),linear-gradient(180deg,#2a170bf5,#0d0805fa);
+ box-shadow:inset 0 0 0 2px var(--ac),inset 0 0 40px color-mix(in srgb,var(--ac) 40%,transparent);animation:ndFBin .3s cubic-bezier(.3,1.5,.5,1)}
+@keyframes ndFBin{from{opacity:0;scale:.9}to{opacity:1;scale:1}}
+#nxD nf-pad .ndFB nd-fbe{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;font-size:3.4rem;line-height:1;
+ background:radial-gradient(circle at 40% 30%,#fff8d8,var(--ac) 62%,color-mix(in srgb,var(--ac) 50%,#000));box-shadow:0 0 0 4px #fff3,0 0 0 8px color-mix(in srgb,var(--ac) 35%,transparent),0 0 40px var(--ac);animation:ndFBorb .55s ease-in-out infinite alternate}
+@keyframes ndFBorb{to{scale:1.1;box-shadow:0 0 0 6px #fff5,0 0 0 14px color-mix(in srgb,var(--ac) 25%,transparent),0 0 70px var(--ac)}}
+#nxD nf-pad .ndFB b{display:block;margin-top:8px;font-size:1.7rem;letter-spacing:.2em;color:#fff;text-shadow:0 0 16px var(--ac),0 3px 0 #000}
+#nxD nf-pad .ndFB small{display:block;font:800 .75rem system-ui,sans-serif;letter-spacing:.32em;color:#ffe9a0;animation:ndFBtap .5s steps(2) infinite}
+@keyframes ndFBtap{50%{opacity:.35}}
+#nxD nf-pad .ndFB nd-fuse{display:block;width:80%;height:10px;margin-top:8px;border-radius:5px;background:#0008;box-shadow:inset 0 0 0 1px #fff3;overflow:hidden}
+#nxD nf-pad .ndFB nd-fuse i{display:block;height:100%;width:100%;border-radius:5px;background:linear-gradient(90deg,#ff3a2a,#ffb02a,#fff2a0);box-shadow:0 0 10px #ff8a2a}
+@media (prefers-reduced-motion:reduce){#nxD nf-pad .ndFB,#nxD nf-pad .ndFB nd-fbe,#nxD nf-pad .ndFB small{animation:none}}
+/* THUNDER CHAIN bolts + dark sky */
+#nxD nd-vbeam.bolt{width:26px;margin-left:-13px;background:linear-gradient(90deg,transparent,#e8f4ff 35%,#fff 50%,#e8f4ff 65%,transparent);clip-path:polygon(40% 0,70% 0,52% 38%,78% 38%,30% 100%,44% 52%,20% 52%);filter:drop-shadow(0 0 10px #9fd4ff)}
+#nxD nd-vbeam.bolt.big{width:70px;margin-left:-35px}
+#nxD.ndStorm nf-stage{filter:brightness(.6) saturate(.8);transition:filter .3s}
+/* boss after a missed FINAL BLOW: red rage glow (40% more damage) */
+#nxD nf-fighter.ndRage nf-body{filter:drop-shadow(0 0 6px #ff2a1a) drop-shadow(0 0 16px #ff2a1a88) saturate(1.3);animation:ndRageP .8s ease-in-out infinite alternate}
+@keyframes ndRageP{to{filter:drop-shadow(0 0 10px #ff4a2a) drop-shadow(0 0 26px #ff2a1aaa) saturate(1.5)}}
+@media (prefers-reduced-motion:reduce){#nxD nf-fighter.ndRage nf-body{animation:none}}

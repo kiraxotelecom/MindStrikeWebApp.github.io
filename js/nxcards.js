@@ -24,7 +24,7 @@ wrap('rhIntro',function(){const X=g('X');if(!X||X.k!=='rush'||!X.intro)return;co
   ${gear?`<nx-cg>${gear}</nx-cg>`:''}
   <nx-cst><nx-ck><small>BEST</small><b>${m.b||0}</b></nx-ck><nx-ck><small>BOSSES</small><b>${bb}/${N}</b></nx-ck><nx-ck><small>RANK</small><b id="nxRhRank">${m.b?'…':'—'}</b></nx-ck></nx-cst>
   <nx-cb><button data-rh="go" class="go">▶ START</button><button data-rh="board">🏆 Top</button></nx-cb>
-  <details><summary>How it works</summary><p>⚔️ All ${N} bosses, back to back.<br>🎒 No shop, no refills: your gear is all you carry.<br>🛡️ Out of tries with no shield left = run over.</p></details></nx-card>`;
+  <details><summary>How it works</summary><p>⚔️ ${N} boss duels, back to back.<br>❤️ One life bar: +25 ❤️ after each boss.<br>🎒 Your gear sets your powers.</p></details></nx-card>`;
  mountMedals(B);
  if(m.b)try{g('evTop')('rush').then(a=>{const el=doc.getElementById('nxRhRank');if(el)el.textContent=rankTag(a,m.b)}).catch(()=>{})}catch(e){}});
 
