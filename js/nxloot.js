@@ -25,7 +25,7 @@ function snd(k){try{if(k==='pop'&&window.NXMSFX&&NXMSFX.pop)return NXMSFX.pop();
 function show(r){const el=doc.createElement('nx-lt');el.className=r.kind;
  const pay=`${r.coins?`<span>💰 <b>${r.coins}</b></span>`:''}${r.gems?`<span>💎 <b>${r.gems}</b></span>`:''}`;
  if(r.kind==='chest')el.innerHTML=`<nx-ltx><nx-ltb>🔥 ${r.n}</nx-ltb><nx-ltc><img class="cl" src="img/chests/chest${r.img}_closed.webp" alt=""><img class="op" src="img/chests/chest${r.img}_full.webp" alt=""></nx-ltc><nx-ltp>${pay}</nx-ltp></nx-ltx>`;
- else el.innerHTML=`<nx-ltx><nx-ltb>⚔️ ${r.n === 5 ? '5/5' : r.n}</nx-ltb><nx-ltd><img src="img/dragons/dragon${r.img}.png" alt=""></nx-ltd><nx-ltn>🐉 ${r.name}</nx-ltn><nx-ltp>${pay}</nx-ltp></nx-ltx>`;
+ else el.innerHTML=`<nx-ltx><nx-ltb>${r.tag||`⚔️ ${r.n === 5 ? '5/5' : r.n}`}</nx-ltb><nx-ltd><img src="img/dragons/dragon${r.img}.png" alt=""></nx-ltd><nx-ltn>🐉 ${r.name}${r.lv>1?` <i>★${r.lv}</i>`:''}</nx-ltn><nx-ltp>${pay}</nx-ltp></nx-ltx>`;
  doc.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
  const open=()=>{el.classList.add('open');snd(r.kind==='chest'?'pop':'jingle');try{burst(r.kind==='chest'?['🪙','✨','💰']:['🔥','🐉','✨'],r.kind==='chest'?24:30)}catch(e){}};
  const t1=setTimeout(open,r.kind==='chest'?900:350);let gone=0;
@@ -57,7 +57,7 @@ new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeName==
 /* ---------- LAIR: dragons + chests, locked ones dark ---------- */
 function lair(){const t=st()||{ws:0,wb:0,c:[],d:[]};const old=doc.querySelector('nx-lair');if(old)old.remove();
  const el=doc.createElement('nx-lair');
- const dr=DR.map((x,i)=>{const own=t.d.includes(x[0]);return `<nx-lairi class="dr ${own?'own':''}" style="--d:${(i*.08).toFixed(2)}s"><img src="img/dragons/dragon${x[2]}.png" alt="${own?x[3]:''}"><small>${own?x[3]:'⚔️ '+(x[1]===5?'5/5':x[1])}</small></nx-lairi>`}).join('');
+ const dl=t.dl||{},dr=DR.map((x,i)=>{const own=t.d.includes(x[0]),l=dl[x[0]]||1;return `<nx-lairi class="dr ${own?'own':''}" style="--d:${(i*.08).toFixed(2)}s"><img src="img/dragons/dragon${x[2]}.png" alt="${own?x[3]:''}"><small>${own?x[3]:'⚔️ '+(x[1]===5?'5/5':x[1])+' · 🗼 · 🗺️'}</small>${own?`<nx-lairl>${'★'.repeat(l)}${'☆'.repeat(5-l)}</nx-lairl>`:''}</nx-lairi>`}).join('');
  const ch=CH.map((c,i)=>{const own=t.c.includes(c[0]);return `<nx-lairi class="ch ${own?'own':''}" style="--d:${(.3+i*.05).toFixed(2)}s"><img src="img/chests/chest${c[1]}_${own?'full':'closed'}.webp" alt=""><small>🔥 ${c[0]}</small></nx-lairi>`}).join('');
  el.innerHTML=`<nx-lairx><button type="button" class="x" aria-label="Close">✕</button><h3>🐉 LAIR</h3><nx-lairg class="d">${dr}</nx-lairg><p>🔥 <b>${t.ws}</b> · best <b>${t.wb}</b></p><nx-lairg class="c">${ch}</nx-lairg></nx-lairx>`;
  doc.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
@@ -71,7 +71,12 @@ function tile(){const c=doc.getElementById('nrCard');if(!c||c.querySelector('nx-
 const ml=doc.getElementById('miniList');if(ml)new MutationObserver(tile).observe(ml,{childList:true,subtree:true});
 tile();
 
-window.NXLOOT={lair,blitz,state:st,
+/* dragon fights (js/nxdragon.js): beating a dragon tames it (joins the Lair) or, if it is already here, levels it up (★1–5).
+   Saved in PRO.lt.dl = {dragonId: level}. Rewards are paid by nxdragon.js; this shows the pop. */
+function tame(id,o){const t=st();if(!t)return 0;o=o||{};const x=DR.find(v=>v[0]===id);if(!x)return 0;const dl=t.dl||(t.dl={}),own=t.d.includes(id);
+ if(!own){t.d.push(id);dl[id]=1}else if(o.up!==false)dl[id]=Math.min(5,(dl[id]||1)+1);save();
+ queue({kind:'dragon',tag:o.tag||'🐉',img:x[2],name:x[3],lv:dl[id],gems:o.gems||0,coins:o.coins||0},o.delay||900);return dl[id]}
+window.NXLOOT={lair,blitz,state:st,tame,DR,
  win:n=>{const t=st();t.ws=Math.max(0,(n||1)-1);count(true)},
  lose:()=>count(false),
  reset:()=>{const p=P();if(p){delete p.lt;save()}}};

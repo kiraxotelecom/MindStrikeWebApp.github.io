@@ -35,7 +35,10 @@ SFX.aris_hurt=['audio/vo_aris_hurt1.m4a','audio/vo_aris_hurt2.m4a','audio/vo_ari
 const BW=['roman','cyber','samurai','ice','buganda','gold','astral','atlantis','jungle','elementa'],BWK={boss_laugh:'vo',boss_hurt:'hurt',boss_die:'die',boss_atk:'atk'};
 BW.forEach(w=>{for(const k in BWK)SFX['bw_'+w+'_'+BWK[k]]=['audio/bw_'+w+'_'+BWK[k]+'.m4a']});
 function bwWorld(){try{const r=doc.getElementById('nxD');if(!r||!r.classList.contains('on')||!window.NXDUEL)return null;const D=NXDUEL._state();if(!D||D.pvp)return null;
- if(window.NXGEN&&NXGEN.cur&&NXGEN.cur())return null;const w=NXDUEL.world();return BW.includes(w)?w:null}catch(e){return null}}
+ if(window.NXGEN&&NXGEN.cur&&NXGEN.cur())return null;const w=NXDUEL.world();return BW.includes(w)||SFX['bw_'+w+'_vo']?w:null}catch(e){return null}}
+/* dragon fights (js/nxdragon.js): roar = monster growls, hurt/die = beast voices, attack = Envato "Fire Burst into Flames" */
+SFX.dr_fire=['audio/sfx_fire.m4a'];SFX.dr_roar=['audio/vo_mon_growl1.m4a','audio/vo_mon_growl2.m4a'];
+['ember','rosie','twin','shadow'].forEach(d=>{const w='bw_dragon_'+d+'_';SFX[w+'vo']=SFX.dr_roar;SFX[w+'hurt']=['audio/gv_beast_hurt.m4a','audio/gv_beast_hurt2.m4a'];SFX[w+'die']=['audio/gv_beast_die.m4a'];SFX[w+'atk']=SFX.dr_fire});
 /* 2.0.24 fight sounds (Envato, see nxpfx.js): heal, shields, powers, perfect strike, combo, finisher ready, more Aris voices,
    and a voice set for every Frontier route general (troll / mage / skeleton / beast / pirate). Lazy: listed in REST in js/nxload.js. */
 Object.assign(SFX,{heal:['audio/sfx_heal1.m4a','audio/sfx_heal2.m4a'],shield_up:['audio/sfx_shield_up.m4a'],clang:['audio/sfx_clang1.m4a','audio/sfx_clang2.m4a','audio/sfx_clang3.m4a'],
@@ -49,7 +52,7 @@ for(const f in GV)for(const t in GV[f])SFX['gv_'+f+'_'+t]=GV[f][t].map(n=>'audio
 function gvFam(){try{const r=doc.getElementById('nxD');if(!r||!r.classList.contains('on')||!window.NXGEN||!NXGEN.cur)return null;const k=NXGEN.cur()||'';if(!k)return null;
  return /troll/.test(k)?'troll':/^wiz_|necro|oracle|alch|reaper/.test(k)?'mage':/crus|skel/.test(k)?'skel':/mino|zombie/.test(k)?'beast':/^tw_p/.test(k)?'pirate':null}catch(e){return null}}
 const pool={};
-const VOICE=new Set(['boss_laugh','boss_hurt','boss_die','mon_growl','mon_bite','aris_atk','aris_grunt','aris_hurt','aris_fall','aris_ko','aris_cheer','aris_win','aris_miss']);
+const VOICE=new Set(['dr_roar','boss_laugh','boss_hurt','boss_die','mon_growl','mon_bite','aris_atk','aris_grunt','aris_hurt','aris_fall','aris_ko','aris_cheer','aris_win','aris_miss']);
 function sfx(k,vol,raw){const s=S();if(s.mute)return;if(s.vo===false&&VOICE.has(k))return;let fb=null;
  if(BWK[k]&&!raw){const w=bwWorld(),gf=w?null:gvFam(),gk=gf&&'gv_'+gf+'_'+BWK[k];if(w){fb=SFX[k]?k:null;k='bw_'+w+'_'+BWK[k]}else if(gk&&SFX[gk]){fb=SFX[k]?k:null;k=gk}else if(!SFX[k])return}
  const L=SFX[k];if(!L)return;const src=L[Math.floor(Math.random()*L.length)];pool[src]=pool[src]||[];

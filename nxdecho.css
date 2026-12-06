@@ -67,3 +67,9 @@
 .rsGh .gs i{animation:dxLadA .45s backwards cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 0 6px #ffd45a)!important}
 .rsGh .r b{color:#ffe08a!important;font-size:1rem!important}
 .dxTr i.gh{font-size:1rem}
+
+/* 2.0.28: live 12-hour refresh countdown */
+.dxNext{display:flex;flex-direction:column;align-items:center;gap:2px;margin:8px auto 10px;padding:8px 14px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,210,120,.35);width:max-content;max-width:100%}
+.dxNext small{font-size:.7rem;letter-spacing:.12em;opacity:.8}
+.dxNext .dxCd{font-size:1.5rem;color:#ffd873;font-variant-numeric:tabular-nums;text-shadow:0 0 10px rgba(255,200,80,.5)}
+.dxNx .dxCd,#evBody .dxCd{font-variant-numeric:tabular-nums;color:#ffd873}

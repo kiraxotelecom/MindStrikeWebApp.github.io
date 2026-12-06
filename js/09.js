@@ -435,5 +435,5 @@ function arTip(step){try{const v=vis(),k=((step%4)+4)%4;
  if(Math.floor(step/4)%2===1&&bossN()){const z=M.N.find(y=>y.kind==='z'),cl=z&&v[z.id]&&v[z.id]!=='s'&&v[z.id]!=='l';return{m:'think',t:cl?`${bossN()} is waiting at the end of this road. Clear the Gate first!`:`${bossN()} rules this map. Beat the route generals and open the Gate!`}}
  return arOn()?{m:'happy',t:'Tap any battle and I’ll explain its omen chip in plain words.'}:null}catch(e){return null}}
 window.__wmAris={plan:arPlan,tip:arTip,energy:arEnergy};
-window.__wm={WMAPS,WREG,build,vis,par,wmUI,sums}; try{profUI()}catch(e){}
+window.__wm={WMAPS,WREG,build,vis,par,wmUI,sums,M,st,wid}; try{profUI()}catch(e){}
 })();

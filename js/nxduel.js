@@ -104,7 +104,8 @@ const RUSHN={roman:'IMPERATOR KIRAXO PRIME',cyber:'KIRAXO.EXE',samurai:'SHOGUN K
 const blKey=(G,w)=>{try{return w+'|'+bossName()}catch(e){return w}};
 const blGet=k=>{try{const p=g('PRO');return (p&&p.bl&&p.bl[k])||0}catch(e){return 0}};
 const blSet=(k,v)=>{try{const p=g('PRO');if(!p)return;p.bl=p.bl||{};if(v)p.bl[k]=v;else delete p.bl[k];LS.set('ms_pro',p)}catch(e){}};
-const bossName=()=>{if(RUSHW)return RUSHN[RUSHW]||'KIRAXO';try{return bossFull()}catch(e){return 'KIRAXO'}};
+const XBN={};/* extra bosses (dragons, js/nxdragon.js): kept out of RUSHN so Boss Blitz never rolls them */
+const bossName=()=>{if(RUSHW)return RUSHN[RUSHW]||XBN[RUSHW]||'KIRAXO';try{return bossFull()}catch(e){return 'KIRAXO'}};
 const pname=i=>{try{return nm(i)}catch(e){return i?'PLAYER 2':'YOU'}};
 
 function build(){root=doc.createElement('div');root.id='nxD';root.setAttribute('role','dialog');root.setAttribute('aria-label','Boss Duel');
@@ -211,7 +212,9 @@ function startTurn(){if(D.done)return;
  /* the timer is always on in boss duels (even when it is off in Settings), longer while a monster is out */
  clearInterval(tmr);const TL=(TLP[D.ph]||18)+(D.mon?3:0)-TIER[D.btier||'n'].t;let t=TL;D.tmax=TL;D.tl=TL;$('#ndClock').textContent=t;$('#ndClock').classList.remove('low');
  tmr=setInterval(()=>{if(!D||D.lock||D.done)return;try{if(D.G.paused)return}catch(e){}t--;D.tl=t;$('#ndClock').textContent=t;try{monPulse(TL-t)}catch(e){}if(TL-t===10&&!D.poked)slowStrike();if(t<=4){$('#ndClock').classList.add('low');snd(880,.04,'square',.03)}if(t<=0){clearInterval(tmr);resolve(null)}},1000)}
-function worldMove(){const w=D.w,mv=MOVE[w]||MOVE.roman;if(D.AR.imm&&['ice','gold','atlantis','cyber','astral','elementa'].includes(w)){ann('RESISTED!',1000);return `❄️ <b>${mv[0]}</b> slides off your Frost Warden armour!`}ann(mv[0],1100);let h=`🌀 <b>${mv[0]}</b> · ${mv[1]}`;
+/* dragon fights (js/nxdragon.js): a dragon uses its own move name with a world move's effect (MVA alias) */
+const MVA={};
+function worldMove(){const w0=D.w,w=MVA[w0]||w0,mv=MOVE[w0]||MOVE[w]||MOVE.roman;try{window.NXDRAGON&&NXDRAGON.move&&NXDRAGON.move(w0)}catch(e){}if(D.AR.imm&&['ice','gold','atlantis','cyber','astral','elementa'].includes(w)){ann('RESISTED!',1000);return `❄️ <b>${mv[0]}</b> slides off your Frost Warden armour!`}ann(mv[0],1100);let h=`🌀 <b>${mv[0]}</b> · ${mv[1]}`;
  switch(w){case'roman':D.volley=true;break;case'ice':D.frozen=Math.floor(Math.random()*10);break;case'gold':case'atlantis':D.hideT=1;break;case'cyber':D.scr=1;break;
   case'samurai':D.dbl=true;break;case'buganda':D.bhp=Math.min(D.bmax,D.bhp+12);break;case'astral':D.hideRange=true;break;
   case'jungle':D.hp[D.cur]-=8;try{hit($('#ndA'),1,8,false)}catch(e){}if(D.hp[D.cur]<=0){setTimeout(()=>knocked(D.cur),400)}break;case'elementa':D.burn[D.cur]=3;break}
@@ -812,14 +815,14 @@ function rush(opt){if(D)return false;if(opt&&opt.list){const L=opt.list.filter(w
  /* 2.0.21: offline, worlds whose fighters are downloaded go first (js/nxload.js) */
  if(navigator.onLine===false&&window.NXLOAD){const r=w=>NXLOAD.ok(w)?0:1;all.sort((a,b)=>r(a)-r(b))}
  const st=rushSt();RU={list:all.slice(0,5),stage:0,kills:0,hp:null,mhp:null,t0:Date.now(),paid:st.runs<3};st.runs++;try{LS.set('ms_pro',g('PRO'))}catch(e){}rushStage();return true}
-function rushStage(){const n=RU.list.length,o=RU.opt,i=o&&n>1?RU.stage*4/(n-1):RU.stage,w=RU.list[RU.stage];RUSHW=w;let pn='YOU';try{pn=(g('PRO')&&g('S')&&g('S').n1)||'YOU'}catch(e){}
+function rushStage(){const n=RU.list.length,o=RU.opt,i=o&&o.lv!=null?o.lv:o&&n>1?RU.stage*4/(n-1):RU.stage,w=RU.list[RU.stage];RUSHW=w;let pn='YOU';try{pn=(g('PRO')&&g('S')&&g('S').n1)||'YOU'}catch(e){}
  const G={rush:1,d:i<2?'Medium':'Hard',mode:'AI',D:{boss:[1,Math.round(60+30*i)],acc:Math.min(.85,.55+.07*i),name:bossName()},pow:[Object.assign({SCAN:2,FOCUS:1,SHIELD:2,RISK:1,STEAL:1,JAM:1},o&&o.pow||{}),{}],dmg:[0,0],mut:'',cf:null,bane:0,special:'',pers:(()=>{try{return Object.keys(PERS)[0]}catch(e){return ''}})(),names:[pn,bossName()],score:[0,0]};
  RU.G=G;let gone=0;const it=rushCard(),rd=window.NXLOAD?NXLOAD.duel(it,0,w):Promise.resolve(),go=()=>{if(gone)return;gone=1;it.classList.add('out');setTimeout(()=>it.remove(),600);open(G,0);
-  D.bhp=D.bmax=Math.round(130+35*i);if(RU.hp!=null){D.hp[0]=RU.hp;D.mhp[0]=RU.mhp}D.potions=1;hud()};
+  D.bhp=D.bmax=Math.round((o&&o.bhp)||(130+35*i));if(RU.hp!=null){D.hp[0]=RU.hp;D.mhp[0]=RU.mhp}D.potions=1;hud()};
  it.addEventListener('click',()=>{if(Date.now()-it._t0>700)rd.then(go)});setTimeout(()=>rd.then(go),RM()?1200:2400)}
 function rushCard(){const w=RUSHW,it=doc.createElement('nd-intro');it._t0=Date.now();it.style.setProperty('--ac',AC[w]||'#ffb347');
- it.innerHTML=`<nd-ib></nd-ib><nd-ik>${RU.opt?RU.opt.label||'BOSS RUSH':'BOSS BLITZ'} · BOSS ${RU.stage+1} OF ${RU.list.length}</nd-ik><nd-it>${RU.opt?'👑 '+(RU.opt.label||'BOSS RUSH')+' 👑':'⚡ BOSS BLITZ ⚡'}</nd-it><nd-vs><nd-iv class="a"></nd-iv><nd-ix>VS</nd-ix><nd-iv class="b"></nd-iv></nd-vs>
- <nd-in>${bossName()}</nd-in><nd-ig>${(TAG[w]||'')}</nd-ig><nd-ir>${RU.hp!=null?`❤️ ${Math.round(RU.hp)}/${RU.mhp} carried over`:RU.list.length+' bosses. One life bar.'}</nd-ir><nd-iskip>tap to start</nd-iskip>`;doc.body.appendChild(it);
+ it.innerHTML=`<nd-ib></nd-ib><nd-ik>${RU.opt&&RU.opt.kick?RU.opt.kick:(RU.opt?RU.opt.label||'BOSS RUSH':'BOSS BLITZ')+' · BOSS '+(RU.stage+1)+' OF '+RU.list.length}</nd-ik><nd-it>${RU.opt?(RU.opt.icon||'👑')+' '+(RU.opt.label||'BOSS RUSH')+' '+(RU.opt.icon||'👑'):'⚡ BOSS BLITZ ⚡'}</nd-it><nd-vs><nd-iv class="a"></nd-iv><nd-ix>VS</nd-ix><nd-iv class="b"></nd-iv></nd-vs>
+ <nd-in>${bossName()}</nd-in><nd-ig>${(TAG[w]||'')}</nd-ig><nd-ir>${RU.opt&&RU.opt.sub?RU.opt.sub:RU.hp!=null?`❤️ ${Math.round(RU.hp)}/${RU.mhp} carried over`:RU.list.length+' bosses. One life bar.'}</nd-ir><nd-iskip>tap to start</nd-iskip>`;doc.body.appendChild(it);
  try{const ak='aris_'+((window.NXARM&&NXARM.eq().id)||'tunic');NXSP.mount(it.querySelector('nd-iv.a'),ak);centreBody(it.querySelector('nd-iv.a'),ak,false);NXSP.mount(it.querySelector('nd-iv.b'),w);centreBody(it.querySelector('nd-iv.b'),w,true)}catch(e){}
  try{play('boss')}catch(e){}try{sfx('glitch')}catch(e){}return it}
 function rushEnd(w){const hp=D.hp[0],mhp=D.mhp[0];D.done=true;clearInterval(tmr);root.classList.add('ended');
@@ -860,5 +863,5 @@ doc.addEventListener('click',e=>{const b=e.target.closest('#nxD #ndPauseB,#nxD [
  if(b.dataset.pz==='quit'){if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='TAP AGAIN: COUNTS AS A LOSS';return}
   duelPause(false);if(D&&!D.done){if(D.preview)return end(0);D.hp[D.cur]=0;D.lock=true;clearInterval(tmr);hud();bossWins()}}},true);
 doc.addEventListener('visibilitychange',()=>{if(doc.hidden&&D&&!D.done&&!D.preview&&root&&root.classList.contains('on'))duelPause(true)});
-window.NXDUEL={arenas:w=>(ARENA[w]||ARENA.roman).slice(),afront:a=>AFRONT.test(a),mons:()=>MONS,minion:w=>'minion_'+(MIN[w]||'zombie'),_state:()=>D,_rres:k=>{if(!RU)return;RU.kills=k;rushResult()},_mon:(id)=>{if(D&&!D.mon){const t=monSpawn('surprise',id);info(t||'')}},pause:duelPause,rush,rushName:w=>RUSHN[w],rushBest:()=>rushSt().best,_sur:k=>{if(D)D.forceSur=k},preview,/* 2.0.26 js/nxbwait.js: a rush held for a download resumes at the same boss */_ru:()=>RU,_ruGo:r=>{if(D||!r)return false;RU=r;rushStage();return true},scene:w=>{const a=(ARENA[w]||ARENA.roman)[0];return{bg:`img/arenas/${a}_bg.webp`,fr:AFRONT.test(a)?`img/arenas/${a}_fr.webp`:'',px:APIX.test(a)}},world:()=>W()};
+window.NXDUEL={reg:(k,o)=>{XBN[k]=o.name;AC[k]=o.ac;TAG[k]=o.tag;ARENA[k]=o.arena;if(o.proj)PROJ[k]=o.proj;MOVE[k]=o.move;MVA[k]=o.alias},arenas:w=>(ARENA[w]||ARENA.roman).slice(),afront:a=>AFRONT.test(a),mons:()=>MONS,minion:w=>'minion_'+(MIN[w]||'zombie'),_state:()=>D,_rres:k=>{if(!RU)return;RU.kills=k;rushResult()},_mon:(id)=>{if(D&&!D.mon){const t=monSpawn('surprise',id);info(t||'')}},pause:duelPause,rush,rushName:w=>RUSHN[w]||XBN[w],rushBest:()=>rushSt().best,_sur:k=>{if(D)D.forceSur=k},preview,/* 2.0.26 js/nxbwait.js: a rush held for a download resumes at the same boss */_ru:()=>RU,_ruGo:r=>{if(D||!r)return false;RU=r;rushStage();return true},scene:w=>{const a=(ARENA[w]||ARENA.roman)[0];return{bg:`img/arenas/${a}_bg.webp`,fr:AFRONT.test(a)?`img/arenas/${a}_fr.webp`:'',px:APIX.test(a)}},world:()=>W()};
 })();

@@ -1,0 +1,47 @@
+/* MindStrike 2 Nexus — DRAGON FIGHTS (js/nxdragon.js) */
+nx-drl,nx-drf,nx-drr,nx-drw,nx-drt,nx-drs,nx-drc,nx-drcx,nx-drck,nx-drcs,nx-drcn,nx-drcm,nx-drcp{display:block}
+nx-drl{position:fixed;inset:0;z-index:9800;pointer-events:none;overflow:hidden}
+nx-drf{position:fixed;border-radius:50%;mix-blend-mode:screen;will-change:transform,opacity}
+nx-drr{position:fixed;width:60px;height:60px;border:5px solid #ff7a2a;border-radius:50%}
+nx-drw{position:fixed;width:120px;height:6px;border-radius:6px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);transform-origin:0 50%}
+nx-drt{position:fixed;width:150px;height:150px;translate:-50% -50%;border-radius:50%;border:10px solid transparent;border-top-color:#fff;border-left-color:rgba(255,220,160,.8);filter:drop-shadow(0 0 8px #ffb347);animation:drTail .5s ease-out forwards}
+@keyframes drTail{from{rotate:-120deg;scale:.5;opacity:1}to{rotate:100deg;scale:1.15;opacity:0}}
+nx-drs{position:fixed;inset:0;background:radial-gradient(circle at 70% 40%,rgba(40,10,70,.85),rgba(20,5,40,.6) 45%,transparent 75%);animation:drSmoke 1.5s ease-out forwards}
+@keyframes drSmoke{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+/* tower: dragon guardian a bit bigger, flies above the floor */
+nx-twg.dragon{height:72%;right:26%;bottom:4px}
+nx-twg.dragon nx-twgs{translate:0 -4%}
+nx-twg.dragon nx-twgn{left:50%;right:auto;translate:-50% 0;bottom:calc(100% + 4px);color:#ff9a4a;font-size:.66rem}
+nx-twg.dragon nx-twhp{left:50%;right:auto;translate:-50% 0;bottom:calc(100% - 8px)}
+/* map: Dragon's Lair node */
+.nxDrN{cursor:pointer}
+.nxDrN .nxDrE{stroke:var(--dc);stroke-width:2.5;stroke-dasharray:4 5;opacity:.55}
+.nxDrN .b{fill:rgba(20,8,24,.82);stroke:var(--dc);stroke-width:2.5;stroke-dasharray:5 4}
+.nxDrN.awake .b{stroke-dasharray:none;filter:drop-shadow(0 0 6px var(--dc));animation:drPulse 1.8s ease-in-out infinite}
+.nxDrN.won .b{fill:rgba(60,30,10,.85)}
+.nxDrN image{animation:drBob 2.2s ease-in-out infinite}
+.nxDrN .ic{text-anchor:middle}
+.nxDrN .lb{text-anchor:middle;font:800 9px system-ui,sans-serif;fill:#ffd9a0;paint-order:stroke;stroke:#000;stroke-width:2.5px}
+.nxDrN .lb.s{font-size:7px;fill:var(--dc)}
+.nxDrN .st{text-anchor:middle;font-size:10px}
+.nxDrN .nw{font-size:13px;animation:drBob 1s ease-in-out infinite}
+@keyframes drPulse{50%{stroke-width:4}}
+@keyframes drBob{50%{transform:translateY(-3px)}}
+/* fight card */
+nx-drc{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(6,4,14,.8);opacity:0;transition:opacity .25s}
+nx-drc.on{opacity:1}
+nx-drcx{position:relative;width:min(340px,100%);padding:16px 14px 14px;border-radius:22px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--dc) 35%,#1a0e22),#120a1a 70%);border:2px solid var(--dc);box-shadow:0 0 30px color-mix(in srgb,var(--dc) 45%,transparent)}
+nx-drc button.x{position:absolute;top:8px;right:10px;width:34px!important;min-width:0!important;height:34px;margin:0;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.12);box-shadow:none;color:#fff;font-size:16px}
+nx-drck{font:900 13px/1 system-ui,sans-serif;letter-spacing:2px;color:var(--dc)}
+nx-drcs{height:170px;margin:6px auto 0;display:flex;align-items:flex-end;justify-content:center}
+nx-drcs nd-sprite{display:block;height:100%;background-repeat:no-repeat;transform:scaleX(-1)}
+nx-drcn{font:900 30px/1 system-ui,sans-serif;color:#ffd65a;text-shadow:0 2px 0 #000,0 0 14px var(--dc)}
+nx-drcm{margin-top:4px;font-weight:800;font-size:13px;color:#ffc78a}
+nx-drcp{margin:10px 0;font-weight:800;font-size:15px}
+nx-drcx .go{width:100%;font-size:18px;font-weight:900;padding:12px;border-radius:14px}
+nx-drcx small{display:block;margin-top:6px;color:#b9a8c8;font-size:11px}
+@media (prefers-reduced-motion:reduce){.nxDrN image,.nxDrN .b,.nxDrN .nw{animation:none!important}}
+/* duel title card: wide dragon pictures fit the VS box */
+nd-intro nd-iv.b.nxDrg nd-sprite{scale:.82;transform-origin:50% 100%}
+/* duel: the wide dragons stand back a little so they don't cover Aris */
+#nxD .nxDr-rosie nd-sprite,#nxD .nxDr-ember nd-sprite,#nxD .nxDr-twin nd-sprite{scale:.92;transform-origin:70% 100%}

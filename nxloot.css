@@ -59,3 +59,6 @@ nx-lairi.dr.own img{animation:ltHover 2.4s ease-in-out infinite}
 nx-lairi small{font-weight:800;font-size:12px;color:#ffd65a}
 nx-lairi:not(.own) small{color:#9a8fb0}
 @media (prefers-reduced-motion:reduce){nx-ltx::before,nx-ltd img,nx-lairi.dr.own img,nx-ltc .cl{animation:none!important}nx-ltd img{transform:none}}
+/* dragon fights: Lair level stars + level on the pop */
+nx-lairl{display:block;font:900 11px/1 system-ui,sans-serif;color:#ffcf4a;letter-spacing:1px;text-shadow:0 1px 2px #000}
+nx-ltn i{font-style:normal;color:#ffcf4a}

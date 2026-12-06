@@ -40,20 +40,22 @@ function aris(){const id=(()=>{try{return NXARM.eq().id}catch(e){return 'tunic'}
 function torches(){const x=X_();if(!x||x.ev){TQ.innerHTML='';return}let n=5,N=5;try{n=twTq().n;N=g('TQ_N')||5}catch(e){}
  TQ.innerHTML=Array.from({length:N},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}
 /* 2.0.10: every floor has a monster. Normal floors: a small one (picked by floor number); 10th: Guardian; 50th: Titan; 100th: named boss */
-const big=x=>{const t=x&&x.tw;return !!(t&&!x.ev&&(t.b||t.n==='TITAN'||t.n==='GUARDIAN'))};
+const big=x=>{const t=x&&x.tw;return !!(t&&!x.ev&&(t.b||t.dr||t.n==='TITAN'||t.n==='GUARDIAN'))};
+/* dragon fights (js/nxdragon.js): every 25th floor that is not a Titan/boss floor is a DRAGON floor */
+const DRG=()=>window.NXDRAGON||null;
 /* 2.0.17: more monsters in the tower: the chibi monsters join normal floors, and guardians (every 10th floor) use the big
    saved characters (trolls, retired wizards, crusader, minotaur) as well as the tower monsters */
 const MINI_POOL=['tw_m1','tw_m2','tw_m3','tw_m4','tw_m5','tw_m6','tw_m7','tw_m8','tw_m9','tw_m10','mon_zombie','mon_skel','mon_crus','mon_reaper','mon_mino',
  'mon_zombie2','mon_zombie3','mon_skel2','mon_skel3','mon_necro2','mon_necro3','mon_oracle1','mon_oracle2','mon_alch2','mon_alch3','mon_reaper2','mon_reaper3'];
 const GUARD_POOL=['troll_green','tw_m6','wiz_ice','mon_crus','troll_brown','tw_m9','wiz_astral','mon_mino','troll_grey','tw_m3','mon_crus1','mon_mino3','mon_crus3','mon_oracle2','mon_reaper3'];
 const has=k=>window.NXSP&&NXSP.has(k);
-function guardKey(x){if(!x)return'';const t=x.tw,f=x.f;if(big(x)){if(t.b)return BOSS[(Math.round(f/100)-1)%BOSS.length];if(t.n==='TITAN')return WORLD[(Math.round(f/50)-1)%WORLD.length];
+function guardKey(x){if(!x)return'';const t=x.tw,f=x.f;if(big(x)){if(t.dr&&has('dragon_'+t.dr))return 'dragon_'+t.dr;if(t.b)return BOSS[(Math.round(f/100)-1)%BOSS.length];if(t.n==='TITAN')return WORLD[(Math.round(f/50)-1)%WORLD.length];
   const gk=GUARD_POOL[(Math.round(f/10)-1)%GUARD_POOL.length];return has(gk)?gk:'tw_m'+((Math.round(f/10)-1)%10+1)}
  const pool=MINI_POOL.filter(has);return pool[hash(f*7+3)%pool.length]||'tw_m1'}
-function guard(x){const k=guardKey(x);GU.classList.toggle('on',!!k);GU.classList.remove('dead');GU.className=GU.className.replace(/\b(boss|titan|minion)\b/g,'').trim();
- if(!k){gKey='';return}if(!big(x))GU.classList.add('minion');else if(x.tw.b)GU.classList.add('boss');else if(x.tw.n==='TITAN')GU.classList.add('titan');
- if(k!==gKey||!GS.firstChild){gKey=k;SG=NXSP.has(k)?NXSP.mount(GS,k):null}else if(SG)SG.play('idle');
- GN.textContent=!big(x)?'':x.tw.b?x.tw.n:x.tw.n==='TITAN'?'🗿 TITAN':'👹 GUARDIAN';hp(x)}
+function guard(x){const k=guardKey(x);GU.classList.toggle('on',!!k);GU.classList.remove('dead');GU.className=GU.className.replace(/\b(boss|titan|minion|dragon)\b/g,'').trim();
+ if(!k){gKey='';return}if(!big(x))GU.classList.add('minion');else if(x.tw.dr)GU.classList.add('dragon');else if(x.tw.b)GU.classList.add('boss');else if(x.tw.n==='TITAN')GU.classList.add('titan');
+ if(k!==gKey||!GS.firstChild){gKey=k;SG=NXSP.has(k)?NXSP.mount(GS,k):null;if(x.tw&&x.tw.dr&&SG)setTimeout(()=>{if(gKey===k&&SG&&!busyAnim)SG.play('jump')},700)}else if(SG)SG.play('idle');
+ GN.textContent=!big(x)?'':x.tw.dr?'🐉 '+(DRG()?DRG().D[x.tw.dr].n:'DRAGON'):x.tw.b?x.tw.n:x.tw.n==='TITAN'?'🗿 TITAN':'👹 GUARDIAN';hp(x)}
 function hp(x){if(!GU.classList.contains('on'))return;const r=Math.max(1,(x.kHi-x.kLo+1)||1),r0=Math.max(2,x.R0||r),v=Math.max(.06,Math.min(1,Math.log2(r)/Math.log2(r0),1-(x.gd||0)));HP.style.width=(v*100).toFixed(0)+'%'}
 function tag(x){const t=x.tw,s=x.sur,L=[];if(s==='dark')L.push('🌑 DARK FLOOR');if(s==='shift')L.push('🌀 SHIFTING FLOOR');if(s==='treasure')L.push('💰 TREASURE FLOOR');if(s==='mirror')L.push('🪞 MIRROR FLOOR');if(s==='double')L.push('👹👹 DOUBLE TROUBLE');if(s==='armory')L.push('⚔️ ARMORY');
  if(t&&!big(x))L.push(t.e+' '+t.n);TAG.textContent=L.join(' · ');TAG.classList.toggle('on',!!L.length)}
@@ -81,7 +83,7 @@ async function finisher(x){const k=FIN[hash(x.f*5+1)%FIN.length];if(RM()){await 
  if(k==='spin')A.animate([{rotate:'0deg'},{rotate:'360deg'}],{duration:480,easing:'ease-out'});
  await wait(k==='leap'?560:340);st.animate([{translate:'0 0'},{translate:'0 5px'},{translate:'0 0'}],{duration:260});try{NXSFX.play('hit',1);window.NXPFX&&NXPFX.strike(GU.classList.contains('on')?GU:A,st)}catch(e){}}
 async function climb(){const x=X_();if(!x)return;busyAnim=1;try{
- hold=0;st.classList.add('anim');if(GU.classList.contains('on')){SA&&SA.play('attack',{rate:1.5});try{NXSFX.voice('aris_atk',.9)}catch(e){}await finisher(x);bub('💥','hot');GU.classList.add('dead');if(G2.classList.contains('on')){G2.classList.add('dead');SG2&&SG2.play('die',{hold:true})}try{if(GU.classList.contains('boss')||GU.classList.contains('titan'))NXSFX.play('boss_die');else NXSFX.play('poof')}catch(e){}SG&&SG.play('die',{hold:true})}
+ hold=0;st.classList.add('anim');if(GU.classList.contains('on')){SA&&SA.play('attack',{rate:1.5});try{NXSFX.voice('aris_atk',.9)}catch(e){}await finisher(x);bub('💥','hot');GU.classList.add('dead');if(G2.classList.contains('on')){G2.classList.add('dead');SG2&&SG2.play('die',{hold:true})}try{if(GU.classList.contains('dragon'))NXSFX.play('bw_dragon_'+(X_().tw.dr||'ember')+'_die');else if(GU.classList.contains('boss')||GU.classList.contains('titan'))NXSFX.play('boss_die');else NXSFX.play('poof')}catch(e){}SG&&SG.play('die',{hold:true})}
  if(CH.classList.contains('on')){CH.classList.add('open');const ci=CH.querySelector('img');if(ci)ci.src='img/chests/chest1_full.webp'}
  await wait(GU.classList.contains('on')?380:120);
  /* 2.0.10: no stairs. A fairy flies down, lifts Aris out of the top of the room and sets her down on the next floor.
@@ -117,7 +119,7 @@ async function fall(){const x=X_();if(!x)return;busyAnim=1;hold=1;try{try{if(GU.
 function bub(t,cls,on){const b=doc.createElement('nx-twbub');b.className=cls;b.textContent=t;(on||GU).appendChild(b);setTimeout(()=>b.remove(),1100)}
 const AH=st.querySelector('nx-twahit');
 /* the monster fires an orb at Aris; resolves when it lands */
-function shoot(){return new Promise(res=>{if(!GU.classList.contains('on')){res();return}SG&&SG.play('attack',{rate:1.3});const o=doc.createElement('nx-tworb');st.appendChild(o);
+function shoot(){return new Promise(res=>{if(!GU.classList.contains('on')){res();return}SG&&SG.play('attack',{rate:1.3});if(GU.classList.contains('dragon')){setTimeout(res,RM()?300:820);return}const o=doc.createElement('nx-tworb');st.appendChild(o);
  const a=o.animate([{left:'74%',bottom:'26%',scale:.6},{left:'20%',bottom:'24%',scale:1.1}],{duration:380,easing:'ease-in',fill:'forwards'});a.onfinish=()=>{o.remove();res()};setTimeout(()=>{if(o.isConnected){o.remove();res()}},700)})}
 function ouch(dmg){SA&&SA.play('hurt',{rate:1.3});if(!busyAnim){try{NXSFX.play('aris_hurt',.8)}catch(e){}}A.animate([{filter:'none'},{filter:'drop-shadow(0 0 10px #ff3a2a) brightness(1.25)'},{filter:'none'}],{duration:380});
  if(dmg){const d=doc.createElement('nx-twdmg');d.textContent='-1 ❤';AH.appendChild(d);setTimeout(()=>d.remove(),900)}}
@@ -132,11 +134,11 @@ function hit(g,free){const x=X_();if(!x)return;SA&&SA.play('attack',{rate:1.5});
   if(lvl===0)await heavy();else await shoot();ouch(1);hold=0;tries(true)},lvl===0?820:700)}
 /* Phase 6: a far-off guess (more than a quarter of the range away) earns a HEAVY attack: the monster charges and slams Aris,
    the floor shakes. Twin monster on Double Trouble joins in. Same cost (1 try), just a scarier hit. */
-async function heavy(){if(!GU.classList.contains('on'))return;const bigG=!GU.classList.contains('minion');try{NXSFX.voice(bigG?'boss_laugh':'mon_growl',.85)}catch(e){}
+async function heavy(){if(!GU.classList.contains('on'))return;const bigG=!GU.classList.contains('minion'),drg=GU.classList.contains('dragon');try{NXSFX.voice(drg?'dr_roar':bigG?'boss_laugh':'mon_growl',.85)}catch(e){}
  if(RM()){await shoot();return}SG&&SG.play('run',{loop:true});const dx=-(st.clientWidth*(bigG?.42:.48));
  const go=GU.animate([{translate:'50% 0'},{translate:`calc(50% + ${dx}px) -4px`,offset:.5},{translate:`calc(50% + ${dx}px) 0`,offset:.62},{translate:'50% 0'}],{duration:900,easing:'ease-in-out'});
  if(G2.classList.contains('on'))G2.animate([{translate:'0 0'},{translate:`${dx*.8}px -18px`,offset:.55},{translate:'0 0'}],{duration:900,easing:'ease-in-out'});
- await wait(430);SG&&SG.play('attack',{rate:1.6});const sl=doc.createElement('nx-twslam');st.appendChild(sl);setTimeout(()=>sl.remove(),700);
+ await wait(430);if(drg){GS._drQuiet=1;setTimeout(()=>{GS._drQuiet=0},900);try{DRG().tail()}catch(e){}}SG&&SG.play('attack',{rate:1.6});const sl=doc.createElement('nx-twslam');st.appendChild(sl);setTimeout(()=>sl.remove(),700);
  st.animate([{translate:'0 0'},{translate:'-7px 4px'},{translate:'6px -3px'},{translate:'-3px 2px'},{translate:'0 0'}],{duration:380});try{navigator.vibrate&&navigator.vibrate([50,30,50])}catch(e){}
  A.animate([{translate:'-50% 0'},{translate:'calc(-50% - 22px) -10px'},{translate:'-50% 0'}],{duration:420,easing:'ease-out'});
  await go.finished.catch(()=>{});SG&&SG.play('idle',{loop:true})}
@@ -158,10 +160,12 @@ function msgPre(t){const m=$('#mgMsg');if(m)m.innerHTML=t+(m.textContent?' · '+
 /* ---------- wraps ---------- */
 function wrap(name,before,after){const o=window[name];if(typeof o!=='function')return;window[name]=function(){let pre;try{pre=before&&before.apply(this,arguments)}catch(e){}const r=o.apply(this,arguments);try{after&&after.call(this,pre,arguments)}catch(e){}return r}}
 wrap('twFloor',null,(pre,args)=>{const x=X_();if(!x||x.k!=='tower')return;const retry=!!args[0];
+ {const dk=!x.ev&&DRG()&&DRG().towerAt(x.f);if(dk){x.tw={e:'🐉',n:'DRAGON',d:'−1 attempt · dragon loot',a:-1,g:2,dr:dk};try{x.maxA=twMaxP(x.f,x.hi);mgUpd()}catch(e){}}}
  x.sur=surprise(x);x.shifted=0;x.gd=0;x.R0=Math.max(1,x.kHi-x.kLo+1);try{x.nwF=!x.ev&&x.f>(twc().hw||0)}catch(e){x.nwF=false}
  if(x.sur==='dark'||x.sur==='shift'||x.sur==='mirror'){x.maxA++;try{mgUpd()}catch(e){}}
  if(x.sur==='double'&&x.maxA>3){x.maxA--;try{mgUpd()}catch(e){}}
  scr.classList.toggle('nxDark',x.sur==='dark'||x.sur==='mirror');scr.classList.toggle('nxMirror',x.sur==='mirror');
+ if(x.tw&&x.tw.dr)msgPre(`🐉 <b>Dragon floor!</b> ${DRG().D[x.tw.dr].n} guards it · −1 try`);
  const T={dark:'🌑 <b>Dark floor</b> · +1 try',shift:'🌀 <b>Shifting floor</b> · +1 try',treasure:x.nwF?'💰 <b>Treasure floor!</b>':'',mirror:'🪞 <b>Mirror floor</b> · hints flipped · +1 try',double:'👹👹 <b>Double trouble!</b> · −1 try · double loot',armory:x.nwF?'⚔️ <b>Armory!</b> A sword waits here':''}[x.sur];if(T)msgPre(T);
  vis();if(busyAnim)pendingF=x.f;else render(x.f);
  const R=x.rel||{},glo=['oracle','digit','prime','halve','head'].filter(id=>R[id]);if(R.combo&&x.cm>0)glo.push('combo');if(glo.length)setTimeout(()=>glow(glo),300)});
@@ -188,7 +192,8 @@ wrap('twNext',function(){const x=X_();if(!x||x.k!=='tower')return;let nw=false;t
    const i=TQ.children[q.n-1];if(i){i.classList.add('relit');setTimeout(()=>i.classList.remove('relit'),1200)}glow(['combo']);toast(`🔥 <b>Streak Fire!</b><br><small>${x.cm} floors in a row · a torch relights (${q.n}/${N})</small>`)}}catch(e){}}}
  if(R.lucky&&x.gc===1){x.leap=1;glow(['lucky'])}
  /* 2.0.18: beaten guardians drop power-ups (first clear only): guardian +1 SCAN or FOCUS (taking turns), Titan +1 of each, named boss +2 of each */
- if(nw&&big(x)){const t=x.tw;let sc=0,fo=0;if(t.b){sc=2;fo=2}else if(t.n==='TITAN'){sc=1;fo=1}else if(Math.round(x.f/10)%2)sc=1;else fo=1;
+ if(nw&&x.tw&&x.tw.dr&&DRG())try{DRG().towerWin(x.tw.dr,x.f)}catch(e){}
+ if(nw&&big(x)){const t=x.tw;let sc=0,fo=0;if(t.b){sc=2;fo=2}else if(t.dr){sc=1;fo=1}else if(t.n==='TITAN'){sc=1;fo=1}else if(Math.round(x.f/10)%2)sc=1;else fo=1;
   x.sc=(x.sc||0)+sc;x.fo=(x.fo||0)+fo;try{twSave();twPw()}catch(e){}lootFx(sc,fo)}
  if(nw&&!x.ev&&x.sur==='double'){x.sc=(x.sc||0)+1;x.fo=(x.fo||0)+1;try{twSave();twPw()}catch(e){}lootFx(1,1)}
  if(nw&&!x.ev&&(x.sur==='armory'||hash(x.f*13+7)<12)){const id=swDrop();if(id)setTimeout(()=>swReveal(id),1700)}
@@ -272,7 +277,7 @@ function powerFx(kind){try{NXSFX.play(kind==='scan'?'scan':'charge')}catch(e){}i
  if(kind==='scan'){const rg=doc.getElementById('mgRange');if(rg)rg.animate([{filter:'none'},{filter:'drop-shadow(0 0 12px #6fd3ff) brightness(1.5)'},{filter:'none'}],{duration:900})}}
 wrap('twPow',function(){const x=X_();return x?{sc:x.sc,fo:x.fo}:null},(pre)=>{const x=X_();if(!x||!pre||x.k!=='tower')return;if(x.sc<pre.sc)powerFx('scan');else if(x.fo<pre.fo)powerFx('focus')});
 /* 2.0.21: the art a floor can show (guardian, double-trouble second monster, room picture), for js/nxload.js to preload */
-function need(f){const t=f%100===0?{b:1,n:''}:f%50===0?{n:'TITAN'}:f%10===0?{n:'GUARDIAN'}:{n:''},k=guardKey({f,tw:t}),p=MINI_POOL.filter(q=>has(q)&&q!==k);
+function need(f){const dk=DRG()&&DRG().towerAt(f),t=dk?{n:'DRAGON',dr:dk}:f%100===0?{b:1,n:''}:f%50===0?{n:'TITAN'}:f%10===0?{n:'GUARDIAN'}:{n:''},k=guardKey({f,tw:t}),p=MINI_POOL.filter(q=>has(q)&&q!==k);
  return [k,p[hash(f*11+5)%p.length],`img/arenas/${room(f)[0]}_bg.webp`].filter(Boolean)}
 window.NXTOWER={render,surprise,stage:st,need};
 })();
