@@ -36,9 +36,10 @@ const BW=['roman','cyber','samurai','ice','buganda','gold','astral','atlantis','
 BW.forEach(w=>{for(const k in BWK)SFX['bw_'+w+'_'+BWK[k]]=['audio/bw_'+w+'_'+BWK[k]+'.m4a']});
 function bwWorld(){try{const r=doc.getElementById('nxD');if(!r||!r.classList.contains('on')||!window.NXDUEL)return null;const D=NXDUEL._state();if(!D||D.pvp)return null;
  if(window.NXGEN&&NXGEN.cur&&NXGEN.cur())return null;const w=NXDUEL.world();return BW.includes(w)||SFX['bw_'+w+'_vo']?w:null}catch(e){return null}}
-/* dragon fights (js/nxdragon.js): roar = monster growls, hurt/die = beast voices, attack = Envato "Fire Burst into Flames" */
-SFX.dr_fire=['audio/sfx_fire.m4a'];SFX.dr_roar=['audio/vo_mon_growl1.m4a','audio/vo_mon_growl2.m4a'];
-['ember','rosie','twin','shadow'].forEach(d=>{const w='bw_dragon_'+d+'_';SFX[w+'vo']=SFX.dr_roar;SFX[w+'hurt']=['audio/gv_beast_hurt.m4a','audio/gv_beast_hurt2.m4a'];SFX[w+'die']=['audio/gv_beast_die.m4a'];SFX[w+'atk']=SFX.dr_fire});
+/* dragon fights (js/nxdragon.js), Envato: fire = "Fire Burst into Flames"; roars = "Cartoon Dragon" (TibaSFX, 4 cute roars) + "Dragon Fantasy Roar"
+   (sonic-boom, trimmed to 2.6 s) for big moves; wings = "Large Dragon Wing Flap" (sonic-boom). Lazy: listed in REST in js/nxload.js. */
+SFX.dr_fire=['audio/sfx_fire.m4a'];SFX.dr_roar=['audio/dr_cute1.m4a','audio/dr_cute3.m4a','audio/dr_cute4.m4a'];SFX.dr_roar_big=['audio/dr_roar_big.m4a'];SFX.dr_wing=['audio/dr_wing.m4a'];
+['ember','rosie','twin','shadow'].forEach(d=>{const w='bw_dragon_'+d+'_';SFX[w+'vo']=SFX.dr_roar;SFX[w+'hurt']=['audio/dr_cute2.m4a','audio/dr_cute4.m4a'];SFX[w+'die']=['audio/dr_cute3.m4a'];SFX[w+'atk']=SFX.dr_wing});
 /* 2.0.24 fight sounds (Envato, see nxpfx.js): heal, shields, powers, perfect strike, combo, finisher ready, more Aris voices,
    and a voice set for every Frontier route general (troll / mage / skeleton / beast / pirate). Lazy: listed in REST in js/nxload.js. */
 Object.assign(SFX,{heal:['audio/sfx_heal1.m4a','audio/sfx_heal2.m4a'],shield_up:['audio/sfx_shield_up.m4a'],clang:['audio/sfx_clang1.m4a','audio/sfx_clang2.m4a','audio/sfx_clang3.m4a'],

@@ -47,13 +47,13 @@ function breath(el,o){o=o||{};const I=info(el);if(!I)return;snd('dr_fire',.75);i
    ex=Math.cos(ang+sp)*dist,ey=Math.sin(ang+sp)*dist;p.style.cssText=`left:${m.x}px;top:${m.y}px;width:${sz}px;height:${sz}px;background:radial-gradient(circle,${d.f[0]} 0 25%,${c} 55%,transparent 72%)`;L.appendChild(p);
    const a=p.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:`translate(calc(-50% + ${ex*.5}px),calc(-50% + ${ey*.5}px)) scale(1.6)`,opacity:1,offset:.5},{transform:`translate(calc(-50% + ${ex}px),calc(-50% + ${ey}px)) scale(2.6)`,opacity:0}],{duration:620+Math.random()*160,delay:i*22+mi*60,easing:'ease-out',fill:'both'});a.onfinish=()=>p.remove()}});
  setTimeout(()=>shake(o.big?7:4),380)}
-function roar(el){snd('dr_roar',.9);if(RM())return;const I=info(el);if(!I)return;const m=I.mouths[0],L=layer();
+function roar(el,big){snd(big?'dr_roar_big':'dr_roar',.9);setTimeout(()=>snd('dr_wing',.6),250);if(RM())return;const I=info(el);if(!I)return;const m=I.mouths[0],L=layer();
  for(let i=0;i<3;i++){const r=doc.createElement('nx-drr');r.style.cssText=`left:${m.x}px;top:${m.y}px;border-color:${D[I.id].c}`;L.appendChild(r);r.animate([{transform:'translate(-50%,-50%) scale(.2)',opacity:.9},{transform:'translate(-50%,-50%) scale(3.2)',opacity:0}],{duration:700,delay:i*150,easing:'ease-out',fill:'both'}).onfinish=()=>r.remove()}
  shake(6)}
-function gust(el){const I=info(el);snd('swing',.8);if(RM()||!I)return;const L=layer();for(let i=0;i<7;i++){const w=doc.createElement('nx-drw');const y=I.r.top+I.r.height*(.2+Math.random()*.7);w.style.cssText=`left:${I.dir<0?I.r.left:I.r.right}px;top:${y}px`;L.appendChild(w);
+function gust(el){const I=info(el);snd('dr_wing',.9);if(RM()||!I)return;const L=layer();for(let i=0;i<7;i++){const w=doc.createElement('nx-drw');const y=I.r.top+I.r.height*(.2+Math.random()*.7);w.style.cssText=`left:${I.dir<0?I.r.left:I.r.right}px;top:${y}px`;L.appendChild(w);
   w.animate([{transform:'translateX(0) scaleX(.3)',opacity:0},{opacity:.95,offset:.2},{transform:`translateX(${I.dir*innerWidth*.8}px) scaleX(1.4)`,opacity:0}],{duration:650,delay:i*55,easing:'ease-in',fill:'both'}).onfinish=()=>w.remove()}shake(5)}
 function tail(){const T=target(-1);snd('swing',.9);if(RM()||!T)return;const s=doc.createElement('nx-drt');s.style.cssText=`left:${T.x}px;top:${T.y}px`;layer().appendChild(s);setTimeout(()=>s.remove(),600);setTimeout(()=>shake(6),180)}
-function smoke(){snd('poof',.8);if(RM())return;const s=doc.createElement('nx-drs');layer().appendChild(s);setTimeout(()=>s.remove(),1500)}
+function smoke(){snd('dr_roar_big',.8);snd('poof',.6);if(RM())return;const s=doc.createElement('nx-drs');layer().appendChild(s);setTimeout(()=>s.remove(),1500)}
 /* every dragon sprite: attack = fire breath, jump = roar */
 const _mount=NXSP.mount;
 NXSP.mount=function(el,k){const P=_mount.apply(this,arguments);if(!P||!idOf(k))return P;const _play=P.play;let t=0;
@@ -61,7 +61,7 @@ NXSP.mount=function(el,k){const P=_mount.apply(this,arguments);if(!P||!idOf(k))r
  el.classList.remove('nxDr-ember','nxDr-rosie','nxDr-twin','nxDr-shadow');el.classList.add('nxDrg','nxDr-'+idOf(k));return P};
 /* duel signature move (called from worldMove in nxduel.js) */
 function move(w){const id=idOf(w);if(!id)return;const b=doc.querySelector('#nxD #ndBB')||doc.querySelector('#nxD #ndB');
- setTimeout(()=>{if(id==='ember')breath(b,{big:1});else if(id==='rosie')gust(b);else if(id==='twin')breath(b,{big:1});else smoke()},150)}
+ snd('dr_roar_big',.85);setTimeout(()=>{if(id==='ember')breath(b,{big:1});else if(id==='rosie')gust(b);else if(id==='twin')breath(b,{big:1});else smoke()},150)}
 /* ---------- ENDLESS TOWER ---------- */
 const towerAt=f=>f>=25&&f%25===0&&f%50!==0?IDS[Math.floor((f-25)/50)%4]:null;
 const TOWER=f=>({gems:2+Math.min(3,Math.floor(f/100)),coins:CX(150+2*f)});

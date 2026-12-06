@@ -87,7 +87,10 @@
   if(p)p.innerHTML=`<span class="dxDemo">${[3,7,1,9].map((n,i)=>`<i style="--h:${G('EC_HUE')[n-1]};--d:${i*.35}s">${n}</i>`).join('')}</span>Watch the glow. Tap it back. ${ds?flame(ds):'Start a 🔥 streak!'}`;
   const pb=bd&&bd.querySelector('[data-ev="daily"]');if(pb&&!dn())pb.textContent='🧠 PLAY DAILY ECHO';if(dn()&&pb&&!bd.querySelector('.dxNext'))pb.insertAdjacentHTML('beforebegin',`<div class="dxNext"><small>⏳ NEW ECHO IN</small>${cdH()}</div>`)}catch(e){}};
  /* live refresh countdown (.dxCd) once the run is done; when noon/midnight passes, the Daily and Arena Trials screens re-render and the result says the new echo is ready */
- let hk0='';setInterval(()=>{try{const k=hk(),t=cdTxt();document.querySelectorAll('.dxCd').forEach(e=>e.textContent=t);if(hk0&&k!==hk0){const on=id=>{const e=document.getElementById(id);return e&&e.classList.contains('on')};if(on('s-dstrike'))window.dsRender();if(on('s-events'))window.evChoose();const n=document.querySelector('#ends .dxNx');if(n)n.innerHTML='🧠 NEW ECHO READY!'}hk0=k}catch(e){}},1000);
+ let hk0='';setInterval(()=>{try{const k=hk(),t=cdTxt();document.querySelectorAll('.dxCd').forEach(e=>e.textContent=t);if(hk0&&k!==hk0){const on=id=>{const e=document.getElementById(id);return e&&e.classList.contains('on')};if(on('s-dstrike'))window.dsRender();if(on('s-events'))window.evChoose();}hk0=k;
+  /* 2.0.29: when a new echo is ready, the result screen gets a PLAY button (it used to say READY with nothing to tap) */
+  const n=document.querySelector('#ends .dxNx');if(n&&!dn()&&!n.querySelector('.dxGo')){n.innerHTML='<button type="button" class="dxGo">🧠 PLAY NEW ECHO</button>';try{G('sfx')('ding')}catch(e){}}}catch(e){}},1000);
+ document.addEventListener('click',e=>{if(!e.target.closest('#ends .dxGo'))return;e.stopPropagation();try{G('sfx')('click')}catch(x){}window.dailyOpen()},true);
  const _evc=window.evChoose;window.evChoose=function(){_evc.apply(this,arguments);try{const b=document.querySelector('#evBody [data-ev="goDaily"]');if(b){b.querySelector('.ti').textContent='🧠';const s=b.querySelector('span');if(s)s.innerHTML='DAILY STRIKE <em class="dxTag">ECHO</em>'}}catch(e){}};
 
  /* ---------- result ---------- */

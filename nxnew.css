@@ -1,0 +1,15 @@
+/* MindStrike 2 Nexus — WHAT'S NEW card (js/nxnew.js) */
+nx-new,nx-newx,nx-newk,nx-newv{display:block}
+nx-new{position:fixed;inset:0;z-index:9600;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,6,20,.78);opacity:0;transition:opacity .25s}
+nx-new.on{opacity:1}
+nx-newx{width:min(340px,100%);padding:18px 16px 16px;border-radius:22px;text-align:center;color:#fff;background:linear-gradient(#2c1d44,#170f26);border:2px solid #ffc24a;box-shadow:0 0 30px rgba(255,190,70,.35);transform:scale(.7);transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+nx-new.on nx-newx{transform:scale(1)}
+nx-newk{font:900 30px/1 system-ui,sans-serif;color:#ffd65a;text-shadow:0 2px 0 #000,0 0 14px rgba(255,170,60,.6);animation:nwBob 1.6s ease-in-out infinite}
+nx-newv{margin-top:4px;font-weight:800;font-size:12px;letter-spacing:1px;color:#c9b6e6}
+nx-newx ul{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px;text-align:left}
+nx-newx li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.07);font-weight:800;font-size:14px;line-height:1.2;opacity:0;transform:translateX(-14px);animation:nwIn .35s ease-out var(--d) forwards}
+nx-newx li i{font-style:normal;font-size:24px;flex:none}
+nx-newx button{width:100%;padding:12px;font-size:18px;font-weight:900;border-radius:14px}
+@keyframes nwIn{to{opacity:1;transform:none}}
+@keyframes nwBob{50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){nx-newk,nx-newx li{animation:none;opacity:1;transform:none}}

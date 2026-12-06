@@ -73,3 +73,6 @@
 .dxNext small{font-size:.7rem;letter-spacing:.12em;opacity:.8}
 .dxNext .dxCd{font-size:1.5rem;color:#ffd873;font-variant-numeric:tabular-nums;text-shadow:0 0 10px rgba(255,200,80,.5)}
 .dxNx .dxCd,#evBody .dxCd{font-variant-numeric:tabular-nums;color:#ffd873}
+/* 2.0.29: PLAY NEW ECHO on the result screen once the 12 h refresh passes */
+#ends .dxNx .dxGo{width:100%;margin:2px 0;padding:12px;font-size:17px;font-weight:900;border-radius:14px;animation:dxGoP 1.2s ease-in-out infinite}
+@keyframes dxGoP{50%{transform:scale(1.04)}}

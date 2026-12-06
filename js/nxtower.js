@@ -135,7 +135,7 @@ function hit(g,free){const x=X_();if(!x)return;SA&&SA.play('attack',{rate:1.5});
 /* Phase 6: a far-off guess (more than a quarter of the range away) earns a HEAVY attack: the monster charges and slams Aris,
    the floor shakes. Twin monster on Double Trouble joins in. Same cost (1 try), just a scarier hit. */
 async function heavy(){if(!GU.classList.contains('on'))return;const bigG=!GU.classList.contains('minion'),drg=GU.classList.contains('dragon');try{NXSFX.voice(drg?'dr_roar':bigG?'boss_laugh':'mon_growl',.85)}catch(e){}
- if(RM()){await shoot();return}SG&&SG.play('run',{loop:true});const dx=-(st.clientWidth*(bigG?.42:.48));
+ if(RM()){await shoot();return}SG&&SG.play('run',{loop:true});if(drg)try{NXSFX.play('dr_wing',.8)}catch(e){}const dx=-(st.clientWidth*(bigG?.42:.48));
  const go=GU.animate([{translate:'50% 0'},{translate:`calc(50% + ${dx}px) -4px`,offset:.5},{translate:`calc(50% + ${dx}px) 0`,offset:.62},{translate:'50% 0'}],{duration:900,easing:'ease-in-out'});
  if(G2.classList.contains('on'))G2.animate([{translate:'0 0'},{translate:`${dx*.8}px -18px`,offset:.55},{translate:'0 0'}],{duration:900,easing:'ease-in-out'});
  await wait(430);if(drg){GS._drQuiet=1;setTimeout(()=>{GS._drQuiet=0},900);try{DRG().tail()}catch(e){}}SG&&SG.play('attack',{rate:1.6});const sl=doc.createElement('nx-twslam');st.appendChild(sl);setTimeout(()=>sl.remove(),700);
