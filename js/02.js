@@ -2012,7 +2012,8 @@ function unlock(k){const a=LS.get('ms_ach',{});if(a[k])return;a[k]=1;LS.set('ms_
 const dk=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`,today=()=>dk(new Date()),ydy=()=>dk(new Date(Date.now()-864e5));
 /* 2.0.28: the Daily (Echo) refreshes every 12 h: half key 'YYYY-M-Da' (00:00-11:59) / 'b' (12:00-23:59). Streak stays per day (PRO.dl). PRO.dhk = half last played. */
 const dhk=()=>today()+(new Date().getHours()<12?'a':'b'),dhMs=()=>{const d=new Date(),t=new Date(d);t.setHours(d.getHours()<12?12:24,0,0,0);return t-d},dhIn=()=>{const m=Math.max(1,Math.ceil(dhMs()/6e4));return m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m'};
-function dDn(){return PRO.dhk?PRO.dhk===dhk():PRO.dl===today()}
+/* 2.0.30: a run saved by an older version has no PRO.dhk: count it as this morning's run only (it used to block the whole day) */
+function dDn(){return PRO.dhk?PRO.dhk===dhk():PRO.dl===today()&&new Date().getHours()<12}
 /* v58: Conquest daily battle limit. CQ_FREE free battles a day (local midnight reset); each extra battle costs CQ_COST gems.
    Gems can also be bought with coins in the Gem Vault: GEM_COIN coins each, no daily limit (1.9.9). */
 const CQ_FREE=5,CQ_COST=2,GEM_COIN=700,GEM_COIN_DAY=5;

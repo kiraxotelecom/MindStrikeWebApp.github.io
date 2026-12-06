@@ -5,6 +5,7 @@
 (function(){
 const doc=document,KEY='nx_ver';
 const NOTES={
+ '2.0.30':[['🧠','Daily Echo: play again after noon, fixed!']],
  '2.0.29':[['🐉','Dragons roar and flap their wings'],['🧠','New Daily Echo? Tap PLAY NEW ECHO'],['✨','This card shows what is new']],
  '2.0.28':[['🐉','Dragon fights! Tower floor 25, 75, 125…'],['🗺️',"Find the Dragon's Lair on Frontier maps"],['⭐','Beat dragons to level them up in the Lair'],['🧠','Daily Echo every 12 hours']]};
 const cmp=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0)}return 0};
