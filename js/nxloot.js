@@ -14,7 +14,7 @@ const CX=n=>{try{return cx(n)}catch(e){return n}};
 /* [wins in a row, chest picture, coins (before cx), gems] */
 const CH=[[3,2,100,0],[5,3,200,0],[10,4,400,1],[15,5,600,2],[20,6,800,2],[25,7,1000,3],[30,9,1200,3],[40,10,1600,5]];
 /* [id, bosses beaten in one run, picture, name, gems] */
-const DR=[['ember',2,1,'EMBER',1],['rosie',3,4,'ROSIE',2],['twin',4,3,'TWINFANG',3],['shadow',5,2,'SHADOW',5]];
+const DR=[['ember',2,1,'EMBER',1],['rosie',3,4,'ROSIE',2],['twin',4,3,'JADE',3],['shadow',5,2,'SHADOW',5],['frost',0,5,'FROST',4]];/* 2.0.31: FROST (0 = not a Boss Blitz prize: tower and Frontier only) */
 const st=()=>{const p=P();if(!p)return null;const t=p.lt||(p.lt={});t.ws=t.ws||0;t.wb=t.wb||0;if(!Array.isArray(t.c))t.c=[];if(!Array.isArray(t.d))t.d=[];return t};
 
 /* ---------- reward pops (one at a time) ---------- */
@@ -50,14 +50,14 @@ const end=doc.getElementById('s-end');if(end)new MutationObserver(chip).observe(
 
 /* ---------- Boss Blitz dragons ---------- */
 function blitz(k){const t=st();if(!t)return;let d=0;
- DR.forEach(x=>{if(k>=x[1]&&!t.d.includes(x[0])){t.d.push(x[0]);try{gems(x[4],'🐉 '+x[3])}catch(e){}queue({kind:'dragon',n:x[1],img:x[2],name:x[3],gems:x[4]},1400+d);d+=200}});
+ DR.forEach(x=>{if(x[1]&&k>=x[1]&&!t.d.includes(x[0])){t.d.push(x[0]);try{gems(x[4],'🐉 '+x[3])}catch(e){}queue({kind:'dragon',n:x[1],img:x[2],name:x[3],gems:x[4]},1400+d);d+=200}});
  save()}
 new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeName==='ND-RRES'&&!n._lt){n._lt=1;blitz(n.querySelectorAll('nd-gm.won').length)}}))}).observe(doc.body,{childList:true});
 
 /* ---------- LAIR: dragons + chests, locked ones dark ---------- */
 function lair(){const t=st()||{ws:0,wb:0,c:[],d:[]};const old=doc.querySelector('nx-lair');if(old)old.remove();
  const el=doc.createElement('nx-lair');
- const dl=t.dl||{},dr=DR.map((x,i)=>{const own=t.d.includes(x[0]),l=dl[x[0]]||1;return `<nx-lairi class="dr ${own?'own':''}" style="--d:${(i*.08).toFixed(2)}s"><img src="img/dragons/dragon${x[2]}.png" alt="${own?x[3]:''}"><small>${own?x[3]:'⚔️ '+(x[1]===5?'5/5':x[1])+' · 🗼 · 🗺️'}</small>${own?`<nx-lairl>${'★'.repeat(l)}${'☆'.repeat(5-l)}</nx-lairl>`:''}</nx-lairi>`}).join('');
+ const dl=t.dl||{},dr=DR.map((x,i)=>{const own=t.d.includes(x[0]),l=dl[x[0]]||1;return `<nx-lairi class="dr ${own?'own':''}" style="--d:${(i*.08).toFixed(2)}s"><img src="img/dragons/dragon${x[2]}.png" alt="${own?x[3]:''}"><small>${own?x[3]:(x[1]?'⚔️ '+(x[1]===5?'5/5':x[1])+' · ':'')+'🗼 · 🗺️'}</small>${own?`<nx-lairl>${'★'.repeat(l)}${'☆'.repeat(5-l)}</nx-lairl>`:''}</nx-lairi>`}).join('');
  const ch=CH.map((c,i)=>{const own=t.c.includes(c[0]);return `<nx-lairi class="ch ${own?'own':''}" style="--d:${(.3+i*.05).toFixed(2)}s"><img src="img/chests/chest${c[1]}_${own?'full':'closed'}.webp" alt=""><small>🔥 ${c[0]}</small></nx-lairi>`}).join('');
  el.innerHTML=`<nx-lairx><button type="button" class="x" aria-label="Close">✕</button><h3>🐉 LAIR</h3><nx-lairg class="d">${dr}</nx-lairg><p>🔥 <b>${t.ws}</b> · best <b>${t.wb}</b></p><nx-lairg class="c">${ch}</nx-lairg></nx-lairx>`;
  doc.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));

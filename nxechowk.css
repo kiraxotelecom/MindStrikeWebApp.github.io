@@ -1,0 +1,54 @@
+/* MindStrike 2 Nexus — DAILY ECHO WEEKLY CHAMPION (js/nxechowk.js) */
+nx-ewk,nx-ewh,nx-ewm,nx-ewr,nx-ewd,nx-ewt,nx-ewc1,nx-ewres,nx-ewb,nx-ewbc,nx-ewbh,nx-ewpod,nx-ewp,nx-ewls,nx-ewl,nx-ewcp,nx-ewcx,nx-ewg{display:block}
+nx-ewk{margin:12px auto 0;width:min(94%,380px);padding:12px 12px 10px;border-radius:18px;background:linear-gradient(160deg,rgba(255,200,80,.16),rgba(40,20,60,.6));border:1.5px solid rgba(255,200,80,.55);color:#fff;text-align:center}
+nx-ewh{display:flex;justify-content:space-between;align-items:center;font:900 13px/1 system-ui,sans-serif;letter-spacing:1.5px;color:#ffd65a}
+nx-ewh em{font-style:normal;font-weight:800;font-size:11px;letter-spacing:0;color:#c9b6e6}
+nx-ewm{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:8px 0 4px}
+nx-ewm b{font:900 34px/1 system-ui,sans-serif;color:#fff;text-shadow:0 2px 0 #000,0 0 12px rgba(255,190,70,.5)}
+nx-ewm small{font-weight:800;color:#ffc78a}
+nx-ewr{margin-left:6px;padding:3px 8px;border-radius:10px;background:rgba(255,214,90,.18);font-weight:900;font-size:14px;color:#ffd65a}
+nx-ewd{display:flex;justify-content:center;gap:6px;margin:6px 0 8px}
+nx-ewd i{display:flex;flex-direction:column;align-items:center;gap:3px;font-style:normal}
+nx-ewd i b{display:block;width:24px;height:30px;border-radius:7px;background:linear-gradient(to top,#ffb02e var(--v),rgba(255,255,255,.1) var(--v));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18)}
+nx-ewd i.on b{box-shadow:inset 0 0 0 1.5px #ffd65a}
+nx-ewd i.now b{outline:2px solid #fff;outline-offset:1px}
+nx-ewd i small{font-size:10px;font-weight:800;color:#c9b6e6}
+nx-ewt{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;font-weight:800;font-size:12px;color:#e8dcff;margin-bottom:8px}
+nx-ewt span.me{color:#ffd65a}
+nx-ewc1{font-weight:800;font-size:12px;color:#ffd65a;margin-bottom:6px}
+nx-ewk button{width:100%;margin:0}
+nx-ewres{margin:6px auto;padding:8px 12px;width:min(94%,380px);border-radius:14px;background:rgba(255,200,80,.15);border:1px solid rgba(255,200,80,.5);font-weight:800;color:#ffe6b0;text-align:center;cursor:pointer}
+nx-ewres b{color:#fff}
+nx-ewb{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(6,6,18,.82)}
+nx-ewbc{position:relative;width:min(400px,100%);max-height:92vh;overflow:auto;padding:16px 12px 14px;border-radius:22px;background:linear-gradient(#2a1a3e,#150d22);border:2px solid #ffc24a;color:#fff;text-align:center}
+nx-ewbc .x{position:absolute;top:8px;right:10px;width:34px!important;min-width:0!important;height:34px;margin:0;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.12);box-shadow:none;color:#fff}
+nx-ewbh{font:900 24px/1 system-ui,sans-serif;color:#ffd65a}
+nx-ewbc .sub{display:block;margin:4px 0 10px;color:#c9b6e6;font-weight:700;font-size:11px}
+nx-ewbc .e{color:#c9b6e6;font-weight:700}
+nx-ewbc .pr{margin:10px 0 0;font-weight:800;font-size:12px;color:#ffc78a}
+nx-ewpod{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:6px;margin:8px 0}
+nx-ewp{display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800}
+nx-ewp i{font-style:normal;font-size:24px}
+nx-ewp span{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nx-ewp b{font-size:14px;color:#ffd65a}
+nx-ewp u{display:block;width:100%;text-decoration:none;border-radius:10px 10px 0 0;background:linear-gradient(#ffc24a,#a8661a);color:#3a1d00;font:900 18px/1 system-ui,sans-serif;padding-top:8px}
+nx-ewp.p1 u{height:64px}nx-ewp.p2 u{height:46px;background:linear-gradient(#e6ecf5,#8a96a8)}nx-ewp.p3 u{height:34px;background:linear-gradient(#f0b07a,#8a4a20)}
+nx-ewp.me span{color:#ffd65a}
+nx-ewl{display:flex;align-items:center;gap:8px;padding:7px 10px;margin:4px 0;border-radius:12px;background:rgba(255,255,255,.06);font-weight:800;font-size:13px;text-align:left}
+nx-ewl i{font-style:normal;width:26px;color:#c9b6e6}
+nx-ewl span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nx-ewl em{font-style:normal;font-size:10px;padding:1px 5px;border-radius:6px;background:#ffd65a;color:#3a1d00}
+nx-ewl b{color:#ffd65a}
+nx-ewl.me{background:rgba(255,214,90,.16);box-shadow:inset 0 0 0 1px rgba(255,214,90,.5)}
+nx-ewl.dots{justify-content:center;background:none}
+nx-ewcp{position:fixed;inset:0;z-index:9700;display:flex;align-items:center;justify-content:center;background:rgba(8,6,20,.82);opacity:0;transition:opacity .25s}
+nx-ewcp.on{opacity:1}
+nx-ewcx{width:min(320px,90%);padding:20px 16px 16px;border-radius:24px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 20%,#5a3a10,#1a0f26 70%);border:2px solid #ffc24a;box-shadow:0 0 40px rgba(255,190,70,.45);animation:ewIn .45s cubic-bezier(.2,1.6,.4,1)}
+nx-ewcx i{display:block;font-style:normal;font-size:64px;animation:ewBob 1.6s ease-in-out infinite}
+nx-ewcx b{display:block;font:900 24px/1.1 system-ui,sans-serif;color:#ffd65a;margin-top:4px}
+nx-ewcx small{display:block;color:#c9b6e6;font-weight:800;margin-top:4px}
+nx-ewg{margin:12px 0;font:900 26px/1 system-ui,sans-serif}
+nx-ewcx button{width:100%;font-size:18px;font-weight:900;padding:12px;border-radius:14px}
+@keyframes ewIn{from{transform:scale(.5)}to{transform:scale(1)}}
+@keyframes ewBob{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){nx-ewcx,nx-ewcx i{animation:none}}

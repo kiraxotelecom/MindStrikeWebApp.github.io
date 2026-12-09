@@ -44,4 +44,12 @@ nx-drcx small{display:block;margin-top:6px;color:#b9a8c8;font-size:11px}
 /* duel title card: wide dragon pictures fit the VS box */
 nd-intro nd-iv.b.nxDrg nd-sprite{scale:.82;transform-origin:50% 100%}
 /* duel: the wide dragons stand back a little so they don't cover Aris */
-#nxD .nxDr-rosie nd-sprite,#nxD .nxDr-ember nd-sprite,#nxD .nxDr-twin nd-sprite{scale:.92;transform-origin:70% 100%}
+/* 2.0.31: taunt face popping up beside a dragon boss, Lair with 5 dragons */
+nx-drfc{display:block;position:fixed;width:64px;height:64px;translate:-50% -100%;background-size:512px 64px;background-repeat:no-repeat;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6));animation:drFc 1.3s ease-out forwards}
+@keyframes drFc{0%{scale:.3;opacity:0}15%{scale:1.15;opacity:1}25%{scale:1}80%{opacity:1;translate:-50% -110%}100%{opacity:0;translate:-50% -130%}}
+nx-lairg.d nx-lairi:last-child:nth-child(odd){grid-column:span 2}
+nx-lairg.d nx-lairi:last-child:nth-child(odd) img{max-width:50%}
+/* element sprinkles in the breath (leaves, sparkles, bolts, snowflakes) and EMBER's lightning */
+nx-drx{display:block;position:fixed;font-size:20px;line-height:1;pointer-events:none;filter:drop-shadow(0 0 4px rgba(255,255,255,.6))}
+nx-drz{display:block;position:fixed;translate:-50% -60%;font-size:64px;line-height:1;filter:drop-shadow(0 0 12px #fff36a);animation:drZ .7s ease-out forwards}
+@keyframes drZ{0%{opacity:0;scale:.4}20%{opacity:1;scale:1.2}40%{opacity:.4}55%{opacity:1}100%{opacity:0;scale:1}}

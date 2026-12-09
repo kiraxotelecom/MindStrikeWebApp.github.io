@@ -5,6 +5,7 @@
 (function(){
 const doc=document,KEY='nx_ver';
 const NOTES={
+ '2.0.31':[['🐉','New dragons! Real chibi poses and faces'],['❄️','5 dragons: fire, frost, poison, magic, thunder'],['🏆','Weekly Champion! Every Daily Echo adds marks'],['💎','Top 3 each week win gems']],
  '2.0.30':[['🧠','Daily Echo: play again after noon, fixed!']],
  '2.0.29':[['🐉','Dragons roar and flap their wings'],['🧠','New Daily Echo? Tap PLAY NEW ECHO'],['✨','This card shows what is new']],
  '2.0.28':[['🐉','Dragon fights! Tower floor 25, 75, 125…'],['🗺️',"Find the Dragon's Lair on Frontier maps"],['⭐','Beat dragons to level them up in the Lair'],['🧠','Daily Echo every 12 hours']]};
