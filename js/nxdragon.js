@@ -1,5 +1,5 @@
 /* MindStrike 2 Nexus — DRAGON FIGHTS.
-   The 4 Lair dragons (Envato "cute happy dragon" set) become real bosses. Sheets: img/bosses/dragon_<id>_<anim>.webp, built from
+   The 4 Lair dragons (Envato "cute happy dragon" set) become real bosses. Sheets: img/bosses/drg_<id>_<anim>.webp (2.0.32: new key drg_ so a phone never mixes the old cached dragon_ sheets with the new frame layout), built from
    the still pictures by assets_review/dragonsheets.html (hover + wing beat, fly, rear-and-lunge, recoil, fall, roar = jump).
    1. ENDLESS TOWER: floors 25, 75, 125, 175… (every 25th floor that is not a Titan/boss floor) are DRAGON floors: the dragon is the
       floor's guardian (−1 try, like a Guardian). Order EMBER → ROSIE → TWINFANG → SHADOW, then again. First clear: gems + coins +
@@ -21,7 +21,7 @@ const save=()=>{try{LS.set('ms_pro',PRO)}catch(e){}try{profUI()}catch(e){}};
 const snd=(k,v)=>{try{window.NXSFX&&NXSFX.play(k,v)}catch(e){}};
 const CX=n=>{try{return cx(n)}catch(e){return n}};
 /* 2.0.31: sheets built from the user's own chibi dragon art by assets_review/dragons2sheets.html (key poses, pose-to-pose tweens) */
-Object.assign(NXSP.META,{"dragon_ember":{"fw":423,"fh":300,"a":{"idle":12,"run":10,"attack":16,"hurt":8,"die":12,"jump":10}},"dragon_shadow":{"fw":487,"fh":300,"a":{"idle":12,"run":10,"attack":16,"hurt":8,"die":12,"jump":10}},"dragon_twin":{"fw":487,"fh":300,"a":{"idle":12,"run":10,"attack":16,"hurt":8,"die":12,"jump":10}},"dragon_rosie":{"fw":501,"fh":300,"a":{"idle":12,"run":10,"attack":16,"hurt":8,"die":12,"jump":10}},"dragon_frost":{"fw":383,"fh":300,"a":{"idle":12,"run":10,"attack":16,"hurt":8,"die":12,"jump":10}}});
+Object.assign(NXSP.META,{"drg_ember":{"fw":423,"fh":300,"a":{"idle":12,"run":10,"attack":16,"hurt":8,"die":12,"jump":10}},"drg_shadow":{"fw":487,"fh":300,"a":{"idle":12,"run":10,"attack":16,"hurt":8,"die":12,"jump":10}},"drg_twin":{"fw":487,"fh":300,"a":{"idle":12,"run":10,"attack":16,"hurt":8,"die":12,"jump":10}},"drg_rosie":{"fw":501,"fh":300,"a":{"idle":12,"run":10,"attack":16,"hurt":8,"die":12,"jump":10}},"drg_frost":{"fw":383,"fh":300,"a":{"idle":12,"run":10,"attack":16,"hurt":8,"die":12,"jump":10}}});
 /* mouth = where the fire starts, as a fraction of the dragon picture (facing right); the sheet adds 65 px each side, 86 px on top */
 /* m = mouth(s) as a fraction of the sheet frame (from the roar pose, set by the builder); face = has a faces strip img/dragons/face_<id>.webp */
 const D={
@@ -31,16 +31,16 @@ const D={
  shadow:{n:'SHADOW',el:'🔥',img:2,c:'#ff5a3a',f:['#ffe6d0','#ff7a3a','#b0201a'],fx:['🔥'],m:[[.626,.448]],face:1,move:['INFERNO','next strike ×2'],al:'samurai',lv:3.2,hp:250,arena:['grave1','vamp3','vamp4'],tag:'The hottest fire in the land.'},
  frost:{n:'FROST',el:'❄️',img:5,c:'#6fb8ff',f:['#ffffff','#bfe6ff','#4a8cff'],fx:['❄️'],m:[[.61,.441]],face:1,move:['ICE BREATH','a key is frozen'],al:'ice',lv:3.6,hp:270,arena:['winterhol1','winterhol2','nwinter'],tag:'Cold breath. Colder stare.'}};
 const IDS=['ember','rosie','twin','shadow','frost'];
-const idOf=k=>{const m=/^dragon_(\w+)$/.exec(k||'');return m&&D[m[1]]?m[1]:null};
+const idOf=k=>{const m=/^drg_(\w+)$/.exec(k||'');return m&&D[m[1]]?m[1]:null};
 /* ---------- duel registration ---------- */
-function reg(){if(!window.NXDUEL||!NXDUEL.reg)return;IDS.forEach(id=>{const d=D[id];NXDUEL.reg('dragon_'+id,{name:d.n,ac:d.c,tag:d.tag,arena:d.arena,proj:'🔥',move:d.move,alias:d.al})})}
+function reg(){if(!window.NXDUEL||!NXDUEL.reg)return;IDS.forEach(id=>{const d=D[id];NXDUEL.reg('drg_'+id,{name:d.n,ac:d.c,tag:d.tag,arena:d.arena,proj:'🔥',move:d.move,alias:d.al})})}
 reg();
 /* ---------- FX ---------- */
 const layer=()=>{let l=doc.querySelector('nx-drl');if(!l){l=doc.createElement('nx-drl');doc.body.appendChild(l)}return l};
 function spriteOf(el){if(!el)return null;return el.matches&&el.matches('nd-sprite')?el:el.querySelector&&el.querySelector('nd-sprite')}
-function key(sp){const m=/dragon_(\w+?)_/.exec((sp&&sp.style.backgroundImage)||'');return m&&D[m[1]]?m[1]:null}
+function key(sp){const m=/drg_(\w+?)_/.exec((sp&&sp.style.backgroundImage)||'');return m&&D[m[1]]?m[1]:null}
 /* facing: dragons face the middle of the screen (boss on the right faces left) */
-function info(el){const sp=spriteOf(el);if(!sp)return null;const r=sp.getBoundingClientRect();if(!r.width)return null;const id=key(sp)||'ember',M=NXSP.META['dragon_'+id];
+function info(el){const sp=spriteOf(el);if(!sp)return null;const r=sp.getBoundingClientRect();if(!r.width)return null;const id=key(sp)||'ember',M=NXSP.META['drg_'+id];
  const left=r.left+r.width/2>innerWidth/2,mouths=D[id].m.map(([fx,fy])=>({x:r.left+(left?1-fx:fx)*r.width,y:r.top+fy*r.height}));return{id,r,dir:left?-1:1,mouths}}
 function target(dir){const t=doc.querySelector('#nxD.on #ndA nd-sprite, #nxD.on #ndA')||doc.querySelector('nx-twa nd-sprite, nx-twa');if(t){const r=t.getBoundingClientRect();if(r.width)return{x:r.left+r.width/2,y:r.top+r.height*.5}}return null}
 function shake(n){const s=doc.querySelector('#nxD.on')||doc.querySelector('nx-tws')||doc.body;try{s.animate([{translate:'0 0'},{translate:`-${n}px ${n/2}px`},{translate:`${n}px -${n/2}px`},{translate:`-${n/2}px 0`},{translate:'0 0'}],{duration:340})}catch(e){}try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
@@ -64,7 +64,11 @@ NXSP.mount=function(el,k){const P=_mount.apply(this,arguments);if(!P||!idOf(k))r
  let busyTo=0,idleT=0;/* 2.0.31: the key-pose attack (crouch → lunge → roar) runs to the end; an idle asked for meanwhile waits */
  P.play=function(a,o){const now=performance.now();if(a==='idle'&&now<busyTo){clearTimeout(idleT);const args=arguments,me=this;idleT=setTimeout(()=>{busyTo=0;P.play.apply(me,args)},busyTo-now);return}
   clearTimeout(idleT);busyTo=a==='attack'?now+16/14*1000/((o&&o.rate)||1):0;const r=_play.apply(this,arguments);clearTimeout(t);if(a==='attack')t=setTimeout(()=>{if(el.isConnected&&!el._drQuiet)breath(el)},640/((o&&o.rate)||1));else if(a==='jump')t=setTimeout(()=>{if(el.isConnected)roar(el)},200);return r};
- el.classList.remove('nxDr-ember','nxDr-rosie','nxDr-twin','nxDr-shadow','nxDr-frost');el.classList.add('nxDrg','nxDr-'+idOf(k));return P};
+ el.classList.remove('nxDr-ember','nxDr-rosie','nxDr-twin','nxDr-shadow','nxDr-frost');el.classList.add('nxDrg','nxDr-'+idOf(k));
+ /* 2.0.32: until the sheet has loaded (slow or offline phone) show the dragon's still Lair picture (in CORE, always cached) */
+ {const id=idOf(k),im=new Image();let ok=0;im.onload=()=>{ok=1;el.classList.remove('nxDrStill')};im.src='img/bosses/'+k+'_idle.webp';
+  el.style.setProperty('--drStill',`url(img/dragons/dragon${D[id].img}.png)`);setTimeout(()=>{if(!ok&&el.isConnected)el.classList.add('nxDrStill')},250)}
+ return P};
 /* duel signature move (called from worldMove in nxduel.js) */
 function move(w){const id=idOf(w);if(!id)return;const b=doc.querySelector('#nxD #ndBB')||doc.querySelector('#nxD #ndB');
  snd('dr_roar_big',.85);setTimeout(()=>{if(id==='rosie'){smoke();breath(b)}else breath(b,{big:1});if(id==='ember')zap()},150)}
@@ -100,13 +104,13 @@ function card(I){const old=doc.querySelector('nx-drc');if(old)old.remove();const
   <nx-drcp>${paid?`💎 <b>${r.gems}</b> · 💰 <b>${r.coins}</b>${first?` · 🐉 ${own?(lv<5?'★ UP':'★MAX'):'TAME'}`:''}`:'⭐ Glory fight · rewards back tomorrow'}</nx-drcp>
   <button type="button" class="go">⚔️ FIGHT</button><small>❤️ 1 bar · back if you win</small></nx-drcx>`;
  doc.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
- const sp=el.querySelector('nx-drcs');try{el.querySelector('nx-drcs')._drQuiet=1;const P=NXSP.mount(sp,'dragon_'+I.id);setTimeout(()=>{if(P&&el.isConnected)P.play('jump',{then:()=>{}})},500)}catch(e){}
+ const sp=el.querySelector('nx-drcs');try{el.querySelector('nx-drcs')._drQuiet=1;const P=NXSP.mount(sp,'drg_'+I.id);setTimeout(()=>{if(P&&el.isConnected)P.play('jump',{then:()=>{}})},500)}catch(e){}
  el.addEventListener('click',e=>{if(e.target===el||e.target.closest('.x')){try{sfx('click')}catch(x){}el.remove();return}if(e.target.closest('.go')){el.remove();go(I)}})}
 /* rewards: first win on a map pays most; one smaller paid win a day after that */
 const FR=(I,first)=>{const ri=I.M.ri||0;return first?{gems:3+Math.min(3,ri),coins:CX(500+150*ri)}:{gems:0,coins:CX(200+60*ri)}};
 function go(I){const hp=window.__hp;if(hp&&hp.left()<=0){hp.ask(()=>go(I));return}if(hp)hp.use();
  const d=D[I.id],ri=I.M.ri||0,lv=Math.min(4,d.lv+.3*ri),bhp=d.hp+20*ri;
- const ok=window.NXDUEL&&NXDUEL.rush({list:['dragon_'+I.id],label:"DRAGON'S LAIR",icon:'🐉',kick:'A DRAGON WAKES',sub:(d.el||'🔥')+' '+d.move[0],lv,bhp,pow:{},onEnd:r=>done(I,r)});
+ const ok=window.NXDUEL&&NXDUEL.rush({list:['drg_'+I.id],label:"DRAGON'S LAIR",icon:'🐉',kick:'A DRAGON WAKES',sub:(d.el||'🔥')+' '+d.move[0],lv,bhp,pow:{},onEnd:r=>done(I,r)});
  if(!ok){refund();try{toast('🐉 The dragon is asleep. Try again in a moment.')}catch(e){}}}
 function refund(){try{const q=PRO.wm[window.__wm.wid];if(q&&q.hp&&q.hp.u>0){q.hp.u--;save()}}catch(e){}}
 function done(I,r){const win=r&&r.kills>0,d=D[I.id];
@@ -136,6 +140,6 @@ let fT=0;function react(n,ms,pop){const id=duelId();if(!id||!D[id].face)return;f
 /* laugh and taunts: the dragon grins when Aris misses */
 if(window.NXSFX){['play','voice'].forEach(f=>{const o=NXSFX[f];NXSFX[f]=function(k){try{if(k==='boss_laugh'&&duelId())react(Math.random()<.5?2:3,1300)}catch(e){}return o.apply(this,arguments)}})}
 window.NXDRAGON={face,react,D,IDS,towerAt,towerWin,move,breath,roar,gust,tail,smoke,paint,mapInfo,
- fight:id=>{const I=Object.assign({M:{ri:0},k:'test',anchor:{}},{id:id||'ember'});const d=D[I.id];return NXDUEL.rush({list:['dragon_'+I.id],label:"DRAGON'S LAIR",icon:'🐉',kick:'A DRAGON WAKES',sub:'🔥 '+d.move[0],lv:d.lv,bhp:d.hp,pow:{},onEnd:r=>{try{toast('🐉 test '+(r.kills?'WIN':'LOSS'))}catch(e){}}})},
+ fight:id=>{const I=Object.assign({M:{ri:0},k:'test',anchor:{}},{id:id||'ember'});const d=D[I.id];return NXDUEL.rush({list:['drg_'+I.id],label:"DRAGON'S LAIR",icon:'🐉',kick:'A DRAGON WAKES',sub:'🔥 '+d.move[0],lv:d.lv,bhp:d.hp,pow:{},onEnd:r=>{try{toast('🐉 test '+(r.kills?'WIN':'LOSS'))}catch(e){}}})},
  fx:k=>{const el=doc.querySelector('.nxDrg');({breath,roar,gust,tail,smoke})[k||'breath'](el)}};
 })();

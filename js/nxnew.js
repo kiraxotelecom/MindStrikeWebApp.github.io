@@ -5,6 +5,7 @@
 (function(){
 const doc=document,KEY='nx_ver';
 const NOTES={
+ '2.0.32':[['🐉','Dragon fights fixed: the new dragons always show']],
  '2.0.31':[['🐉','New dragons! Real chibi poses and faces'],['❄️','5 dragons: fire, frost, poison, magic, thunder'],['🏆','Weekly Champion! Every Daily Echo adds marks'],['💎','Top 3 each week win gems']],
  '2.0.30':[['🧠','Daily Echo: play again after noon, fixed!']],
  '2.0.29':[['🐉','Dragons roar and flap their wings'],['🧠','New Daily Echo? Tap PLAY NEW ECHO'],['✨','This card shows what is new']],

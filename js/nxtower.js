@@ -49,7 +49,7 @@ const MINI_POOL=['tw_m1','tw_m2','tw_m3','tw_m4','tw_m5','tw_m6','tw_m7','tw_m8'
  'mon_zombie2','mon_zombie3','mon_skel2','mon_skel3','mon_necro2','mon_necro3','mon_oracle1','mon_oracle2','mon_alch2','mon_alch3','mon_reaper2','mon_reaper3'];
 const GUARD_POOL=['troll_green','tw_m6','wiz_ice','mon_crus','troll_brown','tw_m9','wiz_astral','mon_mino','troll_grey','tw_m3','mon_crus1','mon_mino3','mon_crus3','mon_oracle2','mon_reaper3'];
 const has=k=>window.NXSP&&NXSP.has(k);
-function guardKey(x){if(!x)return'';const t=x.tw,f=x.f;if(big(x)){if(t.dr&&has('dragon_'+t.dr))return 'dragon_'+t.dr;if(t.b)return BOSS[(Math.round(f/100)-1)%BOSS.length];if(t.n==='TITAN')return WORLD[(Math.round(f/50)-1)%WORLD.length];
+function guardKey(x){if(!x)return'';const t=x.tw,f=x.f;if(big(x)){if(t.dr&&has('drg_'+t.dr))return 'drg_'+t.dr;if(t.b)return BOSS[(Math.round(f/100)-1)%BOSS.length];if(t.n==='TITAN')return WORLD[(Math.round(f/50)-1)%WORLD.length];
   const gk=GUARD_POOL[(Math.round(f/10)-1)%GUARD_POOL.length];return has(gk)?gk:'tw_m'+((Math.round(f/10)-1)%10+1)}
  const pool=MINI_POOL.filter(has);return pool[hash(f*7+3)%pool.length]||'tw_m1'}
 function guard(x){const k=guardKey(x);GU.classList.toggle('on',!!k);GU.classList.remove('dead');GU.className=GU.className.replace(/\b(boss|titan|minion|dragon)\b/g,'').trim();
@@ -83,7 +83,7 @@ async function finisher(x){const k=FIN[hash(x.f*5+1)%FIN.length];if(RM()){await 
  if(k==='spin')A.animate([{rotate:'0deg'},{rotate:'360deg'}],{duration:480,easing:'ease-out'});
  await wait(k==='leap'?560:340);st.animate([{translate:'0 0'},{translate:'0 5px'},{translate:'0 0'}],{duration:260});try{NXSFX.play('hit',1);window.NXPFX&&NXPFX.strike(GU.classList.contains('on')?GU:A,st)}catch(e){}}
 async function climb(){const x=X_();if(!x)return;busyAnim=1;try{
- hold=0;st.classList.add('anim');if(GU.classList.contains('on')){SA&&SA.play('attack',{rate:1.5});try{NXSFX.voice('aris_atk',.9)}catch(e){}await finisher(x);bub('💥','hot');GU.classList.add('dead');if(G2.classList.contains('on')){G2.classList.add('dead');SG2&&SG2.play('die',{hold:true})}try{if(GU.classList.contains('dragon'))NXSFX.play('bw_dragon_'+(X_().tw.dr||'ember')+'_die');else if(GU.classList.contains('boss')||GU.classList.contains('titan'))NXSFX.play('boss_die');else NXSFX.play('poof')}catch(e){}SG&&SG.play('die',{hold:true})}
+ hold=0;st.classList.add('anim');if(GU.classList.contains('on')){SA&&SA.play('attack',{rate:1.5});try{NXSFX.voice('aris_atk',.9)}catch(e){}await finisher(x);bub('💥','hot');GU.classList.add('dead');if(G2.classList.contains('on')){G2.classList.add('dead');SG2&&SG2.play('die',{hold:true})}try{if(GU.classList.contains('dragon'))NXSFX.play('bw_drg_'+(X_().tw.dr||'ember')+'_die');else if(GU.classList.contains('boss')||GU.classList.contains('titan'))NXSFX.play('boss_die');else NXSFX.play('poof')}catch(e){}SG&&SG.play('die',{hold:true})}
  if(CH.classList.contains('on')){CH.classList.add('open');const ci=CH.querySelector('img');if(ci)ci.src='img/chests/chest1_full.webp'}
  await wait(GU.classList.contains('on')?380:120);
  /* 2.0.10: no stairs. A fairy flies down, lifts Aris out of the top of the room and sets her down on the next floor.

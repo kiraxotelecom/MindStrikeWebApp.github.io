@@ -9,7 +9,7 @@ nx-drt{position:fixed;width:150px;height:150px;translate:-50% -50%;border-radius
 nx-drs{position:fixed;inset:0;background:radial-gradient(circle at 70% 40%,rgba(40,10,70,.85),rgba(20,5,40,.6) 45%,transparent 75%);animation:drSmoke 1.5s ease-out forwards}
 @keyframes drSmoke{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
 /* tower: dragon guardian a bit bigger, flies above the floor */
-nx-twg.dragon{height:72%;right:26%;bottom:4px}
+nx-twg.dragon{height:66%;right:31%;bottom:4px}
 nx-twg.dragon nx-twgs{translate:0 -4%}
 nx-twg.dragon nx-twgn{left:50%;right:auto;translate:-50% 0;bottom:calc(100% + 4px);color:#ff9a4a;font-size:.66rem}
 nx-twg.dragon nx-twhp{left:50%;right:auto;translate:-50% 0;bottom:calc(100% - 8px)}
@@ -53,3 +53,5 @@ nx-lairg.d nx-lairi:last-child:nth-child(odd) img{max-width:50%}
 nx-drx{display:block;position:fixed;font-size:20px;line-height:1;pointer-events:none;filter:drop-shadow(0 0 4px rgba(255,255,255,.6))}
 nx-drz{display:block;position:fixed;translate:-50% -60%;font-size:64px;line-height:1;filter:drop-shadow(0 0 12px #fff36a);animation:drZ .7s ease-out forwards}
 @keyframes drZ{0%{opacity:0;scale:.4}20%{opacity:1;scale:1.2}40%{opacity:.4}55%{opacity:1}100%{opacity:0;scale:1}}
+/* 2.0.32: still picture while a dragon's sheet is loading (faces right like the sheets) */
+.nxDrStill nd-sprite{background-image:var(--drStill)!important;background-size:62% auto!important;background-position:50% 95%!important}
