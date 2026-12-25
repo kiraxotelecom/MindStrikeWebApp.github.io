@@ -1,0 +1,39 @@
+/* MindStrike 2 Nexus 2.0.33 — boss gifts (nxtribute.js), cold fire (nxflame.js), new version banner (nxupd.js) */
+.tgB{font-style:normal;animation:tgHop 1.4s ease-in-out infinite}
+#mapList nx-rsel button{position:relative}
+.tgC{position:absolute;top:-2px;right:0;font-style:normal;font-size:.95rem;line-height:1;animation:tgHop 1.4s ease-in-out infinite}
+#mapList .tgG{display:flex;align-items:center;justify-content:center;gap:8px;width:auto;min-width:0;margin:4px auto 10px;padding:4px 18px 4px 10px;border-radius:16px;border:2px solid #ffd65a;background:linear-gradient(#5a3a16,#2a1a08);color:#ffd65a;box-shadow:0 0 16px rgba(255,200,90,.5)}
+.tgG img{width:52px;height:52px;object-fit:contain;animation:tgShk 1.8s ease-in-out infinite}
+.tgG b{font:900 1.05rem/1 system-ui,sans-serif;letter-spacing:.06em}
+nx-lt.trib nx-ltb{font-size:20px;background:linear-gradient(#ffcf4a,#c98a10);color:#2a1600;box-shadow:0 4px 0 #7a4a00,0 0 24px rgba(255,200,80,.6)}
+@keyframes tgHop{0%,60%,100%{transform:none}75%{transform:translateY(-4px) rotate(-8deg)}88%{transform:translateY(0) rotate(6deg)}}
+@keyframes tgShk{0%,55%,100%{transform:none}62%,78%{transform:rotate(-9deg) scale(1.08)}70%,86%{transform:rotate(9deg) scale(1.08)}}
+#prof .pks>span.nxCold i,i.nxCold,ms-ea.nxCold,.dxFl.nxCold i{filter:grayscale(1) brightness(.85) opacity(.75)!important;animation:none!important}
+#prof .pks>span.nxCold{box-shadow:none!important}
+#prof .pks>span.nxCold b,.dxFl.nxCold b{color:#b4b4bc!important}
+i.nxCold{font-style:normal;display:inline-block}
+#prof .pks>span.nxIgn{animation:fxIgn 1.2s ease-out}
+#prof .pks>span.nxIgn i{animation:fxIgI 1.2s cubic-bezier(.3,1.6,.5,1)!important}
+@keyframes fxIgn{0%{box-shadow:none}35%{box-shadow:0 0 26px #ff8a2a,inset 0 0 18px #ff8a2a}100%{box-shadow:none}}
+@keyframes fxIgI{0%{filter:grayscale(1);transform:scale(.8)}35%{filter:grayscale(0) drop-shadow(0 0 14px #ff7a1a);transform:scale(1.9) translateY(-3px)}100%{filter:none;transform:none}}
+nx-upd{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:9500;display:flex;align-items:center;gap:8px;max-width:calc(100% - 20px);padding:7px 7px 7px 14px;border-radius:999px;background:linear-gradient(#2c1d44,#170f26);border:2px solid #ffc24a;color:#fff;box-shadow:0 6px 24px #000a;white-space:nowrap;transform:translate(-50%,-160%);visibility:hidden;transition:transform .45s cubic-bezier(.2,1.4,.4,1),visibility .45s}
+nx-upd.on{transform:translate(-50%,0);visibility:visible}
+nx-upd i{font-style:normal}nx-upd b{font:800 .92rem system-ui,sans-serif}
+nx-upd button{width:auto;min-width:0;margin:0;border-radius:999px;font:900 .85rem system-ui,sans-serif}
+nx-upd .go{padding:9px 16px;background:linear-gradient(#ffd75e,#e0a21c);color:#2a1600;border:0}
+nx-upd .x{width:34px;height:34px;padding:0;background:none;border:0;color:#c9b6e6}
+@media (prefers-reduced-motion:reduce){.tgB,.tgC,.tgG img,#prof .pks>span.nxIgn,#prof .pks>span.nxIgn i{animation:none!important}}
+/* champion's crown (js/nxchamp.js) */
+.chGl{color:#ffe08a!important;text-shadow:0 1px 0 #7a3a00,0 0 4px #ffb52e!important}
+.chMe{font-style:normal;display:inline-block;margin-right:5px;animation:tgHop 2.4s ease-in-out infinite}
+#prof .pkav.chAv{box-shadow:0 0 0 3px #ffd65a,0 0 22px #ffb52e}
+nx-chb{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:min(94%,350px);margin:8px auto 28px;padding:8px 14px;border-radius:14px;border:1.5px solid rgba(255,200,80,.6);background:linear-gradient(100deg,#4a3310,#1c1230 70%);color:#fff;font:800 .82rem/1.2 system-ui,sans-serif;cursor:pointer;position:relative;z-index:1}
+nx-chl{display:flex;align-items:center;gap:6px;min-width:0;flex:0 1 auto;color:#ffd65a}
+nx-chl i{font-style:normal;font-size:1.2rem;line-height:1}nx-chl b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 0 #7a3a00}
+nx-chr{display:block;flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e8dcff}nx-chr u{text-decoration:none;color:#ff9f7a}
+nx-chb em{font-style:normal;color:#ffd65a;font-size:1.1rem}
+nx-chv{display:block;margin:2px 0 8px;font-weight:800;font-size:13px;color:#ffc78a}nx-chv b{color:#fff!important;font:inherit!important;font-weight:900!important;text-shadow:none!important}nx-ewres nx-chv{margin:4px 0 0}
+nx-cha{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:9400;display:flex;align-items:center;gap:10px;box-sizing:border-box;max-width:calc(100% - 20px);padding:9px 14px;border-radius:999px;background:linear-gradient(#4a3310,#1c1230);border:2px solid #ffc24a;color:#fff;font:700 .95rem/1.2 system-ui,sans-serif;box-shadow:0 6px 24px #000a;white-space:nowrap;cursor:pointer;transform:translate(-50%,-170%);transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+nx-cha.on{transform:translate(-50%,0)}nx-cha i{font-style:normal;font-size:1.4rem;line-height:1}nx-cha b{color:#ffd65a}
+nx-cha button{width:auto;min-width:0;margin:0 -7px 0 0;padding:8px 14px;border:0;border-radius:999px;background:linear-gradient(#ffd75e,#e0a21c);color:#2a1600;font:900 .82rem system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){.chMe{animation:none}}

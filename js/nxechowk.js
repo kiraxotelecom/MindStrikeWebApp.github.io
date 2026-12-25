@@ -43,7 +43,7 @@ function card(){const bd=doc.getElementById('dsBody');if(!bd)return;let c=bd.que
   r.textContent=mine?'#'+rankOf(a,mine)+(a.length>1?' of '+Math.max(a.length,rankOf(a,mine)):''):'Play to join!';
   c.querySelector('nx-ewt').innerHTML=a.slice(0,3).map((v,i)=>`<span class="${v.me?'me':''}">${MEDAL[i]} ${nm(v.n)} <b>${v.s}</b></span>`).join('')||'<span>No marks yet. Be first!</span>'}).catch(()=>{const r=c.querySelector('nx-ewr');if(r)r.textContent='📶 offline'});
  champLine(c)}
-async function champLine(c){try{const a=await top(prevWk(),true);if(!a.length||!c.isConnected)return;const h=c.querySelector('nx-ewh span');if(h&&!c.querySelector('nx-ewc1')){const e=doc.createElement('nx-ewc1');e.innerHTML=`👑 Last week: <b>${nm(a[0].n)}</b>`;c.querySelector('nx-ewt').before(e)}}catch(e){}}
+async function champLine(c){try{const a=await top(prevWk(),true);if(!a.length||!c.isConnected)return;const h=c.querySelector('nx-ewh span');if(h&&!c.querySelector('nx-ewc1')){const e=doc.createElement('nx-ewc1');e.innerHTML=`Champion: <b>${nm(a[0].n)}</b>`;c.querySelector('nx-ewt').before(e)}}catch(e){}}
 /* ---------- the week board ---------- */
 async function board(){let ov=doc.querySelector('nx-ewb');if(ov)ov.remove();ov=doc.createElement('nx-ewb');doc.body.appendChild(ov);
  const paint=h=>{ov.innerHTML=`<nx-ewbc><button type="button" class="x" aria-label="Close">✕</button><nx-ewbh>🏆 ECHO WEEK</nx-ewbh><small class="sub">Every echo adds up · 2 a day · ⏳ ${left()}</small>${h}</nx-ewbc>`};
@@ -52,10 +52,10 @@ async function board(){let ov=doc.querySelector('nx-ewb');if(ov)ov.remove();ov=d
   const pod=[a[1],a[0],a[2]].map((v,i)=>{const p=[2,1,3][i];if(!v)return '<nx-ewp class="empty"></nx-ewp>';return `<nx-ewp class="p${p}${v.me?' me':''}"><i>${p===1?'👑':MEDAL[p-1]}</i><span>${nm(v.n)}</span><b>${v.s}</b><u>${p}</u></nx-ewp>`}).join('');
   const mi=a.findIndex(v=>v.me),row=(v,i)=>`<nx-ewl class="${v.me?'me':''}"><i>${rankOf(a,v.s)}</i><span>${nm(v.n)}${v.me?' <em>YOU</em>':''}</span><b>${v.s}</b></nx-ewl>`;
   let list=a.slice(3,25).map(row).join('');if(mi>=25)list+='<nx-ewl class="dots">⋯</nx-ewl>'+row(a[mi]);
-  paint(`<nx-ewpod>${pod}</nx-ewpod><nx-ewls>${list}</nx-ewls>${mi<0?'<p class="e">Finish a Daily Echo to get on the board!</p>':''}<p class="pr">🥇 10 💎 · 🥈 6 💎 · 🥉 3 💎</p>`)}
+  paint(`<nx-ewpod>${pod}</nx-ewpod><nx-ewls>${list}</nx-ewls>${mi<0?'<p class="e">Finish a Daily Echo to get on the board!</p>':''}<p class="pr">🥇 👑 + 10 💎 · 🥈 6 💎 · 🥉 3 💎</p>`)}
  catch(e){paint('<p class="e">📶 The week board needs the internet.</p>')}}
 /* ---------- last week's champions get paid once ---------- */
-function champPop(place,gm,w){const el=doc.createElement('nx-ewcp');el.innerHTML=`<nx-ewcx><i>${place===1?'👑':MEDAL[place-1]}</i><b>${place===1?'WEEKLY CHAMPION!':'TOP 3 THIS WEEK!'}</b><small>Daily Echo · #${place}</small><nx-ewg>💎 +${gm}</nx-ewg><button type="button">YAY!</button></nx-ewcx>`;
+function champPop(place,gm,w){const el=doc.createElement('nx-ewcp');el.innerHTML=`<nx-ewcx><i>${place===1?'👑':MEDAL[place-1]}</i><b>${place===1?'WEEKLY CHAMPION!':'TOP 3 THIS WEEK!'}</b><small>${place===1?'The crown is yours all week':'Daily Echo · #'+place}</small><nx-ewg>💎 +${gm}</nx-ewg><button type="button">YAY!</button></nx-ewcx>`;
  doc.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));try{window.NXMSFX&&NXMSFX.jingle?NXMSFX.jingle():G('sfx')('fanfare')}catch(e){}try{G('burst')(place===1?['👑','✨','💎','🏆']:['✨','💎'],place===1?40:20)}catch(e){}
  el.addEventListener('click',e=>{if(e.target.closest('button')||e.target===el){el.remove()}})}
 async function payout(){const s=st(),pw=prevWk();if(s.paid===pw)return;let a;try{a=await top(pw,true)}catch(e){return}s.paid=pw;
@@ -70,5 +70,5 @@ function result(){const P=PRO_();if(!P.dres)return;record();const ends=doc.getEl
  e.addEventListener('click',()=>board());sync().then(()=>top(wk(),true)).then(a=>{const sp=e.querySelector('span');if(sp)sp.textContent='· #'+rankOf(a,m)}).catch(()=>{})}
 doc.addEventListener('click',e=>{if(e.target.closest('[data-ewk="board"]')){e.stopPropagation();try{G('sfx')('click')}catch(x){}board()}},true);
 setTimeout(()=>{try{record()}catch(e){}sync();payout()},6000);
-window.NXECHOWK={board,marks,sync,top,payout,champ:p=>champPop(p||1,PRIZE[(p||1)-1],prevWk()),wk};
+window.NXECHOWK={board,marks,sync,top,payout,champ:p=>champPop(p||1,PRIZE[(p||1)-1],prevWk()),wk,prevWk};
 })();
