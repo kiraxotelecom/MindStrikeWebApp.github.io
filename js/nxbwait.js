@@ -50,16 +50,19 @@ function keep(w,trig){
  if(w){/* Boss Blitz / Boss Rush: the run stays in memory, the same boss comes back */
   try{const r=NXDUEL._ru&&NXDUEL._ru();if(r)RH={k:'r',ru:r,w,t:Date.now()}}catch(e){}
   run('home()');toast('⬇️ <b>Boss saved</b><br><small>Ready when you’re online</small>');paint();return}
- const G=g('G'),setup=g('setup'),PRO=g('PRO');if(!G||G.done||!PRO){run('home()');return}
- const s={};for(const k in G){if(SKIP.has(k))continue;const v=G[k];if(v==null||/^(number|string|boolean)$/.test(typeof v))s[k]=v;else if(OBJ.has(k)){try{s[k]=JSON.parse(JSON.stringify(v))}catch(e){}}}
- /* hand back the energy bar (world map) or the Conquest ticket, and any wager */
- const cf=G.cf;let cost='';try{if(cf&&cf.wm){const wid=g('WID'),q=PRO.wm&&((wid&&PRO.wm[wid]&&PRO.wm[wid].hp)?PRO.wm[wid]:PRO.wm.roman);const h=q&&q.hp;if(h&&h.u>0){h.u--;if(!h.u)h.t=0}cost='wm'}
-  else if(cf&&!cf.gr&&!cf.ev){const c=g('cqS')&&g('cqS')();if(c&&c.n>0)c.n--;cost='cq'}}catch(e){}
- if(G.wager){PRO.gold+=G.wager;G.wager=0}
- let o=null;try{o=JSON.parse(JSON.stringify(setup.lastOpts))}catch(e){}
- if(o){o.w=0;o.wb=[];o.wi=0;hold.set({k:'m',o,s,trig:trig||0,wd:W(),t:Date.now(),cost})}
+ const G=g('G'),PRO=g('PRO');if(!G||G.done||!PRO){run('home()');return}
+ const h=snap(trig),cost=refund(G.cf,G.wager);G.wager=0;if(h){h.cost=cost;hold.set(h)}
  saveP();G.done=true;run('home()');run('try{hpPaint()}catch(e){}');
  toast(`⬇️ <b>Boss saved</b><br><small>${cost==='wm'?'❤️ Energy back':cost==='cq'?'🎟️ Ticket back':'Nothing lost'}</small>`);paint()}
+/* the match as plain data: options + score, rounds, powers */
+function snap(trig){const G=g('G'),setup=g('setup');if(!G||!setup)return null;
+ const s={};for(const k in G){if(SKIP.has(k))continue;const v=G[k];if(v==null||/^(number|string|boolean)$/.test(typeof v))s[k]=v;else if(OBJ.has(k)){try{s[k]=JSON.parse(JSON.stringify(v))}catch(e){}}}
+ let o=null;try{o=JSON.parse(JSON.stringify(setup.lastOpts))}catch(e){}if(!o)return null;
+ o.w=0;o.wb=[];o.wi=0;return{k:'m',o,s,trig:trig||0,wd:W(),t:Date.now()}}
+/* hand back the energy bar (world map) or the Conquest ticket, and any wager */
+function refund(cf,wager){const PRO=g('PRO');let cost='';try{if(cf&&cf.wm){const wid=g('WID'),q=PRO.wm&&((wid&&PRO.wm[wid]&&PRO.wm[wid].hp)?PRO.wm[wid]:PRO.wm.roman);const h=q&&q.hp;if(h&&h.u>0){h.u--;if(!h.u)h.t=0}cost='wm'}
+  else if(cf&&!cf.gr&&!cf.ev){const c=g('cqS')&&g('cqS')();if(c&&c.n>0)c.n--;cost='cq'}}catch(e){}
+ if(wager)PRO.gold+=wager;return cost}
 
 /* ---------- resume ---------- */
 function needOf(h){try{if(h.k==='r')return NXLOAD.duelSets(h.w)[0];let b=null;const cf=h.o&&h.o.cf;if(cf&&cf.boss&&cf.bn&&window.NXGEN)b=NXGEN.keyOf(cf.bn);return NXLOAD.duelSets(null,b||null)[0]}catch(e){return[]}}
@@ -93,5 +96,5 @@ const pre=()=>{const h=cur();if(h&&!isOff())try{NXLOAD.warm(needOf(h),-3)}catch(
 addEventListener('online',()=>{pre();paint()});addEventListener('offline',paint);
 {const hm=doc.getElementById('s-home');if(hm)new MutationObserver(()=>{if(hm.classList.contains('on'))paint()}).observe(hm,{attributes:true,attributeFilter:['class']})}
 (NXLOAD.known||Promise.resolve()).then(()=>{paint();setTimeout(pre,4000)});
-window.NXBWAIT={gate,keep,resume,paint,hold:()=>cur(),_set:v=>{hold.set(v);paint()}};
+window.NXBWAIT={snap,refund,_rush:h=>{RH=h;paint()},gate,keep,resume,paint,hold:()=>cur(),_set:v=>{hold.set(v);paint()}};
 })();

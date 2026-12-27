@@ -19,9 +19,11 @@ function ori(e){if(e.beta==null)return;if(!base)base={b:e.beta,g:e.gamma};feed((
 const needPerm=typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function';
 if(!needPerm)addEventListener('deviceorientation',ori,{passive:true});
 else if(get('ms_nx3d_tilt')==='1')addEventListener('deviceorientation',ori,{passive:true}); /* granted before; iOS keeps it for the site */
-function loop(t){raf=requestAnimationFrame(loop);if(!on||document.hidden||!home())return;
+/* 2.0.34: the drift goes only on the four parts that move, in small steps. On <html> every frame it made the browser restyle the whole page (12,000+ elements). */
+let sx=9,sy=9;const PARTS='img.logo,.arWrap.arHome,#prof,.tiles',put3=(x,y)=>{const h=document.getElementById('s-home');h&&h.querySelectorAll(PARTS).forEach(e=>{if(x==null){e.style.removeProperty('--nxx');e.style.removeProperty('--nxy')}else{e.style.setProperty('--nxx',x);e.style.setProperty('--nxy',y)}})};
+function loop(t){raf=requestAnimationFrame(loop);if(!on||document.hidden||!home()||H.classList.contains('nxfight'))return;
  if(performance.now()-lastIn>2500){src='idle';tx=Math.sin(t/4200)*.3;ty=Math.cos(t/5200)*.2}
- cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;H.style.setProperty('--nxx',cx.toFixed(3));H.style.setProperty('--nxy',cy.toFixed(3));
+ cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;if(Math.abs(cx-sx)>.03||Math.abs(cy-sy)>.03){sx=cx;sy=cy;put3(cx.toFixed(3),cy.toFixed(3))}
  if(Math.abs(cx)<.002&&Math.abs(cy)<.002&&src!=='idle')return}
 raf=requestAnimationFrame(loop);
 if(window.ARIS&&0){}/* (Aris keeps her own idle animation; she only gets the parallax offset) */
@@ -48,7 +50,7 @@ new MutationObserver(ms=>{const seen=new Set();for(const m of ms){const t=m.targ
 /* ---------- Settings: 3D EFFECTS + MOTION TILT ---------- */
 function ui(){const box=document.querySelector('#s-set .bm-toggles');if(!box)return;
  let b=document.getElementById('t3d');if(!b){b=document.createElement('button');b.className='bm-btn';b.id='t3d';box.appendChild(b);
-  b.onclick=()=>{on=!on;put('ms_nx3d',on?'1':'0');apply();if(!on){H.style.removeProperty('--nxx');H.style.removeProperty('--nxy')}try{sfx('click')}catch(e){}ui()}}
+  b.onclick=()=>{on=!on;put('ms_nx3d',on?'1':'0');apply();if(!on){put3(null);sx=sy=9}try{sfx('click')}catch(e){}ui()}}
  b.textContent='3D EFFECTS: '+(on?'ON':'OFF');
  if(needPerm){let m=document.getElementById('tTilt');if(!m){m=document.createElement('button');m.className='bm-btn';m.id='tTilt';box.appendChild(m);
   m.onclick=async()=>{try{const r=await DeviceOrientationEvent.requestPermission();if(r==='granted'){put('ms_nx3d_tilt','1');base=null;addEventListener('deviceorientation',ori,{passive:true})}else put('ms_nx3d_tilt','0')}catch(e){}ui()}}

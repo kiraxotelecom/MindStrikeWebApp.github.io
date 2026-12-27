@@ -4,6 +4,8 @@
    existing `X i{}` rules or the transform animations the worlds already run. */
 
 /* ---- depth parallax on home: logo floats closest, tiles furthest ---- */
+@property --nxx{syntax:'<number>';inherits:false;initial-value:0}
+@property --nxy{syntax:'<number>';inherits:false;initial-value:0}
 html.nx3d #s-home img.logo{translate:calc(var(--nxx,0)*-8px) calc(var(--nxy,0)*-5px);transition:translate .35s cubic-bezier(.2,.8,.2,1)}
 html.nx3d #s-home .arWrap.arHome{translate:calc(var(--nxx,0)*-5px) calc(var(--nxy,0)*-3px);transition:translate .4s cubic-bezier(.2,.8,.2,1)}
 html.nx3d #s-home #prof{translate:calc(var(--nxx,0)*-3px) calc(var(--nxy,0)*-2px);transition:translate .45s cubic-bezier(.2,.8,.2,1)}

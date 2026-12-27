@@ -28,14 +28,16 @@ function get(u){if(READY.has(u))return Promise.resolve(true);if(BUSY.has(u))retu
   await r.blob();READY.add(u);got++;return true}catch(e){return false}})();
  BUSY.set(u,p);p.finally(()=>BUSY.delete(u));return p}
 const ok=k=>spr(k).every(u=>READY.has(u));
-/* decode images so the first frame shows at once */
-function warmImg(u){if(!/\.(webp|png|svg)$/.test(u))return;const i=new Image();i.src=u;KEEP.push(i);if(KEEP.length>120)KEEP.shift();try{i.decode().catch(()=>{})}catch(e){}}
+/* 2.0.34: decode only what the next screen shows first (idle + attack sheets, the first arena) and let it go after 12 s. It used to decode
+   every sheet, twice, and hold up to 120 of them for the whole session: about 100 MB more per boss fight until the phone restarted the page. */
+let keepT=0;function warmImgs(list){const bg=list.find(u=>/_bg\.webp$/.test(u)),L=list.filter(u=>u===bg||/_(idle|attack)\.webp$/.test(u)).slice(0,9);KEEP.length=0;
+ L.forEach(u=>{const i=new Image();i.src=u;KEEP.push(i);try{i.decode().catch(()=>{})}catch(e){}});clearTimeout(keepT);keepT=setTimeout(()=>{KEEP.length=0},12e3)}
 /* ---------- the gate: fetch what is missing (4 at a time), report progress ---------- */
 let gates=0;
 async function ensure(list,onProg){list=uniq(list);const miss=[];await Promise.all(list.map(async u=>{if(!(await cached(u)))miss.push(u)}));
- list.forEach(warmImg);if(!miss.length)return 0;gates++;let done=0;const tot=miss.length;onProg&&onProg(0,tot);
+ if(!miss.length){warmImgs(list);return 0}gates++;let done=0;const tot=miss.length;onProg&&onProg(0,tot);
  let fail=0;const q=miss.slice();const run=async()=>{while(q.length){const u=q.shift();if(!(await get(u)))fail++;done++;onProg&&onProg(done,tot)}};
- try{await Promise.all([run(),run(),run(),run()])}finally{gates--;pump()}list.forEach(warmImg);return fail}
+ try{await Promise.all([run(),run(),run(),run()])}finally{gates--;pump()}warmImgs(list);return fail}
 /* ---------- what each mode needs ---------- */
 const W=()=>{try{return NXDUEL.world()}catch(e){return g('WID')||'roman'}};
 const armK=()=>{try{const k='aris_'+((window.NXARM&&NXARM.eq().id)||'tunic');return META()[k]?k:'aris_tunic'}catch(e){return 'aris_tunic'}};
