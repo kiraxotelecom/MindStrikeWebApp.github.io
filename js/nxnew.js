@@ -5,6 +5,7 @@
 (function(){
 const doc=document,KEY='nx_ver';
 const NOTES={
+ '2.0.35':[['🪶','Boss fights use less phone memory'],['🐉','Dragons are much lighter, same look']],
  '2.0.34':[['🛠️','Boss fights are lighter: no more sudden white screen'],['⚔️','If your phone restarts the game, your boss waits for you']],
  '2.0.33':[['🎁','Beaten bosses send gifts! Look on the Conquest Map'],['🔥','Grey fire? Play Daily Strike to light it'],['👑','Win the Echo week, wear the crown everywhere']],
  '2.0.32':[['🐉','Dragon fights fixed: the new dragons always show']],

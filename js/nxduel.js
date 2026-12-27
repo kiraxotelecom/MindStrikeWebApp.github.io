@@ -765,24 +765,23 @@ window.enterBoss=function(trig){const G=g('G');if(!G)return _enter.apply(this,ar
 /* fighter portrait for the HUD: crops the head (topmost opaque part) out of frame 0 of the idle sheet */
 const PFC={};
 function portrait(el,key,flip){if(!el||!window.NXSP||!NXSP.has(key))return;const M=NXSP.META[key];el.innerHTML='';const c=doc.createElement('canvas');c.width=c.height=96;el.appendChild(c);
- const draw=im=>{const t=doc.createElement('canvas');t.width=M.fw;t.height=M.fh;const x=t.getContext('2d');x.drawImage(im,0,0);
+ NXSP.frame0(key).then(t=>{const x=t.getContext('2d');
   let hd=PFC[key];if(!hd){const d=x.getImageData(0,0,M.fw,M.fh).data;let top=-1;for(let y=0;y<M.fh&&top<0;y++)for(let X=0;X<M.fw;X++)if(d[(y*M.fw+X)*4+3]>60){top=y;break}
    const band=Math.round(M.fh*.16);let sx=0,n=0;for(let y=top;y<Math.min(M.fh,top+band);y++)for(let X=0;X<M.fw;X++)if(d[(y*M.fw+X)*4+3]>60){sx+=X;n++}
    hd=PFC[key]={cx:n?sx/n:M.fw/2,top:Math.max(0,top)}}
   const sz=M.fh*.4,sx0=Math.max(0,Math.min(M.fw-sz,hd.cx-sz/2)),sy0=Math.max(0,hd.top+sz*.04),cx=c.getContext('2d');
-  if(flip){cx.translate(96,0);cx.scale(-1,1)}cx.drawImage(t,sx0,sy0,sz,sz,0,0,96,96)};
- const im=new Image();im.onload=()=>draw(im);im.src=`img/bosses/${key}_idle.webp`}
+  if(flip){cx.translate(96,0);cx.scale(-1,1)}cx.drawImage(t,sx0,sy0,sz,sz,0,0,96,96)}).catch(()=>{})}
 /* body centre of a sprite (torso band of idle frame 0), so wide frames (wizards) do not push the character off-centre */
 const BODYC={},BODYE={};
-function bodyC(key){if(BODYE[key]||!window.NXSP||!NXSP.has(key))return;const M=NXSP.META[key],im=new Image();im.onload=()=>{const t=doc.createElement('canvas');t.width=M.fw;t.height=M.fh;const x=t.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,M.fw,M.fh).data;
+function bodyC(key){if(BODYE[key]||!window.NXSP||!NXSP.has(key))return;const M=NXSP.META[key];NXSP.frame0(key).then(t=>{const d=t.getContext('2d').getImageData(0,0,M.fw,M.fh).data;
  let sx=0,n=0,rows=0;const col=new Uint16Array(M.fw);for(let y=Math.floor(M.fh*.35);y<Math.floor(M.fh*.85);y+=2){rows++;for(let X=0;X<M.fw;X++)if(d[(y*M.fw+X)*4+3]>60){sx+=X;n++;col[X]++}}
  /* solid body only: columns filled in at least a third of the band (skips thin spears, staffs, swords) */
- let l=-1,r=-1;for(let X=0;X<M.fw;X++)if(col[X]>=rows*.33){if(l<0)l=X;r=X}BODYC[key]=n?sx/n/M.fw:.5;BODYE[key]=l<0?null:[l/M.fw,r/M.fw]};im.src=`img/bosses/${key}_idle.webp`}
+ let l=-1,r=-1;for(let X=0;X<M.fw;X++)if(col[X]>=rows*.33){if(l<0)l=X;r=X}BODYC[key]=n?sx/n/M.fw:.5;BODYE[key]=l<0?null:[l/M.fw,r/M.fw]}).catch(()=>{})}
 function centreBody(box,key,flip){const sp=box&&box.querySelector('nd-sprite');if(!sp)return;const M=NXSP.META[key];
  const apply=c=>{const f=flip?1-c:c;requestAnimationFrame(()=>{const w=sp.getBoundingClientRect().width;sp.style.position='absolute';sp.style.bottom='0';sp.style.left=`calc(50% - ${(f*w).toFixed(1)}px)`})};
- if(BODYC[key]!=null)return apply(BODYC[key]);const im=new Image();im.onload=()=>{const t=doc.createElement('canvas');t.width=M.fw;t.height=M.fh;const x=t.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,M.fw,M.fh).data;
+ if(BODYC[key]!=null)return apply(BODYC[key]);NXSP.frame0(key).then(t=>{const d=t.getContext('2d').getImageData(0,0,M.fw,M.fh).data;
   let sx=0,n=0;for(let y=Math.floor(M.fh*.35);y<Math.floor(M.fh*.75);y+=2)for(let X=0;X<M.fw;X++)if(d[(y*M.fw+X)*4+3]>60){sx+=X;n++}
-  BODYC[key]=n?sx/n/M.fw:.5;apply(BODYC[key])};im.src=`img/bosses/${key}_idle.webp`}
+  BODYC[key]=n?sx/n/M.fw:.5;apply(BODYC[key])}).catch(()=>{})}
 const TAG={roman:'The Legion\u2019s champion bars the gate.',cyber:'The machine has already calculated your defeat.',samurai:'One cut. One answer. No mercy.',
  ice:'The cold remembers every mistake.',buganda:'The war drums are calling for your fall.',gold:'The desert keeps everything it buries.',astral:'The stars have already chosen a winner.',
  atlantis:'The tide drags the careless under.',jungle:'Something in the leaves is hunting you.',elementa:'Every element answers to him.'};

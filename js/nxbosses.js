@@ -13,11 +13,25 @@ const FOOT={roman:.203,samurai:.133,gold:.203,jungle:.023,cyber:.04,buganda:.023
 /* 2.0.13: the chibi-pack sheets are cropped tight, so they are drawn smaller to match the older characters' size */
 const SCALE={ice:.84,astral:.84,buganda:.86,cyber:.84,jungle:.95,mon_zombie:.8,mon_skel:.8,mon_crus:.82,mon_reaper:.82,mon_mino:.82,ally_ranger:.86,mon_necro2:.8,mon_necro3:.8,mon_oracle1:.8,mon_oracle2:.8,mon_mino3:.8,mon_alch2:.8,mon_alch3:.8,mon_zombie2:.8,mon_zombie3:.8,mon_skel2:.8,mon_skel3:.8,mon_crus1:.8,mon_crus3:.8,mon_reaper2:.8,mon_reaper3:.8};
 const FPS={idle:9,attack:14,hurt:12,die:11,jump:12,run:15,fly:14};
-function mount(el,w){const M=META[w];if(!M||!el)return null;el.innerHTML='';const s=document.createElement('nd-sprite');s.style.aspectRatio=M.fw+'/'+M.fh;if(SCALE[w]){s.style.height=(SCALE[w]*100)+'%';s.style.alignSelf='flex-end';s.style.marginTop='auto'}s.style.translate=`0 ${((FOOT[w]||0)*100).toFixed(1)}%`;el.appendChild(s);
- Object.keys(M.a).forEach(a=>{const i=new Image();i.src=`img/bosses/${w}_${a}.webp`});
+/* 2.0.35: the sheet of one animation. META[k].p = another file prefix; META[k].c = {anim:[x,y,w,h]}: the sheet holds only that part of
+   each frame (the empty space around it is cut off, so a dragon needs a third of the memory). */
+const file=(k,a)=>`img/bosses/${(META[k]&&META[k].p)||k}_${a}.webp`;
+/* the last sheets used stay loaded (as files, not decoded): a sheet that is loaded again counts as a new picture and is decoded again next to the old one */
+const KEPT=new Map(),keep=u=>{let i=KEPT.get(u);if(i)KEPT.delete(u);else{i=new Image();i.src=u}KEPT.set(u,i);while(KEPT.size>24)KEPT.delete(KEPT.keys().next().value);return i};
+/* idle frame 0 on a small plain canvas, for portraits and body measuring. Everyone who asks within 5 s shares it. Drawing the whole sheet
+   on a canvas left a full copy of it in graphics memory, several per fight. */
+const F0={};function frame0(k){if(F0[k])return F0[k];const M=META[k],c=M.c&&M.c.idle,u=file(k,'idle'),W=c?c[2]:M.fw,H=c?c[3]:M.fh,
+  t=document.createElement('canvas');t.width=M.fw;t.height=M.fh;const x=t.getContext('2d',{willReadFrequently:true}),put=s=>{x.drawImage(s,0,0,W,H,c?c[0]:0,c?c[1]:0,W,H);s.close&&s.close();return t};
+ const p=F0[k]=fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>createImageBitmap(b,0,0,W,H)).then(put)
+  .catch(()=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(put(i));i.onerror=no;i.src=u}));
+ const drop=()=>{if(F0[k]===p)delete F0[k]};p.then(()=>setTimeout(drop,5000),drop);return p}
+function mount(el,w){const M=META[w];if(!M||!el)return null;el.innerHTML='';const s=document.createElement('nd-sprite');s.style.aspectRatio=M.fw+'/'+M.fh;if(SCALE[w]){s.style.height=(SCALE[w]*100)+'%';s.style.alignSelf='flex-end';s.style.marginTop='auto'}s.style.translate=`0 ${((FOOT[w]||0)*100).toFixed(1)}%`;el.appendChild(s);s.dataset.k=w;
+ let v=s;if(M.c){s.style.position='relative';v=document.createElement('nd-spf');v.style.cssText='position:absolute;display:block;background-repeat:no-repeat';s.appendChild(v)}
+ Object.keys(M.a).forEach(a=>keep(file(w,a)));
  const base=M.a.idle?'idle':Object.keys(M.a)[0];let cur=base,fr=0,t0=0,opt={loop:true},raf=0;
  /* 2.0.34: touch the styles only when the picture really changes (about 10 times a second, not 60) */
- let shown='';const set=()=>{const n=M.a[cur],id=cur+fr;if(id===shown)return;shown=id;s.style.backgroundImage=`url(img/bosses/${w}_${cur}.webp)`;s.style.backgroundSize=`${n*100}% 100%`;s.style.backgroundPosition=`${n>1?fr/(n-1)*100:0}% 0`};
+ let shown='';const set=()=>{const n=M.a[cur],id=cur+fr;if(id===shown)return;shown=id;if(M.c){const[x,y,W,H]=M.c[cur];v.style.left=x/M.fw*100+'%';v.style.top=y/M.fh*100+'%';v.style.width=W/M.fw*100+'%';v.style.height=H/M.fh*100+'%'}
+  v.style.backgroundImage=`url(${file(w,cur)})`;v.style.backgroundSize=`${n*100}% 100%`;v.style.backgroundPosition=`${n>1?fr/(n-1)*100:0}% 0`};
  let paused=0,lastT=0;const tick=t=>{raf=requestAnimationFrame(tick);if(!s.isConnected){cancelAnimationFrame(raf);return}if(paused){t0+=t-(lastT||t);lastT=t;return}lastT=t;const n=M.a[cur],f=Math.max(0,Math.floor((t-t0)/1000*(FPS[cur]||10)*(opt.rate||1)));
   if(f>=n){if(opt.loop)fr=f%n;else{fr=n-1;set();if(!opt.done){opt.done=1;if(opt.hold)return;const th=opt.then;cur=base;opt={loop:true};t0=t;if(th)th()}return}}else fr=f;set()};
  const P={pause(b){paused=b?1:0},play(a,o){if(!M.a[a])a=base;cur=a;opt=Object.assign({loop:a===base},o||{});t0=performance.now();fr=0;set()},get cur(){return cur},el:s,meta:M};
@@ -35,5 +49,5 @@ Object.assign(META,{"ice":{"fw":274,"fh":300,"a":{"idle":9,"attack":12,"hurt":6,
 /* Phase 6: 15 more chibi monster variants (tower + duel skins) */
 Object.assign(META,{"mon_necro2":{"fw":204,"fh":220,"a":{"idle":9,"attack":12,"hurt":6,"die":8,"run":6}},"mon_necro3":{"fw":205,"fh":220,"a":{"idle":9,"attack":12,"hurt":6,"die":8,"run":6}},"mon_oracle1":{"fw":207,"fh":220,"a":{"idle":9,"attack":12,"hurt":6,"die":8,"run":6}},"mon_oracle2":{"fw":202,"fh":220,"a":{"idle":9,"attack":12,"hurt":6,"die":8,"run":6}},"mon_mino3":{"fw":241,"fh":220,"a":{"idle":9,"attack":12,"hurt":6,"die":8,"run":6}},"mon_alch2":{"fw":208,"fh":220,"a":{"idle":9,"attack":12,"hurt":6,"die":8,"run":6}},"mon_alch3":{"fw":206,"fh":220,"a":{"idle":9,"attack":12,"hurt":6,"die":8,"run":6}},"mon_zombie2":{"fw":249,"fh":220,"a":{"idle":9,"attack":12,"hurt":6,"die":8,"run":6}},"mon_zombie3":{"fw":249,"fh":220,"a":{"idle":9,"attack":12,"hurt":6,"die":8,"run":6}},"mon_skel2":{"fw":210,"fh":220,"a":{"idle":9,"attack":12,"hurt":6,"die":8,"run":6}},"mon_skel3":{"fw":205,"fh":220,"a":{"idle":9,"attack":12,"hurt":6,"die":8,"run":6}},"mon_crus1":{"fw":236,"fh":220,"a":{"idle":9,"attack":12,"hurt":6,"die":8,"run":6}},"mon_crus3":{"fw":241,"fh":220,"a":{"idle":9,"attack":12,"hurt":6,"die":8,"run":6}},"mon_reaper2":{"fw":239,"fh":220,"a":{"idle":9,"attack":12,"hurt":6,"die":8,"run":6}},"mon_reaper3":{"fw":241,"fh":220,"a":{"idle":9,"attack":12,"hurt":6,"die":8,"run":6}}});
 Object.assign(FOOT,{ice:.11,astral:.11,buganda:.11,cyber:.11,jungle:.1});
-window.NXSP={has:w=>!!META[w],mount,META};
+window.NXSP={has:w=>!!META[w],mount,META,file,frame0};
 })();

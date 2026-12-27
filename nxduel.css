@@ -208,9 +208,10 @@
 /* cinematic grading: hard top light, fog, film grain, darker world, moodier boss */
 #nxD nf-stage::before{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;
  background:radial-gradient(ellipse at 50% -10%,rgba(255,236,200,.22),transparent 55%),linear-gradient(transparent 55%,rgba(120,110,100,.18) 80%,transparent),radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(0,0,0,.6) 100%)}
-#nxD nf-stage::after{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.12;mix-blend-mode:overlay;
+/* 2.0.35: the grain moves by transform and the button shine by its background (it moved 'left', which made the page lay out again on every frame) */
+#nxD nf-stage::after{content:'';position:absolute;inset:-40px;z-index:4;pointer-events:none;opacity:.12;mix-blend-mode:overlay;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");animation:ndGrain .5s steps(3) infinite}
-@keyframes ndGrain{33%{background-position:30px 10px}66%{background-position:-20px 40px}}
+@keyframes ndGrain{0%,100%{transform:translate(0,0)}33%{transform:translate(30px,10px)}66%{transform:translate(-20px,40px)}}
 #nxD nf-wall{filter:saturate(.75) brightness(.8)}
 #nxD nf-floor{filter:saturate(.7) brightness(.75)}
 #nxD nf-fighter.b nf-body{filter:saturate(.72) contrast(1.15) brightness(.9) drop-shadow(-2px 0 0 color-mix(in srgb,var(--ac) 70%,transparent)) drop-shadow(0 10px 8px rgba(0,0,0,.7))}
@@ -347,8 +348,8 @@ nd-intro nd-iskip{position:absolute!important;bottom:calc(18px + env(safe-area-i
 #nxD nf-keys .go{font:900 1.15rem/1 Georgia,serif;letter-spacing:.2em;color:#2a1204;text-shadow:0 1px 0 rgba(255,255,255,.5);overflow:hidden;
  background:linear-gradient(#fff2c0,#ffc456 35%,#e07a18 75%,#a8440a);border:2px solid #fff2c8;
  box-shadow:0 0 0 1.5px #0c0705,inset 0 2px 0 rgba(255,255,255,.6),inset 0 -4px 0 rgba(120,40,0,.35),0 5px 0 #5a2204,0 0 18px color-mix(in srgb,var(--ac) 50%,transparent)}
-#nxD nf-keys .go::before{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);animation:ndSheen 2.8s ease-in-out infinite}
-@keyframes ndSheen{0%,55%{left:-60%}100%{left:130%}}
+#nxD nf-keys .go::before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent) -100% 0/40% 100% no-repeat;will-change:transform;animation:ndSheen 2.8s ease-in-out infinite}
+@keyframes ndSheen{0%,55%{background-position:-100% 0}100%{background-position:216.7% 0}}
 #nxD nf-keys .go:active{box-shadow:0 0 0 1.5px #0c0705,0 0 0 #5a2204,0 0 26px var(--ac)}
 @media (prefers-reduced-motion:reduce){#nxD nf-keys .go::before{animation:none;display:none}}
 #nxD nf-keys button,#nxD nf-num,#nxD nf-clock,#nxD nf-nm{font-variant-numeric:lining-nums tabular-nums}

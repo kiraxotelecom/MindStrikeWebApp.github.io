@@ -10,8 +10,10 @@
 const doc=document,H=doc.documentElement,KEY='nx_fight',DAY=864e5;
 const g=n=>{try{return Function('return typeof '+n+'!=="undefined"?'+n+':undefined')()}catch(e){return undefined}};
 const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set:(k,v)=>{try{v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k)}catch(e){}}};
-const css=doc.createElement('style');css.textContent=`html.nxfight #app>.scr{content-visibility:hidden}
-html.nxfight #nxAmb,html.nxfight nx-upd,html.nxfight nx-cha{visibility:hidden!important}
+const css=doc.createElement('style');css.textContent=`html.nxfight #app>.scr{content-visibility:hidden;background:none!important;box-shadow:none!important;animation:none!important}
+html.nxfight #app>.scr .arWrap,html.nxfight #nxAmb{display:none!important}
+html.nxfight #app>.scr .hrt{animation:none!important}
+html.nxfight nx-upd,html.nxfight nx-cha{visibility:hidden!important}
 html.nxlite #nxD nd-blur,html.nxlite #nxD nf-stage::after{display:none!important}
 html.nxlite #nxD nd-aura{filter:none!important;animation:none!important}
 html.nxlite #nxD nd-ghost,html.nxlite #nxD nf-fighter.ndDash nf-body{filter:none!important;mix-blend-mode:normal!important}
@@ -42,5 +44,10 @@ function unload(){if(!root||root.classList.contains('on')||NXDUEL._state())retur
  root.querySelectorAll('nd-scene,#ndBlur,#ndFront,#ndWall').forEach(e=>{e.style.backgroundImage='none'})}
 function hook(){root=doc.getElementById('nxD');if(!root)return false;const f=()=>{const on=root.classList.contains('on');if(on!==was){was=on;on?start():stop()}};new MutationObserver(f).observe(root,{attributes:true,attributeFilter:['class']});f();return true}
 if(!hook()){const m=new MutationObserver(()=>{if(hook())m.disconnect()});m.observe(doc.getElementById('app')||doc.body,{childList:true})}
+/* ---------- 2.0.35: two css rules looked inside every style="" on the page (:has([style*=none])), so each sprite step cost twice the style work.
+   The same two rules now use a class, set here when the watched button or box is shown or hidden ---------- */
+{const watch=(el,f)=>{if(!el)return;new MutationObserver(f).observe(el,{attributes:true,attributeFilter:['style']});f()},hid0=e=>/none/.test(e.getAttribute('style')||'');
+ const kp=doc.getElementById('kp'),fk=()=>kp.classList.toggle('nxHasP',[...kp.children].some(b=>b.matches('[data-p]')&&!hid0(b)));if(kp)kp.querySelectorAll(':scope>[data-p]').forEach(b=>watch(b,fk));
+ const n=doc.getElementById('oNum'),pad=doc.getElementById('oPad');if(pad)watch(n,()=>pad.classList.toggle('nxNoNum',hid0(n)))}
 window.NXSAFE={mark:()=>mark,unload,crash(){if(mark){const k=JSON.stringify(mark);addEventListener('pagehide',()=>localStorage.setItem(KEY,k))}}};
 })();

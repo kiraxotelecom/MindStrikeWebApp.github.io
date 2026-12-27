@@ -49,7 +49,7 @@ html:not([class*="wd-"]) #app:not(#z) .kp button.kx:not(.st):not([data-p]){box-s
 #app:not(#z) .kp button::after,#nxD:not(#z) nf-keys button::after{opacity:.6}
 @media (max-width:360px){html:not([class*="wd-"]) #app:not(#z) .kp button:not(.st):not([data-p]){font-size:1.3rem}}
 /* extra power coin in the keypad (RISK in VS matches): a coin beside delete, STRIKE fills the rest of that row */
-#app:not(#z) .kp:has(>[data-p]:not([style*="none"])) .st{grid-column:span 3}
+#app:not(#z) .kp.nxHasP.nxHasP .st{grid-column:span 3}
 #app:not(#z) .kp>button[data-p]{--ring:var(--pc,#c99a3a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;
  font:900 .5rem/1 system-ui,sans-serif;letter-spacing:.08em;color:#fff;text-shadow:0 1px 0 #000}
 #app:not(#z) .kp>button[data-p] .ic{width:46%;height:46%;flex:none}

@@ -1,5 +1,5 @@
 /* MindStrike 2 Nexus — DRAGON FIGHTS.
-   The 4 Lair dragons (Envato "cute happy dragon" set) become real bosses. Sheets: img/bosses/drg_<id>_<anim>.webp (2.0.32: new key drg_ so a phone never mixes the old cached dragon_ sheets with the new frame layout), built from
+   The 4 Lair dragons (Envato "cute happy dragon" set) become real bosses. Sheets: img/bosses/drt_<id>_<anim>.webp, key drg_<id> (2.0.32: new key drg_ so a phone never mixes the old cached dragon_ sheets with the new frame layout), built from
    the still pictures by assets_review/dragonsheets.html (hover + wing beat, fly, rear-and-lunge, recoil, fall, roar = jump).
    1. ENDLESS TOWER: floors 25, 75, 125, 175… (every 25th floor that is not a Titan/boss floor) are DRAGON floors: the dragon is the
       floor's guardian (−1 try, like a Guardian). Order EMBER → ROSIE → TWINFANG → SHADOW, then again. First clear: gems + coins +
@@ -22,6 +22,8 @@ const snd=(k,v)=>{try{window.NXSFX&&NXSFX.play(k,v)}catch(e){}};
 const CX=n=>{try{return cx(n)}catch(e){return n}};
 /* 2.0.31: sheets built from the user's own chibi dragon art by assets_review/dragons2sheets.html (key poses, pose-to-pose tweens) */
 Object.assign(NXSP.META,{"drg_ember":{"fw":423,"fh":300,"a":{"idle":12,"run":10,"attack":16,"hurt":8,"die":12,"jump":10}},"drg_shadow":{"fw":487,"fh":300,"a":{"idle":12,"run":10,"attack":16,"hurt":8,"die":12,"jump":10}},"drg_twin":{"fw":487,"fh":300,"a":{"idle":12,"run":10,"attack":16,"hurt":8,"die":12,"jump":10}},"drg_rosie":{"fw":501,"fh":300,"a":{"idle":12,"run":10,"attack":16,"hurt":8,"die":12,"jump":10}},"drg_frost":{"fw":383,"fh":300,"a":{"idle":12,"run":10,"attack":16,"hurt":8,"die":12,"jump":10}}});
+/* 2.0.35: the same pictures with the empty space cut off (files img/bosses/drt_*), a third of the memory */
+{const C={"drg_ember":{"idle":[76,84,190,204],"run":[100,64,192,232],"attack":[86,98,294,194],"hurt":[40,90,226,202],"die":[92,142,188,158],"jump":[92,98,198,190]},"drg_shadow":{"idle":[92,84,224,204],"run":[114,44,248,252],"attack":[96,88,348,204],"hurt":[56,92,260,198],"die":[102,138,234,162],"jump":[98,88,232,200]},"drg_twin":{"idle":[88,84,218,204],"run":[108,54,236,242],"attack":[114,90,330,202],"hurt":[52,92,252,200],"die":[120,138,218,162],"jump":[110,90,214,198]},"drg_rosie":{"idle":[90,84,220,204],"run":[120,44,242,252],"attack":[108,84,350,208],"hurt":[52,92,256,200],"die":[134,118,240,182],"jump":[102,84,230,204]},"drg_frost":{"idle":[46,84,194,204],"run":[84,58,182,238],"attack":[64,100,272,192],"hurt":[10,92,228,200],"die":[78,142,186,158],"jump":[70,100,196,188]}};for(const k in C){NXSP.META[k].c=C[k];NXSP.META[k].p=k.replace('drg_','drt_')}}
 /* mouth = where the fire starts, as a fraction of the dragon picture (facing right); the sheet adds 65 px each side, 86 px on top */
 /* m = mouth(s) as a fraction of the sheet frame (from the roar pose, set by the builder); face = has a faces strip img/dragons/face_<id>.webp */
 const D={
@@ -38,7 +40,7 @@ reg();
 /* ---------- FX ---------- */
 const layer=()=>{let l=doc.querySelector('nx-drl');if(!l){l=doc.createElement('nx-drl');doc.body.appendChild(l)}return l};
 function spriteOf(el){if(!el)return null;return el.matches&&el.matches('nd-sprite')?el:el.querySelector&&el.querySelector('nd-sprite')}
-function key(sp){const m=/drg_(\w+?)_/.exec((sp&&sp.style.backgroundImage)||'');return m&&D[m[1]]?m[1]:null}
+function key(sp){const m=/^drg_(\w+)$/.exec((sp&&sp.dataset.k)||'');return m&&D[m[1]]?m[1]:null}
 /* facing: dragons face the middle of the screen (boss on the right faces left) */
 function info(el){const sp=spriteOf(el);if(!sp)return null;const r=sp.getBoundingClientRect();if(!r.width)return null;const id=key(sp)||'ember',M=NXSP.META['drg_'+id];
  const left=r.left+r.width/2>innerWidth/2,mouths=D[id].m.map(([fx,fy])=>({x:r.left+(left?1-fx:fx)*r.width,y:r.top+fy*r.height}));return{id,r,dir:left?-1:1,mouths}}
@@ -66,7 +68,7 @@ NXSP.mount=function(el,k){const P=_mount.apply(this,arguments);if(!P||!idOf(k))r
   clearTimeout(idleT);busyTo=a==='attack'?now+16/14*1000/((o&&o.rate)||1):0;const r=_play.apply(this,arguments);clearTimeout(t);if(a==='attack')t=setTimeout(()=>{if(el.isConnected&&!el._drQuiet)breath(el)},640/((o&&o.rate)||1));else if(a==='jump')t=setTimeout(()=>{if(el.isConnected)roar(el)},200);return r};
  el.classList.remove('nxDr-ember','nxDr-rosie','nxDr-twin','nxDr-shadow','nxDr-frost');el.classList.add('nxDrg','nxDr-'+idOf(k));
  /* 2.0.32: until the sheet has loaded (slow or offline phone) show the dragon's still Lair picture (in CORE, always cached) */
- {const id=idOf(k),im=new Image();let ok=0;im.onload=()=>{ok=1;el.classList.remove('nxDrStill')};im.src='img/bosses/'+k+'_idle.webp';
+ {const id=idOf(k),im=new Image();let ok=0;im.onload=()=>{ok=1;el.classList.remove('nxDrStill')};im.src=NXSP.file(k,'idle');
   el.style.setProperty('--drStill',`url(img/dragons/dragon${D[id].img}.png)`);setTimeout(()=>{if(!ok&&el.isConnected)el.classList.add('nxDrStill')},250)}
  return P};
 /* duel signature move (called from worldMove in nxduel.js) */

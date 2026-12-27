@@ -46,13 +46,13 @@ const world=()=>g('WID')||'roman';
 /* head crop of idle frame 0 (same idea as the duel HUD portrait) */
 const HEAD={},IMG={};
 function head(key,cb){if(HEAD[key])return cb(HEAD[key]);const M=NXSP.META[key];if(!M)return;
- const done=im=>{const t=doc.createElement('canvas');t.width=M.fw;t.height=M.fh;const x=t.getContext('2d');x.drawImage(im,0,0);let d;try{d=x.getImageData(0,0,M.fw,M.fh).data}catch(e){return}
+ const done=t=>{let d;try{d=t.getContext('2d').getImageData(0,0,M.fw,M.fh).data}catch(e){return}
   let top=-1;for(let y=0;y<M.fh&&top<0;y++)for(let X=0;X<M.fw;X++)if(d[(y*M.fw+X)*4+3]>60){top=y;break}
   const band=Math.round(M.fh*.16);let sx=0,n=0;for(let y=Math.max(0,top);y<Math.min(M.fh,top+band);y++)for(let X=0;X<M.fw;X++)if(d[(y*M.fw+X)*4+3]>60){sx+=X;n++}
   let bot=top;for(let y=M.fh-1;y>top&&bot===top;y--)for(let X=0;X<M.fw;X++)if(d[(y*M.fw+X)*4+3]>60){bot=y;break}
   const sz=Math.min(M.fw,Math.max(M.fh*.3,(bot-top)*.68)),cx=n?sx/n:M.fw/2;HEAD[key]={im:t,x:Math.max(0,Math.min(M.fw-sz,cx-sz/2)),y:Math.max(0,top-sz*.04),sz};cb(HEAD[key])};
  const fin=()=>{const h=HEAD[key];if(h)cb(h)};
- if(IMG[key]){IMG[key].push(fin);return}IMG[key]=[];const im=new Image();im.onload=()=>{done(im);IMG[key].forEach(f=>f());IMG[key]=null};im.src=`img/bosses/${key}_idle.webp`}
+ if(IMG[key]){IMG[key].push(fin);return}IMG[key]=[];NXSP.frame0(key).then(t=>{done(t);IMG[key].forEach(f=>f());IMG[key]=null}).catch(()=>{IMG[key]=null})}
 function paint(cv,key,flip){head(key,h=>{const c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);c.save();if(flip){c.translate(cv.width,0);c.scale(-1,1)}c.drawImage(h.im,h.x,h.y,h.sz,h.sz,0,0,cv.width,cv.height);c.restore()})}
 /* ---------- map chips ---------- */
 function chips(){const box=doc.getElementById('wmGen');if(!box)return;

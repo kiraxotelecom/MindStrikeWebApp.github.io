@@ -24,11 +24,9 @@ const WHERE='#nxD,nx-tws,nd-intro,nx-twcb';
 /* the badge sits just before Aris's sprite in the same box (so it is drawn behind her) and is placed on her back from the
    measured body box of her idle frame (each armour sheet has Aris at a slightly different spot) */
 const BODY={};
-function body(key){if(BODY[key])return Promise.resolve(BODY[key]);const M=NXSP.META[key];return new Promise(res=>{const im=new Image();
- im.onload=()=>{try{const c=doc.createElement('canvas');c.width=M.fw;c.height=M.fh;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,M.fw,M.fh).data;
+function body(key){if(BODY[key])return Promise.resolve(BODY[key]);const M=NXSP.META[key];const DEF={l:.2,r:.5,t:.1,b:.95};return NXSP.frame0(key).then(c=>{const d=c.getContext('2d').getImageData(0,0,M.fw,M.fh).data;
   let l=M.fw,r=0,t=M.fh,bt=0;for(let y=0;y<M.fh;y+=2)for(let i=0;i<M.fw;i+=2)if(d[(y*M.fw+i)*4+3]>40){if(i<l)l=i;if(i>r)r=i;if(y<t)t=y;if(y>bt)bt=y}
-  res(BODY[key]=r>l?{l:l/M.fw,r:r/M.fw,t:t/M.fh,b:bt/M.fh}:{l:.2,r:.5,t:.1,b:.95})}catch(e){res({l:.2,r:.5,t:.1,b:.95})}};
- im.onerror=()=>res({l:.2,r:.5,t:.1,b:.95});im.src=`img/bosses/${key}_idle.webp`})}
+  return BODY[key]=r>l?{l:l/M.fw,r:r/M.fw,t:t/M.fh,b:bt/M.fh}:DEF}).catch(()=>DEF)}
 function place(sp){const b=sp.previousElementSibling;if(!b||b.nodeName!=='NX-EQSW'||!b._bx)return;const w=sp.offsetWidth,h=sp.offsetHeight;if(!w||!h)return;
  const B=b._bx,ty=(parseFloat((sp.style.translate||'').split(' ')[1])||0)/100*h,bh=(B.b-B.t)*h,sz=bh*.62;
  b.style.width=b.style.height=sz.toFixed(1)+'px';b.style.left=(sp.offsetLeft+w*(B.l+(B.r-B.l)*.22)-sz/2).toFixed(1)+'px';b.style.top=(sp.offsetTop+ty+h*B.t+bh*.24-sz/2).toFixed(1)+'px'}

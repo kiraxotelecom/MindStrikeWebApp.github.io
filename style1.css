@@ -594,7 +594,7 @@ html:not([class*="wd-"]) #app .bm-hero{border-bottom:0;padding-bottom:20px;backg
 
 /* ======== v40c: online pad (number box + keypad + powers) with a theme ornament, turn banner ======== */
 #oPad.opad{width:min(100%,380px);margin:4px auto;padding:10px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;max-height:none;overflow:visible;box-sizing:border-box}
-#oPad:has(#oNum[style*="none"]){display:none}
+#app #oPad.nxNoNum{display:none}
 .opad::before{content:var(--emb,"🏛️ ✦ 🏛️");display:block;white-space:nowrap;font-size:.95rem;letter-spacing:.35em;opacity:.9;line-height:1}
 html.wd-samurai{--emb:"⛩️ 侍 ⛩️"}html.wd-cyber{--emb:"▰▰ 🔷 ▰▰"}html.wd-ice{--emb:"❄️ ᛟ ❄️"}html.wd-buganda{--emb:"🥁 ◆ 🥁"}html.wd-gold{--emb:"🌙 ✦ 🌙"}
 html.wd-buganda #oPad.opad{padding-top:20px;padding-bottom:20px}html.wd-ice #oPad.opad{padding-bottom:22px}

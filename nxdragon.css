@@ -54,4 +54,5 @@ nx-drx{display:block;position:fixed;font-size:20px;line-height:1;pointer-events:
 nx-drz{display:block;position:fixed;translate:-50% -60%;font-size:64px;line-height:1;filter:drop-shadow(0 0 12px #fff36a);animation:drZ .7s ease-out forwards}
 @keyframes drZ{0%{opacity:0;scale:.4}20%{opacity:1;scale:1.2}40%{opacity:.4}55%{opacity:1}100%{opacity:0;scale:1}}
 /* 2.0.32: still picture while a dragon's sheet is loading (faces right like the sheets) */
-.nxDrStill nd-sprite{background-image:var(--drStill)!important;background-size:62% auto!important;background-position:50% 95%!important}
+.nxDrStill nd-spf{visibility:hidden}
+.nxDrStill nd-sprite{background-repeat:no-repeat;background-image:var(--drStill)!important;background-size:62% auto!important;background-position:50% 95%!important}
