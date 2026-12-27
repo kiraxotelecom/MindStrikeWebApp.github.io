@@ -65,9 +65,11 @@ function refund(cf,wager){const PRO=g('PRO');let cost='';try{if(cf&&cf.wm){const
  if(wager)PRO.gold+=wager;return cost}
 
 /* ---------- resume ---------- */
-function needOf(h){try{if(h.k==='r')return NXLOAD.duelSets(h.w)[0];let b=null;const cf=h.o&&h.o.cf;if(cf&&cf.boss&&cf.bn&&window.NXGEN)b=NXGEN.keyOf(cf.bn);return NXLOAD.duelSets(null,b||null)[0]}catch(e){return[]}}
+function needOf(h){try{if(h.k==='r'||h.k==='d')return NXLOAD.duelSets(h.w)[0];let b=null;const cf=h.o&&h.o.cf;if(cf&&cf.boss&&cf.bn&&window.NXGEN)b=NXGEN.keyOf(cf.bn);return NXLOAD.duelSets(null,b||null)[0]}catch(e){return[]}}
 function resume(h){
  if(h.k==='r'){run('home()');setTimeout(()=>{try{if(NXDUEL._ruGo(h.ru)){RH=null;paint()}}catch(e){}},50);return}
+ /* 2.0.36: a Dragon's Lair fight that the phone's restart cut off (js/nxsafe.js) */
+ if(h.k==='d'){run('home()');setTimeout(()=>{try{NXDRAGON.again(h.dr,()=>{hold.set(null);paint()})}catch(e){}},50);return}
  const setup=g('setup');if(!setup)return;setup.lastOpts=h.o;
  const r=run('return launch()');const G=g('G');if(r===false||!G||G.done)return;
  hold.set(null);paint();Object.assign(G,h.s);G.done=false;G.busy=true;G.boss=false;G.paused=false;G.cf=h.o.cf||null;
@@ -84,7 +86,7 @@ function paint(){const home=doc.getElementById('s-home'),h=cur();
  const need=needOf(h),rd=NXLOAD.allReady(need),off=isOff(),w=h.k==='r'?h.w:h.wd;
  const sub=loading?`⬇️ ${loading}%`:off&&!rd?'⬇️ Ready when online':'Tap to fight';
  el.className=off&&!rd?'off':'';
- el.innerHTML=`<nx-bhi aria-hidden="true">${wEmo(w)}<em>⚔️</em></nx-bhi><nx-bhx><b>BOSS WAITING</b><small>${sub}</small></nx-bhx><button type="button" data-bh="go"${off&&!rd?' disabled':''}>▶ FIGHT</button><button type="button" data-bh="x" class="x" aria-label="Discard saved boss">${sure?'✕?':'✕'}</button>`}
+ el.innerHTML=`<nx-bhi aria-hidden="true">${h.k==='d'?'🐉':wEmo(w)}<em>⚔️</em></nx-bhi><nx-bhx><b>${h.k==='d'?'DRAGON':'BOSS'} WAITING</b><small>${sub}</small></nx-bhx><button type="button" data-bh="go"${off&&!rd?' disabled':''}>▶ FIGHT</button><button type="button" data-bh="x" class="x" aria-label="Discard saved boss">${sure?'✕?':'✕'}</button>`}
 async function onTap(e){const b=e.target.closest('[data-bh]');if(!b||loading)return;e.stopPropagation();sfx('click');const h=cur();if(!h)return paint();
  if(b.dataset.bh==='x'){if(!sure){sure=1;paint();setTimeout(()=>{sure=0;paint()},2500);return}sure=0;if(h.k==='r')RH=null;else hold.set(null);return paint()}
  const need=needOf(h);if(!NXLOAD.allReady(need)){if(isOff())return paint();loading=1;paint();

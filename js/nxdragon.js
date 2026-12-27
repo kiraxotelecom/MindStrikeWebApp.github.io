@@ -110,11 +110,13 @@ function card(I){const old=doc.querySelector('nx-drc');if(old)old.remove();const
  el.addEventListener('click',e=>{if(e.target===el||e.target.closest('.x')){try{sfx('click')}catch(x){}el.remove();return}if(e.target.closest('.go')){el.remove();go(I)}})}
 /* rewards: first win on a map pays most; one smaller paid win a day after that */
 const FR=(I,first)=>{const ri=I.M.ri||0;return first?{gems:3+Math.min(3,ri),coins:CX(500+150*ri)}:{gems:0,coins:CX(200+60*ri)}};
-function go(I){const hp=window.__hp;if(hp&&hp.left()<=0){hp.ask(()=>go(I));return}if(hp)hp.use();
+/* 2.0.36: opt.dr = this lair as data, so js/nxsafe.js can bring the fight back after the phone restarted the page; began() = the fight really started */
+function go(I,began){const hp=window.__hp;if(hp&&hp.left()<=0){hp.ask(()=>go(I,began));return}if(hp)hp.use();
  const d=D[I.id],ri=I.M.ri||0,lv=Math.min(4,d.lv+.3*ri),bhp=d.hp+20*ri;
- const ok=window.NXDUEL&&NXDUEL.rush({list:['drg_'+I.id],label:"DRAGON'S LAIR",icon:'🐉',kick:'A DRAGON WAKES',sub:(d.el||'🔥')+' '+d.move[0],lv,bhp,pow:{},onEnd:r=>done(I,r)});
+ const ok=window.NXDUEL&&NXDUEL.rush({list:['drg_'+I.id],label:"DRAGON'S LAIR",icon:'🐉',kick:'A DRAGON WAKES',sub:(d.el||'🔥')+' '+d.move[0],lv,bhp,pow:{},dr:{id:I.id,k:I.k,ri,wid:(window.__wm||{}).wid},onEnd:r=>done(I,r)});
+ if(ok&&began)began();
  if(!ok){refund();try{toast('🐉 The dragon is asleep. Try again in a moment.')}catch(e){}}}
-function refund(){try{const q=PRO.wm[window.__wm.wid];if(q&&q.hp&&q.hp.u>0){q.hp.u--;save()}}catch(e){}}
+function refund(wid){try{const q=PRO.wm[wid||window.__wm.wid];if(q&&q.hp&&q.hp.u>0){q.hp.u--;save()}}catch(e){}}
 function done(I,r){const win=r&&r.kills>0,d=D[I.id];
  if(win){refund();const s=frs(I.k),first=!s.w,paid=first||s.d!==today_(),R=FR(I,first);s.w++;if(paid){s.d=today_();try{PRO.gold+=R.coins}catch(e){}if(R.gems)try{gems(R.gems,"🐉 Dragon's Lair · "+d.n)}catch(e){}}save();
   if(first)try{NXLOOT.tame(I.id,{tag:'🗺️ LAIR',gems:R.gems,coins:R.coins,delay:600})}catch(e){}
@@ -141,7 +143,7 @@ let fT=0;function react(n,ms,pop){const id=duelId();if(!id||!D[id].face)return;f
   const _p=P.play;P.play=function(a,o){const r=_p.apply(this,arguments);if(a==='attack'){face(7,id);setTimeout(()=>face(1,id),640)}else if(a==='hurt')react(4,900);else if(a==='jump')react(1,900);else if(a==='die'){clearTimeout(fT);face(5,id)}else if(a==='idle'&&!(o&&o.keep))setTimeout(()=>{if(doc.getElementById('ndPfB')&&!fT)face(0,id)},900);return r}}}catch(e){}return P}}
 /* laugh and taunts: the dragon grins when Aris misses */
 if(window.NXSFX){['play','voice'].forEach(f=>{const o=NXSFX[f];NXSFX[f]=function(k){try{if(k==='boss_laugh'&&duelId())react(Math.random()<.5?2:3,1300)}catch(e){}return o.apply(this,arguments)}})}
-window.NXDRAGON={face,react,D,IDS,towerAt,towerWin,move,breath,roar,gust,tail,smoke,paint,mapInfo,
+window.NXDRAGON={refund,again:(r,began)=>go({id:r.id,k:r.k,M:{ri:r.ri||0}},began),face,react,D,IDS,towerAt,towerWin,move,breath,roar,gust,tail,smoke,paint,mapInfo,
  fight:id=>{const I=Object.assign({M:{ri:0},k:'test',anchor:{}},{id:id||'ember'});const d=D[I.id];return NXDUEL.rush({list:['drg_'+I.id],label:"DRAGON'S LAIR",icon:'🐉',kick:'A DRAGON WAKES',sub:'🔥 '+d.move[0],lv:d.lv,bhp:d.hp,pow:{},onEnd:r=>{try{toast('🐉 test '+(r.kills?'WIN':'LOSS'))}catch(e){}}})},
  fx:k=>{const el=doc.querySelector('.nxDrg');({breath,roar,gust,tail,smoke})[k||'breath'](el)}};
 })();

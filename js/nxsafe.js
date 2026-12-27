@@ -3,7 +3,7 @@
    2. SAFE: a fight writes 'nx_fight' (the match as data). It is removed when the fight ends. If the page starts and it is still there, and the
       game was in front when it stopped (hid 0), the phone restarted the page: energy/ticket/wager go back and the "⚔️ BOSS WAITING" card shows
       (js/nxbwait.js). Leaving or closing the game sets hid 1 first, so closing it is not a way out of a losing fight.
-      Boss Blitz comes back at the same boss. Boss Rush and dragon fights cannot be restored (their rewards live in other scripts).
+      Boss Blitz comes back at the same boss. Dragon's Lair fights come back too (2.0.36, from the start). Boss Rush cannot be restored (its rewards live in the mini game).
    3. LITE: after such a restart, fights on this phone drop the heaviest effects for 14 days ('nx_crash' = {n, t}).
    Console test: NXSAFE.crash() then reload. */
 (function(){
@@ -26,12 +26,13 @@ const old=ls.get(KEY);ls.set(KEY,null);
 if(old&&!old.hid&&Date.now()-old.t<3*DAY){const c=ls.get('nx_crash')||{n:0};ls.set('nx_crash',{n:c.n+1,t:Date.now()});H.classList.add('nxlite');
  setTimeout(()=>{try{const B=window.NXBWAIT;if(!B)return;
   if(old.k==='r'){old.ru.t0=Date.now()-(old.el||0);B._rush({k:'r',ru:old.ru,w:old.w,t:Date.now()})}
+  else if(old.k==='d'){NXDRAGON.refund(old.dr.wid);try{g('hpPaint')()}catch(e){}B._set({k:'d',w:old.w,dr:old.dr,t:Date.now()})}
   else if(old.k==='m'){B.refund(old.o.cf,old.wager);g('LS').set('ms_pro',g('PRO'));try{g('profUI')()}catch(e){}try{g('hpPaint')()}catch(e){}B._set(Object.assign({},old,{t:Date.now()}))}
-  else return;setTimeout(()=>{try{g('toast')('⚔️ <b>Your boss is waiting!</b><br><small>Nothing lost</small>')}catch(e){}},2500)}catch(e){console.error('boss recover',e)}},600)}
+  else return;setTimeout(()=>{try{g('toast')((old.k==='d'?'🐉 <b>Your dragon':'⚔️ <b>Your boss')+' is waiting!</b><br><small>Nothing lost</small>')}catch(e){}},2500)}catch(e){console.error('boss recover',e)}},600)}
 
 /* ---------- mark a running fight ---------- */
 function start(){clearTimeout(ct);H.classList.add('nxfight');mark=null;const D=window.NXDUEL&&NXDUEL._state();if(!D||D.preview||D.pvp)return;
- try{if(D.G&&D.G.rush){const r=NXDUEL._ru();if(!r||r.opt)return;const{G,opt,...ru}=r;mark={k:'r',w:D.w,ru:JSON.parse(JSON.stringify(ru)),el:Date.now()-r.t0}}
+ try{if(D.G&&D.G.rush){const r=NXDUEL._ru();if(!r||(r.opt&&!r.opt.dr))return;const{G,opt,...ru}=r;mark=opt?{k:'d',w:D.w,dr:opt.dr}:{k:'r',w:D.w,ru:JSON.parse(JSON.stringify(ru)),el:Date.now()-r.t0}}
   else{const h=NXBWAIT.snap(D.G.cur);if(!h)return;mark=Object.assign(h,{wager:D.G.wager||0})}
   mark.t=Date.now();mark.hid=doc.hidden?1:0;ls.set(KEY,mark)}catch(e){mark=null}}
 function stop(){H.classList.remove('nxfight');mark=null;ls.set(KEY,null);clearTimeout(ct);ct=setTimeout(unload,1500)}
