@@ -7,7 +7,7 @@
 (function(){
 const doc=document,sw=navigator.serviceWorker;let next='',hid=0,last=0;
 const cmp=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0);return 0};
-const free=()=>{const h=doc.getElementById('s-home');return h&&h.classList.contains('on')&&!doc.querySelector('.pop.on, #nxD.on, #spl, nd-intro, nx-lt, nx-lair, nx-drc, nx-new, nx-tut, .tut.on')};
+const free=()=>{const h=doc.getElementById('s-home');return h&&h.classList.contains('on')&&!doc.querySelector('.pop.on, #nxD.on, #spl, nd-intro, nx-lt, nx-bd, nx-lair, nx-drc, nx-new, nx-tut, .tut.on')};
 function paint(){let b=doc.querySelector('nx-upd');const on=next&&!hid&&free();if(!on){if(b)b.classList.remove('on');return}
  if(!b){b=doc.createElement('nx-upd');b.setAttribute('role','status');b.innerHTML='<i>✨</i><b>New version!</b><button type="button" class="go">UPDATE</button><button type="button" class="x" aria-label="Later">✕</button>';doc.body.appendChild(b);
   b.addEventListener('click',e=>{if(e.target.closest('.x')){hid=1;paint()}else if(e.target.closest('.go')){try{LS.set('ms_pro',PRO)}catch(x){}location.reload()}})}

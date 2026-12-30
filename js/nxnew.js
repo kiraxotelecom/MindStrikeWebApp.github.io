@@ -5,6 +5,7 @@
 (function(){
 const doc=document,KEY='nx_ver';
 const NOTES={
+ '2.0.37':[['🦋','Come back on 2 January for a surprise party!']],
  '2.0.36':[['🐉','Phone restarted in a dragon fight? The dragon waits for you']],
  '2.0.35':[['🪶','Boss fights use less phone memory'],['🐉','Dragons are much lighter, same look']],
  '2.0.34':[['🛠️','Boss fights are lighter: no more sudden white screen'],['⚔️','If your phone restarts the game, your boss waits for you']],
@@ -20,7 +21,7 @@ const ls={get:()=>{try{return localStorage.getItem(KEY)||''}catch(e){return ''}}
 const xp=()=>{try{return Function('return PRO.xp||0')()}catch(e){return 0}};
 function lines(seen){return Object.keys(NOTES).filter(v=>cmp(v,ver())<=0&&(!seen||cmp(v,seen)>0)).sort((a,b)=>cmp(b,a)).slice(0,2).flatMap(v=>NOTES[v])}
 function busy(){const h=doc.getElementById('s-home');if(!h||!h.classList.contains('on'))return true;
- return !!doc.querySelector('.pop.on, #nxD.on, nd-intro, nx-lt, nx-lair, nx-drc, nx-new, nx-swrev, #wmTut.on, .tut.on, nx-tut')}
+ return !!doc.querySelector('.pop.on, #nxD.on, nd-intro, nx-lt, nx-bd, nx-lair, nx-drc, nx-new, nx-swrev, #wmTut.on, .tut.on, nx-tut')}
 function show(L){L=L||lines('');if(!L.length)return;const old=doc.querySelector('nx-new');if(old)old.remove();const el=doc.createElement('nx-new');
  el.innerHTML=`<nx-newx><nx-newk>✨ NEW!</nx-newk><nx-newv>Version ${ver()}</nx-newv><ul>${L.slice(0,6).map((l,i)=>`<li style="--d:${(.25+i*.12).toFixed(2)}s"><i>${l[0]}</i><span>${l[1]}</span></li>`).join('')}</ul><button type="button">LET'S GO!</button></nx-newx>`;
  doc.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));try{window.NXMSFX&&NXMSFX.jingle?NXMSFX.jingle():Function("sfx('fanfare')")()}catch(e){}

@@ -50,7 +50,7 @@ async function line(){try{rows=await E().top()}catch(e){return}bar();const t=riv
 
 /* ---------- 4. alerts ---------- */
 const Q=[];let on=0;
-const free=()=>{const h=$('#s-home');return h&&h.classList.contains('on')&&!doc.hidden&&!$('.pop.on, #nxD.on, #spl, nd-intro, nx-lt, nx-lair, nx-drc, nx-new, nx-tut, .tut.on, nx-ewcp, nx-ewb, nx-upd.on')};
+const free=()=>{const h=$('#s-home');return h&&h.classList.contains('on')&&!doc.hidden&&!$('.pop.on, #nxD.on, #spl, nd-intro, nx-lt, nx-bd, nx-lair, nx-drc, nx-new, nx-tut, .tut.on, nx-ewcp, nx-ewb, nx-upd.on')};
 function say(ic,tx,btn){Q.push([ic,tx,btn]);pump()}
 function pump(){if(on||!Q.length||!free())return;on=1;const [ic,tx,btn]=Q.shift(),e=doc.createElement('nx-cha');e.setAttribute('role','status');e.innerHTML=`<i>${ic}</i><span>${tx}</span>${btn?'<button type="button">PLAY</button>':''}`;doc.body.appendChild(e);
  requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('on')));try{G('sfx')('ding')}catch(x){}
